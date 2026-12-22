@@ -66,7 +66,13 @@
  var bar = document.createElement('div');
  bar.id = 'announce-bar';
  bar.setAttribute('data-level', top.level || 'info');
- bar.innerHTML = '<span>' + top.text + '</span><button aria-label="关闭">✕</button>';
+ var span = document.createElement('span');
+ span.textContent = top.text;
+ var closeBtn = document.createElement('button');
+ closeBtn.setAttribute('aria-label', '关闭');
+ closeBtn.textContent = '✕';
+ bar.appendChild(span);
+ bar.appendChild(closeBtn);
  bar.querySelector('button').onclick = function () {
  bar.remove();
  var dis = RS.get('announce-dismissed', {});
@@ -93,6 +99,23 @@
  }
 })();
 
+/* 共享阅读器运行时（由 scripts/build_reader.py 生成，勿手改）。
+   本地化字符串在 __I18N 中，按语言由 bookkit build 注入。 */
+const __I18N = {"r":["use strict","#navbar","#sidebar","#overlay","#menu-toggle","#back-to-top","#reading-progress","#search-overlay","#search-input","#search-results","#toc-progress-bar","#reading-progress-text","#reading-percent","#content","#toc-list","#toc-filter","#print-btn","#quick-search","#quick-theme","#quick-print","#quick-toc","#restore-toast","#restore-toast-text","#restore-btn","#dismiss-btn","dark","ライトモードに切り替え","ダークモードに切り替え","aria-label","title","aria-pressed","(prefers-color-scheme: dark)","dark","dark","light","light","dark","light","dark","dark","dark","dark","data-theme","data-theme","theme","auto","theme","auto","dark","light","dark","#theme-toggle","click","click",".content-section",".progress-ring .fg","stroke-dasharray","%","stroke-dashoffset","shadow-md","bg-white/95","dark:bg-gray-800/95","backdrop-blur-sm","shadow-md","bg-white/95","dark:bg-gray-800/95","backdrop-blur-sm","opacity-0","invisible","opacity-100","visible","opacity-0","invisible","opacity-100","visible","%","scroll","click","smooth","phoneCourse_scrollPos","phoneCourse_lastChapter","phoneCourse_lastSection","phoneCourse_lastOffset","","","h3","id","","phoneCourse_offset:","scroll","data-reader-mode","book","data-chapter-id","","0","","","0","chapter","phoneCourse_offset:","0","auto","","","instant","start","auto","auto","show","show","click","smooth","show","click","show","IntersectionObserver","anim-ready","visible","0px 0px -40px 0px","visible","visible","-translate-x-full","hidden","overflow-hidden","aria-expanded","true","-translate-x-full","hidden","overflow-hidden","aria-expanded","false","click","-translate-x-full","click","click","smooth","instant","start","smooth","start","scroll-target-flash","scroll-target-flash","click","a[href^=\"#\"]","href","#","#top","load",".toc-toggle-btn","click",".toc-toggle-icon","open","open","fa-chevron-down","fa-chevron-up","input",".toc-parent","a","li","","none","","none","#sidebar a","href","#",".toc-parent",":scope > ul.toc-child","open","open",".toc-toggle-btn .toc-toggle-icon","fa-chevron-up","fa-chevron-down","IntersectionObserver","id","active","active","nearest","smooth","0px 0px -60% 0px","phoneCourse_bookmarks","[]","string","h3","button","reader-ui bookmark-btn"," active","","<span>","ブックマーク済み","ブックマーク","</span>","aria-label","ブックマーク解除","この章をブックマーク","click","active","span","ブックマーク済み","ブックマーク","aria-label","ブックマーク解除","この章をブックマーク","bookmarked","phoneCourse_completed","[]","string","h3","button","chapter-check"," checked","","<span class=\"check-icon\"></span><span>","読了","読了にする","</span>","aria-label","未読に戻す","読了としてマーク","click","checked","span:last-child","読了","読了にする","aria-label","未読に戻す","読了としてマーク","flex","completed-toc","mark",".reader-ui","","h3","","","キーワードを入力して検索","id","関連する内容が見つかりません","","div","px-4 py-2 text-xs text-gray-400 border-b border-gray-100 dark:border-gray-700","","\\$&","gi","...","","...","","div","search-result-item","div","result-title","div","result-excerpt","click",".search-result-item","click","active","aria-hidden","false","active","aria-hidden","true","","キーワードを入力して検索","selected","nearest","#search-toggle","click","click","#search-close","click","click","input","keydown","ArrowDown","ArrowUp","Enter","px","fontSize","px","fontSize","",".font-size-btn","click","reset","increase","touchstart","touchend","div","chapter-nav","","<span></span>","click","click","#shortcuts-overlay","#backup-overlay","active","active","active","active","#quick-shortcuts","#quick-backup","click","click","#shortcuts-close","#backup-close","click","click","click","click","keydown","INPUT","TEXTAREA","k","active","p","Escape","active","active","active","t","T","?","active","reading-streak","reading-streak-date","#streak-toast","#streak-toast-text","0","🔥 連続読書 "," 日目！この調子で！","show","show","3.0","theme","fontSize","health-check-",".chapter-check.checked",".content-section",".toc-item.bookmarked","href","#","",".chapter-rating",".content-section","0","application/json","a","スマホ教室_読書バックアップ_",".json","バックアップの書き出しに失敗：","theme","fontSize","px","health-check-",".chapter-check","checked",".toc-item[href=\"#","\"]","completed-toc",".toc-item[href=\"#","\"]","bookmarked","復元成功！ページを再読み込みしてすべてのデータを適用します。","string","object","object","object","rating-","復元に失敗：ファイル形式が正しくありません。","すべての読書データを消去しますか？この操作は元に戻せません！先にバックアップを書き出すのをおすすめします。","再確認：すべての読書進捗、ブックマーク、評価が削除されます。続行しますか？","theme","fontSize","rp:","phoneCourse_","reading-streak","rating-","health-check-","announce-dismissed","pc-gh-update","ios-offline-hint","liquidGlass","すべてのデータを消去しました。ページを再読み込みします。","#backup-export","#backup-import-btn","#backup-import-input","#backup-reset","click","click","change","click","h3","div","reader-ui chapter-rating","role","group","aria-label","章の評価","rating-","0","span","star","★","role","button","tabindex","0","aria-label","rating-","click","keydown","Enter"," ",".star","active","aria-pressed","true","false","scroll","scroll","(prefers-color-scheme: dark)","auto","theme","auto","auto","auto","change","","h3","intermediate","di-ling","di-yi","di-er","di-san","di-er-shi-qi","di-er-shi-ba","di-er-shi-jiu","di-san-shi","fu-lu","beginner","di-shi-wu","di-shi-liu","di-shi-qi","di-shi-ba","di-shi-jiu","di-er-shi","intermediate","advanced","","div","flex flex-wrap items-center gap-2 mb-2 text-xs",".kbd","button","reader-ui copy-btn","","aria-label","コピー","click","copied","","copied","","コピーに失敗しました。テキストを手動で選択してください","textarea","readonly","","fixed","0","copy","h4","h4, h3, .chapter-nav, .chapter-summary","","div","collapsible-header","","role","button","tabindex","0","aria-expanded","true","div","collapsible-body","-collapse-","-body","aria-controls","collapsed","collapsed","collapsed","aria-expanded","true","false","click","keydown","Enter"," ","#progress-ring-fg","#progress-percent","#read-count","#bookmark-count","#last-chapter","#health-score","#health-bar","#health-msg",".check-input",".chapter-check.checked","%"," / ",".toc-item.bookmarked","","—"," / ","%","満点！スマホのセキュリティ状況は優秀です","いいですね！あと "," 項を改善できます","及第点、未チェックのセキュリティ項目を優先的に対応を","スマホにセキュリティリスクがあります。早めに対処しましょう","health-check-","true","change","health-check-","#tts-controls","#tts-play","#tts-prev","#tts-next","#tts-stop","#tts-speed-up","#tts-speed-down","#tts-speed-display","#tts-label","#quick-tts","x","",".chapter-nav, .chapter-summary, .practice-box, .bookmark-btn, .chapter-check, .copy-btn, .collapsible-header, .collapsible-body"," ","speechSynthesis","申し訳ありません、このブラウザーは音声読み上げに対応していません。ChromeかEdgeをおすすめします。","h3","タイトルなしの章","ja-JP","ja","zh-TW","zh-HK","playing",".tts-ico","⏸","active","tts-active","interrupted","canceled","TTS error:","playing",".tts-ico","⏸","playing",".tts-ico","▶","playing",".tts-ico","▶","active","未再生","tts-active","click","click","click","click","click","click","click","keydown","INPUT","TEXTAREA","r","R","Escape"],"t":[["0 / "," 章"],[""," / "," 章"],["scaleX(",")"],["前回読んだところ：",""],[""," / "," 章"],["<div class=\"p-4 text-center text-gray-400 text-sm\">","</div>"],["<div class=\"px-4 py-2 text-xs text-gray-400 border-b border-gray-100 dark:border-gray-700\">"," 件見つかりました</div>"],["<a href=\"#","\" class=\"prev\"><span class=\"truncate\">","</span></a>"],["<a href=\"#","\" class=\"next\"><span class=\"truncate\">","</span></a>"],["この章を","星で評価"],["\n <span class=\"reader-ui difficulty-tag difficulty-","\">\n \n ","\n </span>\n <span class=\"reading-time\">\n 約 "," 分\n </span>\n "]]};
+const __R = __I18N.r || [];
+const __TPL = __I18N.t || [];
+function __T(n) {
+  return function (args) {
+    var parts = __TPL[n] || [];
+    var vals = args || [];
+    var s = '';
+    for (var i = 0; i < parts.length; i++) {
+      s += parts[i];
+      if (i < vals.length) s += String(vals[i]);
+    }
+    return s;
+  };
+}
 
  (function() {
  'use strict';
@@ -102,79 +125,81 @@
 
  const html = document.documentElement;
  const body = document.body;
- const navbar = $('#navbar');
- const sidebar = $('#sidebar');
- const overlay = $('#overlay');
- const menuToggle = $('#menu-toggle');
- const backToTop = $('#back-to-top');
- const progressBar = $('#reading-progress');
- const searchOverlay = $('#search-overlay');
- const searchInput = $('#search-input');
- const searchResults = $('#search-results');
- const tocProgressBar = $('#toc-progress-bar');
- const readingProgressText = $('#reading-progress-text');
- const readingPercent = $('#reading-percent');
- const contentEl = $('#content');
- const tocList = $('#toc-list');
- const tocFilter = $('#toc-filter');
- const printBtn = $('#print-btn');
- const quickSearch = $('#quick-search');
- const quickTheme = $('#quick-theme');
- const quickPrint = $('#quick-print');
- const quickToc = $('#quick-toc');
+ const navbar = $(__R[1]);
+ const sidebar = $(__R[2]);
+ const overlay = $(__R[3]);
+ const menuToggle = $(__R[4]);
+ const backToTop = $(__R[5]);
+ const progressBar = $(__R[6]);
+ const searchOverlay = $(__R[7]);
+ const searchInput = $(__R[8]);
+ const searchResults = $(__R[9]);
+ const tocProgressBar = $(__R[10]);
+ const readingProgressText = $(__R[11]);
+ const readingPercent = $(__R[12]);
+ const contentEl = $(__R[13]);
+ const tocList = $(__R[14]);
+ const tocFilter = $(__R[15]);
+ const printBtn = $(__R[16]);
+ const quickSearch = $(__R[17]);
+ const quickTheme = $(__R[18]);
+ const quickPrint = $(__R[19]);
+ const quickToc = $(__R[20]);
  let themeToggle = null;
- const restoreToast = $('#restore-toast');
- const restoreToastText = $('#restore-toast-text');
- const restoreBtn = $('#restore-btn');
- const dismissBtn = $('#dismiss-btn');
+ const restoreToast = $(__R[21]);
+ const restoreToastText = $(__R[22]);
+ const restoreBtn = $(__R[23]);
+ const dismissBtn = $(__R[24]);
 
- // ===== テーマ =====
+ // ===== 主题 =====
  function syncThemeControls() {
- const isDark = html.classList.contains('dark');
- const nextLabel = isDark ? 'ライトモードに切り替え' : 'ダークモードに切り替え';
+ const isDark = html.classList.contains(__R[25]);
+ const nextLabel = isDark ? __R[26] : __R[27];
  [themeToggle, quickTheme].filter(Boolean).forEach(btn => {
- btn.setAttribute('aria-label', nextLabel);
- btn.setAttribute('title', nextLabel);
- btn.setAttribute('aria-pressed', String(isDark));
+ btn.setAttribute(__R[28], nextLabel);
+ btn.setAttribute(__R[29], nextLabel);
+ btn.setAttribute(__R[30], String(isDark));
  });
  }
- function applyTheme(theme) {
- const resolvedTheme = theme === 'dark' ? 'dark' : 'light';
- html.classList.toggle('dark', resolvedTheme === 'dark');
- body.classList.toggle('dark', resolvedTheme === 'dark');
- html.setAttribute('data-theme', resolvedTheme);
- body.setAttribute('data-theme', resolvedTheme);
- localStorage.setItem('theme', resolvedTheme);
+ function systemPrefersDark() {
+ try { return !!(window.matchMedia && window.matchMedia(__R[31]).matches); }
+ catch (e) { return false; }
+ }
+ function applyTheme(theme, persist) {
+ const resolvedTheme = theme === __R[32] ? __R[33] : theme === __R[34] ? __R[35]
+ : (systemPrefersDark() ? __R[36] : __R[37]);
+ html.classList.toggle(__R[38], resolvedTheme === __R[39]);
+ body.classList.toggle(__R[40], resolvedTheme === __R[41]);
+ html.setAttribute(__R[42], resolvedTheme);
+ body.setAttribute(__R[43], resolvedTheme);
+ if (persist) { try { localStorage.setItem(__R[44], theme); } catch (e) {} }
  syncThemeControls();
  }
- const savedTheme = localStorage.getItem('theme');
- if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
- applyTheme('dark');
- } else {
- applyTheme('light');
- }
+ let savedTheme = __R[45];
+ try { savedTheme = localStorage.getItem(__R[46]) || __R[47]; } catch (e) {}
+ applyTheme(savedTheme, false);
  function toggleTheme() {
- applyTheme(html.classList.contains('dark') ? 'light' : 'dark');
+ applyTheme(html.classList.contains(__R[48]) ? __R[49] : __R[50], true);
  }
- themeToggle = $('#theme-toggle');
- if (themeToggle) themeToggle.addEventListener('click', (e) => {
+ themeToggle = $(__R[51]);
+ if (themeToggle) themeToggle.addEventListener(__R[52], (e) => {
  e.preventDefault();
  toggleTheme();
  });
- if (quickTheme) quickTheme.addEventListener('click', (e) => {
+ if (quickTheme) quickTheme.addEventListener(__R[53], (e) => {
  e.preventDefault();
  toggleTheme();
  });
 
- // ===== スクロール：進捗＋影＋トップへ戻る＋目次進捗＋プログレスリング =====
- const sections = $$('.content-section');
+ // ===== 滚动：进度 + 阴影 + 返回顶部 + 目录进度 + 进度环 =====
+ const sections = $$(__R[54]);
  const totalChapters = sections.length;
- if (readingProgressText) readingProgressText.textContent = `0 / ${totalChapters} 章`;
+ if (readingProgressText) readingProgressText.textContent = __T(0)([totalChapters]);
 
- // プログレスリングのパラメータ
- const progressRingFg = backToTop ? backToTop.querySelector('.progress-ring .fg') : null;
+ // 进度环参数
+ const progressRingFg = backToTop ? backToTop.querySelector(__R[55]) : null;
  const RING_CIRCUMFERENCE = 2 * Math.PI * 18; // r=18
- if (progressRingFg) progressRingFg.setAttribute('stroke-dasharray', RING_CIRCUMFERENCE.toFixed(1));
+ if (progressRingFg) progressRingFg.setAttribute(__R[56], RING_CIRCUMFERENCE.toFixed(1));
 
  let ticking = false;
  function onScroll() {
@@ -183,33 +208,33 @@
  const scrollY = window.scrollY;
  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
  const progress = docHeight > 0 ? (scrollY / docHeight) * 100 : 0;
- if (progressBar) progressBar.style.width = progress + '%';
+ if (progressBar) progressBar.style.width = progress + __R[57];
 
- // プログレスリングの更新
+ // 进度环更新
  if (progressRingFg) {
  const offset = RING_CIRCUMFERENCE - (progress / 100) * RING_CIRCUMFERENCE;
- progressRingFg.setAttribute('stroke-dashoffset', offset.toFixed(1));
+ progressRingFg.setAttribute(__R[58], offset.toFixed(1));
  }
 
  if (navbar) {
  if (scrollY > 50) {
- navbar.classList.add('shadow-md', 'bg-white/95', 'dark:bg-gray-800/95', 'backdrop-blur-sm');
+ navbar.classList.add(__R[59], __R[60], __R[61], __R[62]);
  } else {
- navbar.classList.remove('shadow-md', 'bg-white/95', 'dark:bg-gray-800/95', 'backdrop-blur-sm');
+ navbar.classList.remove(__R[63], __R[64], __R[65], __R[66]);
  }
  }
 
  if (backToTop) {
  if (scrollY > 300) {
- backToTop.classList.remove('opacity-0', 'invisible');
- backToTop.classList.add('opacity-100', 'visible');
+ backToTop.classList.remove(__R[67], __R[68]);
+ backToTop.classList.add(__R[69], __R[70]);
  } else {
- backToTop.classList.add('opacity-0', 'invisible');
- backToTop.classList.remove('opacity-100', 'visible');
+ backToTop.classList.add(__R[71], __R[72]);
+ backToTop.classList.remove(__R[73], __R[74]);
  }
  }
 
- // 何章まで読んだか
+ // 阅读到第几章
  let passedChapters = 0;
  const viewportTop = scrollY + 100;
  sections.forEach(sec => {
@@ -217,14 +242,14 @@
  });
  if (readingProgressText) {
  const passed = Math.max(0, Math.min(totalChapters, passedChapters));
- readingProgressText.textContent = `${passed} / ${totalChapters} 章`;
+ readingProgressText.textContent = __T(1)([passed, totalChapters]);
  }
  if (readingPercent) {
  const pct = Math.round(progress);
- readingPercent.textContent = pct + '%';
+ readingPercent.textContent = pct + __R[75];
  }
  if (tocProgressBar) {
- tocProgressBar.style.transform = `scaleX(${Math.min(1, progress/100)})`;
+ tocProgressBar.style.transform = __T(2)([Math.min(1, progress/100)]);
  }
 
  ticking = false;
@@ -232,34 +257,34 @@
  ticking = true;
  }
  }
- window.addEventListener('scroll', onScroll, { passive: true });
+ window.addEventListener(__R[76], onScroll, { passive: true });
 
  if (backToTop) {
- backToTop.addEventListener('click', () => {
- window.scrollTo({ top: 0, behavior: 'smooth' });
+ backToTop.addEventListener(__R[77], () => {
+ window.scrollTo({ top: 0, behavior: __R[78] });
  });
  }
 
- // ===== 読書位置の記憶 =====
- const POSITION_KEY = 'phoneCourse_scrollPos';
- const POSITION_CHAPTER_KEY = 'phoneCourse_lastChapter';
- const POSITION_SECTION_KEY = 'phoneCourse_lastSection';
- const POSITION_OFFSET_KEY = 'phoneCourse_lastOffset';
+ // ===== 阅读位置记忆 =====
+ const POSITION_KEY = __R[79];
+ const POSITION_CHAPTER_KEY = __R[80];
+ const POSITION_SECTION_KEY = __R[81];
+ const POSITION_OFFSET_KEY = __R[82];
  let savePosTimer = null;
  function saveReadingPosition() {
  const scrollY = window.scrollY;
- if (scrollY < 200) return; // 先頭付近は保存しない
+ if (scrollY < 200) return; // 太靠前不保存
  localStorage.setItem(POSITION_KEY, scrollY.toString());
- // 現在の章名を取得
- let currentChapter = '';
- let currentSectionId = '';
+ // 找到当前章节名、章 id 与章内偏移（恢复时按 id 定位，避免占位高度漂移）
+ let currentChapter = __R[83];
+ let currentSectionId = __R[84];
  let currentOffset = 0;
  const viewportTop = scrollY + 100;
  for (let i = sections.length - 1; i >= 0; i--) {
  if (sections[i].offsetTop <= viewportTop) {
- const h3 = sections[i].querySelector('h3');
+ const h3 = sections[i].querySelector(__R[85]);
  if (h3) currentChapter = h3.textContent;
- currentSectionId = sections[i].getAttribute('id') || '';
+ currentSectionId = sections[i].getAttribute(__R[86]) || __R[87];
  currentOffset = Math.max(0, scrollY - sections[i].offsetTop);
  break;
  }
@@ -268,174 +293,219 @@
  if (currentSectionId) {
  localStorage.setItem(POSITION_SECTION_KEY, currentSectionId);
  localStorage.setItem(POSITION_OFFSET_KEY, String(currentOffset));
+ // 分章页专用：按章 id 保存章内偏移（全局键只记“全书最后位置”）
+ try { localStorage.setItem(__R[88] + currentSectionId, String(currentOffset)); } catch (e) {}
  }
  }
- window.addEventListener('scroll', () => {
+ window.addEventListener(__R[89], () => {
  clearTimeout(savePosTimer);
  savePosTimer = setTimeout(saveReadingPosition, 1000);
  }, { passive: true });
 
- // ページ読み込み時に位置を復元
+ // 页面加载时恢复位置
+ // 分章页由 split 在 <html> 上写入 data-reader-mode/chapter-id；单文件没有这两个属性
+ const READER_MODE = document.documentElement.getAttribute(__R[90]) || __R[91];
+ const CHAPTER_ID = document.documentElement.getAttribute(__R[92]) || __R[93];
+
  function tryRestorePosition() {
- const savedPos = parseInt(localStorage.getItem(POSITION_KEY) || '0', 10);
- const savedChapter = localStorage.getItem(POSITION_CHAPTER_KEY) || '';
- const savedSectionId = localStorage.getItem(POSITION_SECTION_KEY) || '';
- const savedOffset = parseInt(localStorage.getItem(POSITION_OFFSET_KEY) || '0', 10);
+ let savedPos = parseInt(localStorage.getItem(POSITION_KEY) || __R[94], 10);
+ const savedChapter = localStorage.getItem(POSITION_CHAPTER_KEY) || __R[95];
+ let savedSectionId = localStorage.getItem(POSITION_SECTION_KEY) || __R[96];
+ const savedOffset = parseInt(localStorage.getItem(POSITION_OFFSET_KEY) || __R[97], 10);
+ if (READER_MODE === __R[98]) {
+ // 只有“上次读的就是本章”才恢复；翻到新章一律从顶部开始，且不弹提示
+ // （旧实现直接跳 savedPos，而 savedPos 是另一页的像素 → 每次翻章落在章尾）
+ if (!CHAPTER_ID || savedSectionId !== CHAPTER_ID) return;
+ let offset = 0;
+ try { offset = parseInt(localStorage.getItem(__R[99] + CHAPTER_ID) || __R[100], 10); } catch (e) {}
+ if (!(offset > 500)) return;
+ window.scrollTo({ top: offset, behavior: __R[101] });
+ savedSectionId = __R[102];
+ savedPos = offset;          // 复用下方统一的本地化 toast 逻辑
+ } else if (savedSectionId && !document.getElementById(savedSectionId)) {
+ // 单文件：保存的章节不在本文档里就留在顶部
+ savedSectionId = __R[103];
+ }
  if (savedPos > 500 && savedChapter && restoreToast && restoreToastText) {
  // 方案 W5：默认直达上次位置。优先按章节 id 定位：content-visibility 下
  // 直接跳 scrollY 会因未渲染章节的占位高度而漂移；先强制渲染该章再补章内偏移。
  const sectionEl = savedSectionId ? document.getElementById(savedSectionId) : null;
  if (sectionEl) {
- sectionEl.scrollIntoView({ behavior: 'instant', block: 'start' });
+ sectionEl.scrollIntoView({ behavior: __R[104], block: __R[105] });
  requestAnimationFrame(() => {
- window.scrollTo({ top: sectionEl.offsetTop + savedOffset, behavior: 'auto' });
+ window.scrollTo({ top: sectionEl.offsetTop + savedOffset, behavior: __R[106] });
  });
  } else {
- window.scrollTo({ top: savedPos, behavior: 'auto' });
+ window.scrollTo({ top: savedPos, behavior: __R[107] });
  }
- restoreToastText.textContent = `前回読んだところ：${savedChapter}`;
- setTimeout(() => restoreToast.classList.add('show'), 800);
- // 10秒後に自動的に隠す
- setTimeout(() => restoreToast.classList.remove('show'), 15000);
+ restoreToastText.textContent = __T(3)([savedChapter]);
+ setTimeout(() => restoreToast.classList.add(__R[108]), 800);
+ // 10秒后自动隐藏
+ setTimeout(() => restoreToast.classList.remove(__R[109]), 15000);
  }
  }
  if (restoreBtn) {
  // 位置已自动恢复：按钮改为「撤销」，把读者送回本次打开时的位置（顶部）
- restoreBtn.addEventListener('click', () => {
- window.scrollTo({ top: 0, behavior: 'smooth' });
- if (restoreToast) restoreToast.classList.remove('show');
+ restoreBtn.addEventListener(__R[110], () => {
+ window.scrollTo({ top: 0, behavior: __R[111] });
+ if (restoreToast) restoreToast.classList.remove(__R[112]);
  });
  }
  if (dismissBtn) {
- dismissBtn.addEventListener('click', () => {
- if (restoreToast) restoreToast.classList.remove('show');
+ dismissBtn.addEventListener(__R[113], () => {
+ if (restoreToast) restoreToast.classList.remove(__R[114]);
  });
  }
 
- // ===== スクロール出現アニメーション =====
+ // ===== 滚动入场动画 =====
  // 渐进增强：只有观察器可用时才启用隐藏态，否则正文保持默认可见
- const supportsIO = 'IntersectionObserver' in window;
- if (supportsIO) html.classList.add('anim-ready');
+ const supportsIO = __R[115] in window;
+ if (supportsIO) html.classList.add(__R[116]);
  const visibleObserver = supportsIO ? new IntersectionObserver((entries) => {
  entries.forEach(entry => {
  if (entry.isIntersecting || entry.intersectionRatio > 0) {
- entry.target.classList.add('visible');
+ entry.target.classList.add(__R[117]);
  visibleObserver.unobserve(entry.target);
  }
  });
- }, { rootMargin: '0px 0px -40px 0px', threshold: 0 }) : null;
+ }, { rootMargin: __R[118], threshold: 0 }) : null;
  // 阈值必须为 0：超长章节用 0.05 永远达不到，会整章白屏
  // 兜底：观察器若因任何原因未触发，2 秒后强制全部显示
  setTimeout(() => {
- sections.forEach(sec => sec.classList.add('visible'));
+ sections.forEach(sec => sec.classList.add(__R[119]));
  }, 2000);
- // ファーストビューの内容は最初から表示
+ // 第一屏的内容直接可见
  sections.forEach((sec, i) => {
  const rect = sec.getBoundingClientRect();
  if (!visibleObserver || rect.top < window.innerHeight) {
- sec.classList.add('visible');
+ sec.classList.add(__R[120]);
  } else {
  visibleObserver.observe(sec);
  }
  });
 
- // ===== サイドバーの開閉 =====
+ // ===== 侧边栏打开/关闭 =====
  function openSidebar() {
- sidebar.classList.remove('-translate-x-full');
- overlay.classList.remove('hidden');
- body.classList.add('overflow-hidden');
- if (menuToggle) menuToggle.setAttribute('aria-expanded', 'true');
+ sidebar.classList.remove(__R[121]);
+ overlay.classList.remove(__R[122]);
+ body.classList.add(__R[123]);
+ if (menuToggle) menuToggle.setAttribute(__R[124], __R[125]);
  }
  function closeSidebar() {
- sidebar.classList.add('-translate-x-full');
- overlay.classList.add('hidden');
- body.classList.remove('overflow-hidden');
- if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
+ sidebar.classList.add(__R[126]);
+ overlay.classList.add(__R[127]);
+ body.classList.remove(__R[128]);
+ if (menuToggle) menuToggle.setAttribute(__R[129], __R[130]);
  }
- if (menuToggle) menuToggle.addEventListener('click', () => {
- if (sidebar.classList.contains('-translate-x-full')) openSidebar();
+ if (menuToggle) menuToggle.addEventListener(__R[131], () => {
+ if (sidebar.classList.contains(__R[132])) openSidebar();
  else closeSidebar();
  });
- if (overlay) overlay.addEventListener('click', closeSidebar);
+ if (overlay) overlay.addEventListener(__R[133], closeSidebar);
 
- // クイックツール：目次を開く
- if (quickToc) quickToc.addEventListener('click', () => {
+ // 快捷工具：打开目录
+ if (quickToc) quickToc.addEventListener(__R[134], () => {
  if (window.innerWidth < 1024) openSidebar();
- else window.scrollTo({ top: 0, behavior: 'smooth' });
+ else window.scrollTo({ top: 0, behavior: __R[135] });
  });
 
- // ===== グローバルアンカーナビゲーション：固定ナビバーのオフセット補正 =====
- // 手動で座標計算せず scrollIntoView を使う：.content-section に
- // content-visibility:auto + contain-intrinsic-size(0 800px) のため、画面外の章は
- // 800px のプレースホルダーになり、getBoundingClientRect はその座標を返すため、直接 scrollTo
- // 誤った位置に落ちる（後ろの章ほどズレが累積）。scrollIntoView はブラウザが
- // 対象を必要に応じてレンダリングして位置決めし、html{scroll-padding-top:5rem} で固定
- // ナビバーの高さ。
+ // ===== 全局锚点导航：补偿固定导航栏偏移 =====
+ // 必须用 scrollIntoView 而非手动算坐标：.content-section 设了
+ // content-visibility:auto + contain-intrinsic-size(auto 500px)，屏幕外章节
+ // 按估算高度占位，getBoundingClientRect 拿到的是占位坐标，直接 scrollTo
+ // 会落到错误位置（越靠后的章节累计偏差越大）。scrollIntoView 由浏览器
+ // 负责按需渲染目标并定位，配合 html{scroll-padding-top:5rem} 抵消固定
+ // 导航栏高度。
  function scrollToAnchor(id) {
  const el = document.getElementById(id);
  if (!el) return;
- // 第一段階：instant モードで対象の章を強制レンダリングして位置決めし、content-visibility による
- // smooth スクロール中の遅延レンダリングによる位置ズレを防ぐ。
- el.scrollIntoView({ behavior: 'instant', block: 'start' });
- // 第二段階：対象のレンダリングと座標が安定した後、smooth スクロールを再度実行して滑らかにする。
+ // content-visibility:auto 下未渲染区块按估算高度占位，滚动落点会随
+ // 就地渲染（占位 → 实高）漂移。对策：instant 归位后跨帧校准——
+ // 渲染扩张发生在帧边界，同帧内量两次只会得到「没动」的假收敛，
+ // 必须等下一帧回读落点，不在导航栏下沿就再滚，几帧内收敛后再平滑。
+ const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+ let tries = 0;
+ const calibrate = () => {
+ tries += 1;
+ el.scrollIntoView({ behavior: __R[136], block: __R[137] });
  requestAnimationFrame(() => {
- el.scrollIntoView({ behavior: 'smooth', block: 'start' });
- el.classList.add('scroll-target-flash');
- setTimeout(() => el.classList.remove('scroll-target-flash'), 1200);
- });
+ const top = el.getBoundingClientRect().top;
+ if (tries < 8 && Math.abs(top - pad) > 2) {
+ calibrate();
+ return;
  }
- document.addEventListener('click', (e) => {
- const link = e.target.closest('a[href^="#"]');
+ requestAnimationFrame(() => {
+ el.scrollIntoView({ behavior: __R[138], block: __R[139] });
+ el.classList.add(__R[140]);
+ setTimeout(() => el.classList.remove(__R[141]), 1200);
+ });
+ });
+ };
+ calibrate();
+ // 渲染扩张（占位 → 实高）可能在校准收敛之后才落地，落点会被再推偏：
+ // 随后几拍复查，漂了就重新校准。每章只渲染一次，几拍内彻底稳定。
+ [300, 800, 1600].forEach(ms => setTimeout(() => {
+ if (Math.abs(el.getBoundingClientRect().top - pad) > 2) calibrate();
+ }, ms));
+ }
+ document.addEventListener(__R[142], (e) => {
+ const link = e.target.closest(__R[143]);
  if (!link) return;
- const href = link.getAttribute('href');
- if (!href || href === '#' || href === '#top') return;
+ const href = link.getAttribute(__R[144]);
+ if (!href || href === __R[145] || href === __R[146]) return;
  e.preventDefault();
  const targetId = href.slice(1);
  if (window.innerWidth < 1024) closeSidebar();
  requestAnimationFrame(() => scrollToAnchor(targetId));
  }, { passive: false });
 
- // ===== 目次の折りたたみ =====
- $$('.toc-toggle-btn').forEach(btn => {
- btn.addEventListener('click', (e) => {
+ // 初始 #hash 载入走同一套校准：现代浏览器对 content-visibility:auto 的目标
+ // 会先渲染再定位，这里补一次 instant 落点，兜住占位未渲染时的定位偏差。
+ window.addEventListener(__R[147], () => {
+ if (location.hash.length > 1) scrollToAnchor(location.hash.slice(1));
+ });
+
+ // ===== 目录折叠 =====
+ $$(__R[148]).forEach(btn => {
+ btn.addEventListener(__R[149], (e) => {
  e.preventDefault();
  e.stopPropagation();
  const targetId = btn.dataset.target;
  if (!targetId) return;
  const childList = document.getElementById(targetId);
  if (!childList) return;
- const icon = btn.querySelector('.toc-toggle-icon');
- const isOpen = childList.classList.contains('open');
- childList.classList.toggle('open', !isOpen);
+ const icon = btn.querySelector(__R[150]);
+ const isOpen = childList.classList.contains(__R[151]);
+ childList.classList.toggle(__R[152], !isOpen);
  if (icon) {
- icon.classList.toggle('fa-chevron-down', !isOpen);
- icon.classList.toggle('fa-chevron-up', isOpen);
+ icon.classList.toggle(__R[153], !isOpen);
+ icon.classList.toggle(__R[154], isOpen);
  }
  });
  });
 
- // ===== 目次のフィルター =====
+ // ===== 目录筛选 =====
  if (tocFilter && tocList) {
- tocFilter.addEventListener('input', () => {
+ tocFilter.addEventListener(__R[155], () => {
  const q = tocFilter.value.trim().toLowerCase();
- $$('.toc-parent', tocList).forEach(parent => {
+ $$(__R[156], tocList).forEach(parent => {
  let hasMatch = false;
- $$('a', parent).forEach(a => {
+ $$(__R[157], parent).forEach(a => {
  const txt = a.textContent.toLowerCase();
  const show = !q || txt.includes(q);
- a.closest('li').style.display = show ? '' : 'none';
+ a.closest(__R[158]).style.display = show ? __R[159] : __R[160];
  if (show) hasMatch = true;
  });
- parent.style.display = hasMatch ? '' : 'none';
+ parent.style.display = hasMatch ? __R[161] : __R[162];
  });
  });
  }
 
- // ===== 目次のハイライト =====
+ // ===== 目录高亮 =====
  const tocLinkMap = new Map();
- $$('#sidebar a').forEach(item => {
- const href = item.getAttribute('href');
- if (href && href.startsWith('#')) {
+ $$(__R[163]).forEach(item => {
+ const href = item.getAttribute(__R[164]);
+ if (href && href.startsWith(__R[165])) {
  tocLinkMap.set(href.slice(1), item);
  }
  });
@@ -443,40 +513,46 @@
  let currentActive = null;
  function ensureParentExpanded(link) {
  if (!link) return;
- const parentLi = link.closest('.toc-parent');
+ const parentLi = link.closest(__R[166]);
  if (!parentLi) return;
- const childList = parentLi.querySelector(':scope > ul.toc-child');
- if (childList && !childList.classList.contains('open')) {
- childList.classList.add('open');
- const btn = parentLi.querySelector('.toc-toggle-btn .toc-toggle-icon');
+ const childList = parentLi.querySelector(__R[167]);
+ if (childList && !childList.classList.contains(__R[168])) {
+ childList.classList.add(__R[169]);
+ const btn = parentLi.querySelector(__R[170]);
  if (btn) {
- btn.classList.remove('fa-chevron-up');
- btn.classList.add('fa-chevron-down');
+ btn.classList.remove(__R[171]);
+ btn.classList.add(__R[172]);
  }
  }
  }
- const observer = new IntersectionObserver((entries) => {
+ let observer = null;
+ if (__R[173] in window) {
+ observer = new IntersectionObserver((entries) => {
  entries.forEach(entry => {
  if (entry.isIntersecting) {
- const id = entry.target.getAttribute('id');
- if (currentActive) currentActive.classList.remove('active');
+ const id = entry.target.getAttribute(__R[174]);
+ if (currentActive) currentActive.classList.remove(__R[175]);
  const link = tocLinkMap.get(id);
  if (link) {
- link.classList.add('active');
+ link.classList.add(__R[176]);
  currentActive = link;
  ensureParentExpanded(link);
- try { link.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { link.scrollIntoView(); }
+ try { link.scrollIntoView({ block: __R[177], behavior: __R[178] }); } catch (e) { link.scrollIntoView(); }
  }
  }
  });
- }, { root: null, rootMargin: '0px 0px -60% 0px', threshold: 0 });
+ }, { root: null, rootMargin: __R[179], threshold: 0 });
 
- sections.forEach(section => observer.observe(section));
+ }
+ sections.forEach(section => { if (observer) observer.observe(section); });
 
- // ===== ブックマーク機能 =====
- const BOOKMARKS_KEY = 'phoneCourse_bookmarks';
+ // ===== 书签系统 =====
+ const BOOKMARKS_KEY = __R[180];
  function getBookmarks() {
- try { return JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || '[]'); } catch { return []; }
+ try {
+ const v = JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || __R[181]);
+ return Array.isArray(v) ? v.filter(x => typeof x === __R[182]) : [];
+ } catch (e) { return []; }
  }
  function saveBookmarks(bm) { localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(bm)); }
  function toggleBookmark(id) {
@@ -489,41 +565,44 @@
  }
  function isBookmarked(id) { return getBookmarks().includes(id); }
 
- // 各章にブックマークボタンを追加
+ // 给每个章节添加书签按钮
  sections.forEach(sec => {
  const id = sec.id;
  if (!id) return;
- const h3 = sec.querySelector('h3');
+ const h3 = sec.querySelector(__R[183]);
  if (!h3) return;
- const btn = document.createElement('button');
- btn.className = 'bookmark-btn' + (isBookmarked(id) ? ' active' : '');
- btn.innerHTML = '<span>' + (isBookmarked(id) ? 'ブックマーク済み' : 'ブックマーク') + '</span>';
- btn.setAttribute('aria-label', isBookmarked(id) ? 'ブックマーク解除' : 'この章をブックマーク');
- btn.addEventListener('click', () => {
+ const btn = document.createElement(__R[184]);
+ btn.className = __R[185] + (isBookmarked(id) ? __R[186] : __R[187]);
+ btn.innerHTML = __R[188] + (isBookmarked(id) ? __R[189] : __R[190]) + __R[191];
+ btn.setAttribute(__R[192], isBookmarked(id) ? __R[193] : __R[194]);
+ btn.addEventListener(__R[195], () => {
  const added = toggleBookmark(id);
- btn.classList.toggle('active', added);
- btn.querySelector('span').textContent = added ? 'ブックマーク済み' : 'ブックマーク';
- btn.setAttribute('aria-label', added ? 'ブックマーク解除' : 'この章をブックマーク');
- // サイドバーの表示を更新
+ btn.classList.toggle(__R[196], added);
+ btn.querySelector(__R[197]).textContent = added ? __R[198] : __R[199];
+ btn.setAttribute(__R[200], added ? __R[201] : __R[202]);
+ // 更新侧边栏标记
  updateTocBookmark(id, added);
  });
- // h3 の後に挿入
+ // 插入到h3后面
  h3.parentNode.insertBefore(btn, h3.nextSibling);
  });
 
  function updateTocBookmark(id, isBookmarked) {
  const tocLink = tocLinkMap.get(id);
  if (tocLink) {
- tocLink.classList.toggle('bookmarked', isBookmarked);
+ tocLink.classList.toggle(__R[203], isBookmarked);
  }
  }
- // サイドバーのブックマーク表示を初期化
+ // 初始化侧边栏书签标记
  getBookmarks().forEach(id => updateTocBookmark(id, true));
 
- // ===== 章の完了チェック =====
- const COMPLETED_KEY = 'phoneCourse_completed';
+ // ===== 章节完成勾选 =====
+ const COMPLETED_KEY = __R[204];
  function getCompleted() {
- try { return JSON.parse(localStorage.getItem(COMPLETED_KEY) || '[]'); } catch { return []; }
+ try {
+ const v = JSON.parse(localStorage.getItem(COMPLETED_KEY) || __R[205]);
+ return Array.isArray(v) ? v.filter(x => typeof x === __R[206]) : [];
+ } catch (e) { return []; }
  }
  function saveCompleted(arr) { localStorage.setItem(COMPLETED_KEY, JSON.stringify(arr)); }
  function toggleCompleted(id) {
@@ -539,25 +618,25 @@
  sections.forEach(sec => {
  const id = sec.id;
  if (!id) return;
- const h3 = sec.querySelector('h3');
+ const h3 = sec.querySelector(__R[207]);
  if (!h3) return;
- // meta バーまたは h3 の前の要素を見つける
+ // 找到meta条或h3前面的元素
  const metaDiv = h3.previousElementSibling;
- const check = document.createElement('button');
- check.className = 'chapter-check' + (isCompleted(id) ? ' checked' : '');
- check.innerHTML = '<span class="check-icon"></span><span>' + (isCompleted(id) ? '読了' : '読了にする') + '</span>';
- check.setAttribute('aria-label', isCompleted(id) ? '未読に戻す' : '読了としてマーク');
- check.addEventListener('click', () => {
+ const check = document.createElement(__R[208]);
+ check.className = __R[209] + (isCompleted(id) ? __R[210] : __R[211]);
+ check.innerHTML = __R[212] + (isCompleted(id) ? __R[213] : __R[214]) + __R[215];
+ check.setAttribute(__R[216], isCompleted(id) ? __R[217] : __R[218]);
+ check.addEventListener(__R[219], () => {
  const done = toggleCompleted(id);
- check.classList.toggle('checked', done);
- check.querySelector('span:last-child').textContent = done ? '読了' : '読了にする';
- check.setAttribute('aria-label', done ? '未読に戻す' : '読了としてマーク');
- // サイドバーを更新
+ check.classList.toggle(__R[220], done);
+ check.querySelector(__R[221]).textContent = done ? __R[222] : __R[223];
+ check.setAttribute(__R[224], done ? __R[225] : __R[226]);
+ // 更新侧边栏
  updateTocCompleted(id, done);
- // 完了進捗を更新
+ // 更新完成进度
  updateCompletedProgress();
  });
- if (metaDiv && metaDiv.classList.contains('flex')) {
+ if (metaDiv && metaDiv.classList.contains(__R[227])) {
  metaDiv.appendChild(check);
  } else {
  h3.parentNode.insertBefore(check, h3.nextSibling.nextSibling);
@@ -567,7 +646,7 @@
  function updateTocCompleted(id, done) {
  const tocLink = tocLinkMap.get(id);
  if (tocLink) {
- tocLink.classList.toggle('completed-toc', done);
+ tocLink.classList.toggle(__R[228], done);
  }
  }
  getCompleted().forEach(id => updateTocCompleted(id, true));
@@ -575,28 +654,53 @@
  function updateCompletedProgress() {
  const completed = getCompleted().length;
  if (readingProgressText) {
- // 完了数の表示も更新
+ // 也更新完成数显示
  const passed = parseInt(readingProgressText.textContent) || 0;
- readingProgressText.textContent = `${passed} / ${totalChapters} 章`;
+ readingProgressText.textContent = __T(4)([passed, totalChapters]);
  }
  }
 
- // ===== 検索（強化：キーボードナビゲーション＋結果カウント） =====
+ // ===== 搜索（增强：键盘导航 + 结果计数） =====
  let searchSelectedIdx = -1;
  let searchResultItems = [];
 
  // 方案 W5：不再预建全书索引。120 章 × textContent 全量拷进 JS 数组会让
  // 低端安卓首次搜索内存峰值翻倍；改为 runSearch 逐章扫描、只保留命中章。
+ function appendHighlighted(container, text, re) {
+ re.lastIndex = 0;
+ let last = 0, m;
+ while ((m = re.exec(text)) !== null) {
+ if (m.index > last) container.appendChild(document.createTextNode(text.slice(last, m.index)));
+ const mark = document.createElement(__R[229]);
+ mark.textContent = m[0];
+ container.appendChild(mark);
+ last = m.index + m[0].length;
+ if (m.index === re.lastIndex) re.lastIndex++;
+ }
+ if (last < text.length) container.appendChild(document.createTextNode(text.slice(last)));
+ }
+
+ function searchableSection(sec) {
+ if (!sec.__search) {
+ const clone = sec.cloneNode(true);
+ clone.querySelectorAll(__R[230]).forEach(n => n.remove());
+ const raw = clone.textContent || __R[231];
+ const h3 = clone.querySelector(__R[232]);
+ sec.__search = { text: raw, lower: raw.toLowerCase(),
+ title: h3 ? h3.textContent : __R[233] };
+ }
+ return sec.__search;
+ }
 
  function renderSearchPlaceholder(message) {
  if (searchResults) {
- searchResults.innerHTML = `<div class="p-4 text-center text-gray-400 text-sm">${message}</div>`;
+ searchResults.innerHTML = __T(5)([message]);
  }
  }
  function runSearch(query) {
- const normalizedQuery = (query || '').trim().toLowerCase();
+ const normalizedQuery = (query || __R[234]).trim().toLowerCase();
  if (!normalizedQuery) {
- renderSearchPlaceholder('キーワードを入力して検索');
+ renderSearchPlaceholder(__R[235]);
  searchSelectedIdx = -1;
  searchResultItems = [];
  return;
@@ -604,43 +708,54 @@
  const results = [];
  // 逐章读取 textContent：只保留命中的前 20 章，扫完一章即释放上一章
  for (const section of sections) {
- const id = section.getAttribute('id');
- const h3 = section.querySelector('h3');
- const title = h3 ? h3.textContent : '';
- const text = section.textContent;
- if (!title.toLowerCase().includes(normalizedQuery) &&
- !text.toLowerCase().includes(normalizedQuery)) continue;
- results.push({ id, title, text });
+ const id = section.getAttribute(__R[236]);
+ const info = searchableSection(section);
+ if (!info.title.toLowerCase().includes(normalizedQuery) &&
+ !info.lower.includes(normalizedQuery)) continue;
+ results.push({ id, title: info.title, text: info.text });
  if (results.length >= 20) break;
  }
 
  if (results.length === 0) {
- renderSearchPlaceholder('関連する内容が見つかりません');
+ renderSearchPlaceholder(__R[237]);
  searchSelectedIdx = -1;
  searchResultItems = [];
  return;
  }
 
- const countHtml = `<div class="px-4 py-2 text-xs text-gray-400 border-b border-gray-100 dark:border-gray-700">${results.length} 件見つかりました</div>`;
- searchResults.innerHTML = countHtml + results.map(item => {
+ const countHtml = __T(6)([results.length]);
+ searchResults.textContent = __R[238];
+ const countNode = document.createElement(__R[239]);
+ countNode.className = __R[240];
+ countNode.textContent = countHtml.replace(/<[^>]+>/g, __R[241]).trim();
+ searchResults.appendChild(countNode);
+
+ const re = new RegExp(normalizedQuery.replace(/[.*+?^${}()|[\]\\]/g, __R[242]), __R[243]);
+ results.forEach(item => {
  const idx = item.text.toLowerCase().indexOf(normalizedQuery);
  const start = Math.max(0, idx - 40);
  const end = Math.min(item.text.length, idx + normalizedQuery.length + 80);
- let excerpt = (start > 0 ? '...' : '') + item.text.slice(start, end) + (end < item.text.length ? '...' : '');
- const re = new RegExp(normalizedQuery.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
- const highlightedTitle = item.title.replace(re, '<mark>$&</mark>');
- const highlightedExcerpt = excerpt.replace(re, '<mark>$&</mark>');
- return `<div class="search-result-item" data-target="${item.id}">
- <div class="result-title">${highlightedTitle}</div>
- <div class="result-excerpt">${highlightedExcerpt}</div>
- </div>`;
- }).join('');
+ const excerpt = (start > 0 ? __R[244] : __R[245]) + item.text.slice(start, end) + (end < item.text.length ? __R[246] : __R[247]);
+ const el = document.createElement(__R[248]);
+ el.className = __R[249];
+ el.dataset.target = item.id;
+ const title = document.createElement(__R[250]);
+ title.className = __R[251];
+ appendHighlighted(title, item.title, re);
+ const ex = document.createElement(__R[252]);
+ ex.className = __R[253];
+ appendHighlighted(ex, excerpt, re);
+ el.appendChild(title);
+ el.appendChild(ex);
+ el.addEventListener(__R[254], () => { closeSearch(); scrollToAnchor(item.id); });
+ searchResults.appendChild(el);
+ });
 
- searchResultItems = $$('.search-result-item', searchResults);
+ searchResultItems = $$(__R[255], searchResults);
  searchSelectedIdx = -1;
 
  searchResultItems.forEach(el => {
- el.addEventListener('click', () => {
+ el.addEventListener(__R[256], () => {
  const targetId = el.dataset.target;
  if (targetId) {
  closeSearch();
@@ -651,8 +766,8 @@
  }
  function openSearch() {
  if (!searchOverlay) return;
- searchOverlay.classList.add('active');
- searchOverlay.setAttribute('aria-hidden', 'false');
+ searchOverlay.classList.add(__R[257]);
+ searchOverlay.setAttribute(__R[258], __R[259]);
  if (searchInput) {
  setTimeout(() => {
  searchInput.focus();
@@ -664,51 +779,51 @@
  }
  function closeSearch() {
  if (searchOverlay) {
- searchOverlay.classList.remove('active');
- searchOverlay.setAttribute('aria-hidden', 'true');
+ searchOverlay.classList.remove(__R[260]);
+ searchOverlay.setAttribute(__R[261], __R[262]);
  }
- if (searchInput) searchInput.value = '';
- renderSearchPlaceholder('キーワードを入力して検索');
+ if (searchInput) searchInput.value = __R[263];
+ renderSearchPlaceholder(__R[264]);
  searchSelectedIdx = -1;
  searchResultItems = [];
  }
 
  function updateSearchSelection() {
  searchResultItems.forEach((el, i) => {
- el.classList.toggle('selected', i === searchSelectedIdx);
+ el.classList.toggle(__R[265], i === searchSelectedIdx);
  });
  if (searchSelectedIdx >= 0 && searchResultItems[searchSelectedIdx]) {
- searchResultItems[searchSelectedIdx].scrollIntoView({ block: 'nearest' });
+ searchResultItems[searchSelectedIdx].scrollIntoView({ block: __R[266] });
  }
  }
 
- const searchToggle = $('#search-toggle');
- if (searchToggle) searchToggle.addEventListener('click', openSearch);
- if (quickSearch) quickSearch.addEventListener('click', openSearch);
- const searchClose = $('#search-close');
- if (searchClose) searchClose.addEventListener('click', closeSearch);
- if (searchOverlay) searchOverlay.addEventListener('click', (e) => {
+ const searchToggle = $(__R[267]);
+ if (searchToggle) searchToggle.addEventListener(__R[268], openSearch);
+ if (quickSearch) quickSearch.addEventListener(__R[269], openSearch);
+ const searchClose = $(__R[270]);
+ if (searchClose) searchClose.addEventListener(__R[271], closeSearch);
+ if (searchOverlay) searchOverlay.addEventListener(__R[272], (e) => {
  if (e.target === searchOverlay) closeSearch();
  });
 
  let searchTimer = null;
- if (searchInput) searchInput.addEventListener('input', () => {
+ if (searchInput) searchInput.addEventListener(__R[273], () => {
  clearTimeout(searchTimer);
  searchTimer = setTimeout(() => runSearch(searchInput.value), 200);
  });
 
- // 検索のキーボードナビゲーション
- if (searchInput) searchInput.addEventListener('keydown', (e) => {
+ // 搜索键盘导航
+ if (searchInput) searchInput.addEventListener(__R[274], (e) => {
  if (!searchResultItems.length) return;
- if (e.key === 'ArrowDown') {
+ if (e.key === __R[275]) {
  e.preventDefault();
  searchSelectedIdx = Math.min(searchSelectedIdx + 1, searchResultItems.length - 1);
  updateSearchSelection();
- } else if (e.key === 'ArrowUp') {
+ } else if (e.key === __R[276]) {
  e.preventDefault();
  searchSelectedIdx = Math.max(searchSelectedIdx - 1, 0);
  updateSearchSelection();
- } else if (e.key === 'Enter' && searchSelectedIdx >= 0) {
+ } else if (e.key === __R[277] && searchSelectedIdx >= 0) {
  e.preventDefault();
  const el = searchResultItems[searchSelectedIdx];
  if (el) {
@@ -721,120 +836,120 @@
  }
  });
 
- // ===== 文字サイズ =====
+ // ===== 字号 =====
  const DEFAULT_FONT_SIZE = 16;
  function setFontSize(size) {
- contentEl.style.fontSize = size + 'px';
- localStorage.setItem('fontSize', size + 'px');
+ contentEl.style.fontSize = size + __R[278];
+ localStorage.setItem(__R[279], size + __R[280]);
  }
- const savedFontSize = parseInt(localStorage.getItem('fontSize') || '', 10);
+ const savedFontSize = parseInt(localStorage.getItem(__R[281]) || __R[282], 10);
  setFontSize(Number.isFinite(savedFontSize) ? savedFontSize : DEFAULT_FONT_SIZE);
 
- $$('.font-size-btn').forEach(btn => {
- btn.addEventListener('click', () => {
+ $$(__R[283]).forEach(btn => {
+ btn.addEventListener(__R[284], () => {
  const action = btn.dataset.action;
  const current = parseFloat(getComputedStyle(contentEl).fontSize);
  let newSize;
- if (action === 'reset') newSize = DEFAULT_FONT_SIZE;
- else if (action === 'increase') newSize = Math.min(current + 2, 24);
+ if (action === __R[285]) newSize = DEFAULT_FONT_SIZE;
+ else if (action === __R[286]) newSize = Math.min(current + 2, 24);
  else newSize = Math.max(current - 2, 12);
  setFontSize(newSize);
  });
  });
 
- // ===== スワイプでサイドバーを閉じる =====
+ // ===== 触摸滑动关闭侧边栏 =====
  let touchStartX = 0;
  let touchStartY = 0;
- sidebar.addEventListener('touchstart', (e) => {
+ sidebar.addEventListener(__R[287], (e) => {
  touchStartX = e.touches[0].clientX;
  touchStartY = e.touches[0].clientY;
  }, { passive: true });
- sidebar.addEventListener('touchend', (e) => {
+ sidebar.addEventListener(__R[288], (e) => {
  const dx = e.changedTouches[0].clientX - touchStartX;
  const dy = Math.abs(e.changedTouches[0].clientY - touchStartY);
  if (dx < -60 && dy < 50 && window.innerWidth < 1024) closeSidebar();
  }, { passive: true });
 
- // ===== 章ナビゲーション =====
+ // ===== 章节导航 =====
  const sectionIds = sections.map(s => s.id);
  sections.forEach((section, i) => {
- const nav = document.createElement('div');
- nav.className = 'chapter-nav';
- let navHtml = '';
+ const nav = document.createElement(__R[289]);
+ nav.className = __R[290];
+ let navHtml = __R[291];
  if (i > 0) {
- navHtml += `<a href="#${sectionIds[i-1]}" class="prev"><span class="truncate">${sections[i-1].querySelector('h3')?.textContent || '前の章'}</span></a>`;
+ navHtml += __T(7)([sectionIds[i-1], (sections[i-1].querySelector('h3') || {}).textContent || '上一章']);
  } else {
- navHtml += '<span></span>';
+ navHtml += __R[292];
  }
  if (i < sections.length - 1) {
- navHtml += `<a href="#${sectionIds[i+1]}" class="next"><span class="truncate">${sections[i+1].querySelector('h3')?.textContent || '次の章'}</span></a>`;
+ navHtml += __T(8)([sectionIds[i+1], (sections[i+1].querySelector('h3') || {}).textContent || '下一章']);
  }
  nav.innerHTML = navHtml;
  section.appendChild(nav);
  });
 
- // ===== 印刷 =====
+ // ===== 打印 =====
  function doPrint() { window.print(); }
- if (printBtn) printBtn.addEventListener('click', doPrint);
- if (quickPrint) quickPrint.addEventListener('click', doPrint);
+ if (printBtn) printBtn.addEventListener(__R[293], doPrint);
+ if (quickPrint) quickPrint.addEventListener(__R[294], doPrint);
 
- // ===== グローバルキーボードショートカット =====
- const shortcutsOverlay = $('#shortcuts-overlay');
- const backupOverlay = $('#backup-overlay');
- function openShortcuts() { if (shortcutsOverlay) shortcutsOverlay.classList.add('active'); }
- function closeShortcuts() { if (shortcutsOverlay) shortcutsOverlay.classList.remove('active'); }
- function openBackup() { if (backupOverlay) backupOverlay.classList.add('active'); }
- function closeBackup() { if (backupOverlay) backupOverlay.classList.remove('active'); }
+ // ===== 全局键盘快捷键 =====
+ const shortcutsOverlay = $(__R[295]);
+ const backupOverlay = $(__R[296]);
+ function openShortcuts() { if (shortcutsOverlay) shortcutsOverlay.classList.add(__R[297]); }
+ function closeShortcuts() { if (shortcutsOverlay) shortcutsOverlay.classList.remove(__R[298]); }
+ function openBackup() { if (backupOverlay) backupOverlay.classList.add(__R[299]); }
+ function closeBackup() { if (backupOverlay) backupOverlay.classList.remove(__R[300]); }
 
- const quickShortcuts = $('#quick-shortcuts');
- const quickBackup = $('#quick-backup');
- if (quickShortcuts) quickShortcuts.addEventListener('click', openShortcuts);
- if (quickBackup) quickBackup.addEventListener('click', openBackup);
- const shortcutsClose = $('#shortcuts-close');
- const backupClose = $('#backup-close');
- if (shortcutsClose) shortcutsClose.addEventListener('click', closeShortcuts);
- if (backupClose) backupClose.addEventListener('click', closeBackup);
+ const quickShortcuts = $(__R[301]);
+ const quickBackup = $(__R[302]);
+ if (quickShortcuts) quickShortcuts.addEventListener(__R[303], openShortcuts);
+ if (quickBackup) quickBackup.addEventListener(__R[304], openBackup);
+ const shortcutsClose = $(__R[305]);
+ const backupClose = $(__R[306]);
+ if (shortcutsClose) shortcutsClose.addEventListener(__R[307], closeShortcuts);
+ if (backupClose) backupClose.addEventListener(__R[308], closeBackup);
 
- // オーバーレイをクリックでモーダルを閉じる
- if (shortcutsOverlay) shortcutsOverlay.addEventListener('click', (e) => {
+ // 点击遮罩关闭弹窗
+ if (shortcutsOverlay) shortcutsOverlay.addEventListener(__R[309], (e) => {
  if (e.target === shortcutsOverlay) closeShortcuts();
  });
- if (backupOverlay) backupOverlay.addEventListener('click', (e) => {
+ if (backupOverlay) backupOverlay.addEventListener(__R[310], (e) => {
  if (e.target === backupOverlay) closeBackup();
  });
 
- document.addEventListener('keydown', (e) => {
- if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
- if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+ document.addEventListener(__R[311], (e) => {
+ if ([__R[312], __R[313]].includes(e.target.tagName)) return;
+ if ((e.ctrlKey || e.metaKey) && e.key === __R[314]) {
  e.preventDefault();
- if (searchOverlay && searchOverlay.classList.contains('active')) closeSearch();
+ if (searchOverlay && searchOverlay.classList.contains(__R[315])) closeSearch();
  else openSearch();
- } else if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
- // ブラウザが印刷を処理済み
- } else if (e.key === 'Escape') {
- if (searchOverlay && searchOverlay.classList.contains('active')) closeSearch();
- if (shortcutsOverlay && shortcutsOverlay.classList.contains('active')) closeShortcuts();
- if (backupOverlay && backupOverlay.classList.contains('active')) closeBackup();
- } else if (e.key === 't' || e.key === 'T') {
+ } else if ((e.ctrlKey || e.metaKey) && e.key === __R[316]) {
+ // 浏览器已经处理打印
+ } else if (e.key === __R[317]) {
+ if (searchOverlay && searchOverlay.classList.contains(__R[318])) closeSearch();
+ if (shortcutsOverlay && shortcutsOverlay.classList.contains(__R[319])) closeShortcuts();
+ if (backupOverlay && backupOverlay.classList.contains(__R[320])) closeBackup();
+ } else if (e.key === __R[321] || e.key === __R[322]) {
  if (!e.ctrlKey && !e.metaKey) toggleTheme();
- } else if (e.key === '?') {
+ } else if (e.key === __R[323]) {
  if (!e.ctrlKey && !e.metaKey && shortcutsOverlay) {
- shortcutsOverlay.classList.contains('active') ? closeShortcuts() : openShortcuts();
+ shortcutsOverlay.classList.contains(__R[324]) ? closeShortcuts() : openShortcuts();
  }
  }
  });
 
- // ===== 連続読書日数のトラッキング =====
- const STREAK_KEY = 'reading-streak';
- const STREAK_DATE_KEY = 'reading-streak-date';
- const streakToast = $('#streak-toast');
- const streakToastText = $('#streak-toast-text');
+ // ===== 阅读连续天数追踪 =====
+ const STREAK_KEY = __R[325];
+ const STREAK_DATE_KEY = __R[326];
+ const streakToast = $(__R[327]);
+ const streakToastText = $(__R[328]);
 
  function updateStreak() {
  try {
  const today = new Date().toDateString();
  const lastDate = localStorage.getItem(STREAK_DATE_KEY);
- let streak = parseInt(localStorage.getItem(STREAK_KEY) || '0', 10);
+ let streak = parseInt(localStorage.getItem(STREAK_KEY) || __R[329], 10);
 
  if (lastDate !== today) {
  const yesterday = new Date(Date.now() - 86400000).toDateString();
@@ -846,25 +961,25 @@
  localStorage.setItem(STREAK_KEY, streak.toString());
  localStorage.setItem(STREAK_DATE_KEY, today);
 
- // 連続日数のトーストを表示
+ // 显示连续天数提示
  if (streak >= 2 && streakToast && streakToastText) {
- streakToastText.textContent = '🔥 連続読書 ' + streak + ' 日目！この調子で！';
- streakToast.classList.add('show');
- setTimeout(() => streakToast.classList.remove('show'), 5000);
+ streakToastText.textContent = __R[330] + streak + __R[331];
+ streakToast.classList.add(__R[332]);
+ setTimeout(() => streakToast.classList.remove(__R[333]), 5000);
  }
  }
- } catch(e) { /* localStorage が利用できない場合がある */ }
+ } catch(e) { /* localStorage 可能不可用 */ }
  }
  updateStreak();
 
- // ===== バックアップ/復元機能 =====
+ // ===== 备份/恢复功能 =====
  function exportBackup() {
  try {
  const data = {
- version: '3.0',
+ version: __R[334],
  exportDate: new Date().toISOString(),
- theme: localStorage.getItem('theme'),
- fontSize: localStorage.getItem('fontSize'),
+ theme: localStorage.getItem(__R[335]),
+ fontSize: localStorage.getItem(__R[336]),
  readingPosition: localStorage.getItem(POSITION_KEY),
  readingChapter: localStorage.getItem(POSITION_CHAPTER_KEY),
  streak: localStorage.getItem(STREAK_KEY),
@@ -874,34 +989,34 @@
  bookmarks: [],
  ratings: {}
  };
- // 健康セルフチェック状態を収集
+ // 收集健康自检状态
  for (let i = 0; i < 8; i++) {
- data.healthChecks[i] = localStorage.getItem('health-check-' + i);
+ data.healthChecks[i] = localStorage.getItem(__R[337] + i);
  }
- // 章の完了状態を収集
- $$('.chapter-check.checked').forEach(c => {
- const sec = c.closest('.content-section');
+ // 收集章节完成状态
+ $$(__R[338]).forEach(c => {
+ const sec = c.closest(__R[339]);
  if (sec) data.chapterChecks[sec.id] = true;
  });
- // ブックマークを収集
- $$('.toc-item.bookmarked').forEach(b => {
- data.bookmarks.push(b.getAttribute('href').replace('#', ''));
+ // 收藏书签
+ $$(__R[340]).forEach(b => {
+ data.bookmarks.push(b.getAttribute(__R[341]).replace(__R[342], __R[343]));
  });
- // 評価を収集
- $$('.chapter-rating').forEach(r => {
- const sec = r.closest('.content-section');
- if (sec) data.ratings[sec.id] = r.dataset.rating || '0';
+ // 收集评分
+ $$(__R[344]).forEach(r => {
+ const sec = r.closest(__R[345]);
+ if (sec) data.ratings[sec.id] = r.dataset.rating || __R[346];
  });
 
- const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+ const blob = new Blob([JSON.stringify(data, null, 2)], { type: __R[347] });
  const url = URL.createObjectURL(blob);
- const a = document.createElement('a');
+ const a = document.createElement(__R[348]);
  a.href = url;
- a.download = 'スマホ教室_読書バックアップ_' + new Date().toISOString().slice(0,10) + '.json';
+ a.download = __R[349] + new Date().toISOString().slice(0,10) + __R[350];
  a.click();
  URL.revokeObjectURL(url);
  } catch(e) {
- alert('バックアップの書き出しに失敗：' + e.message);
+ alert(__R[351] + e.message);
  }
  }
 
@@ -910,101 +1025,130 @@
  reader.onload = (e) => {
  try {
  const data = JSON.parse(e.target.result);
- if (data.theme) localStorage.setItem('theme', data.theme);
- if (data.fontSize) localStorage.setItem('fontSize', data.fontSize);
+ if (data.theme) localStorage.setItem(__R[352], data.theme);
+ if (data.fontSize) {
+ const fs = parseInt(data.fontSize, 10);
+ if (fs >= 12 && fs <= 32) localStorage.setItem(__R[353], fs + __R[354]);
+ }
  if (data.readingPosition) localStorage.setItem(POSITION_KEY, data.readingPosition);
  if (data.readingChapter) localStorage.setItem(POSITION_CHAPTER_KEY, data.readingChapter);
  if (data.streak) localStorage.setItem(STREAK_KEY, data.streak);
  if (data.streakDate) localStorage.setItem(STREAK_DATE_KEY, data.streakDate);
- // 健康セルフチェックを復元
+ // 恢复健康自检
  if (data.healthChecks) {
  Object.keys(data.healthChecks).forEach(i => {
- localStorage.setItem('health-check-' + i, data.healthChecks[i]);
+ localStorage.setItem(__R[355] + i, data.healthChecks[i]);
  });
  }
- // 章の完了状態を復元
+ // 恢复章节完成状态
  if (data.chapterChecks) {
  Object.keys(data.chapterChecks).forEach(id => {
  const sec = document.getElementById(id);
  if (sec) {
- const check = sec.querySelector('.chapter-check');
- if (check) check.classList.add('checked');
- const tocItem = document.querySelector('.toc-item[href="#' + id + '"]');
- if (tocItem) tocItem.classList.add('completed-toc');
+ const check = sec.querySelector(__R[356]);
+ if (check) check.classList.add(__R[357]);
+ const tocItem = document.querySelector(__R[358] + id + __R[359]);
+ if (tocItem) tocItem.classList.add(__R[360]);
  }
  });
  }
- // ブックマークを復元
+ // 恢复书签
  if (data.bookmarks) {
  data.bookmarks.forEach(id => {
- const tocItem = document.querySelector('.toc-item[href="#' + id + '"]');
- if (tocItem) tocItem.classList.add('bookmarked');
+ const tocItem = document.querySelector(__R[361] + id + __R[362]);
+ if (tocItem) tocItem.classList.add(__R[363]);
  });
  }
- alert('復元成功！ページを再読み込みしてすべてのデータを適用します。');
+ alert(__R[364]);
+ // 落盘：书签 / 已读 / 评分写回 localStorage（旧实现只改 DOM，刷新即丢）
+ try {
+ const ids = v => Array.isArray(v) ? v.filter(x => typeof x === __R[365] && /^[A-Za-z][\w-]*$/.test(x)) : [];
+ if (Array.isArray(data.chapterChecks)) saveCompleted(ids(data.chapterChecks));
+ else if (data.chapterChecks && typeof data.chapterChecks === __R[366]) saveCompleted(ids(Object.keys(data.chapterChecks)));
+ if (Array.isArray(data.bookmarks)) saveBookmarks(ids(data.bookmarks));
+ else if (data.bookmarks && typeof data.bookmarks === __R[367]) saveBookmarks(ids(Object.keys(data.bookmarks)));
+ if (data.ratings && typeof data.ratings === __R[368]) {
+ Object.keys(data.ratings).forEach(id => { if (/^[A-Za-z][\w-]*$/.test(id)) localStorage.setItem(__R[369] + id, String(parseInt(data.ratings[id], 10) || 0)); });
+ }
+ } catch (e) {}
  location.reload();
  } catch(err) {
- alert('復元に失敗：ファイル形式が正しくありません。' + err.message);
+ alert(__R[370] + err.message);
  }
  };
  reader.readAsText(file);
  }
 
  function resetAllData() {
- if (!confirm('すべての読書データを消去しますか？この操作は元に戻せません！先にバックアップを書き出すのをおすすめします。')) return;
- if (!confirm('再確認：すべての読書進捗、ブックマーク、評価が削除されます。続行しますか？')) return;
- localStorage.clear();
- alert('すべてのデータを消去しました。ページを再読み込みします。');
+ if (!confirm(__R[371])) return;
+ if (!confirm(__R[372])) return;
+ const OWNED = [__R[373], __R[374], __R[375], __R[376], __R[377], __R[378],
+ __R[379], __R[380], __R[381], __R[382], __R[383]];
+ Object.keys(localStorage).forEach(k => {
+ if (OWNED.some(p => k === p || k.indexOf(p) === 0)) { try { localStorage.removeItem(k); } catch (e) {} }
+ });
+ alert(__R[384]);
  location.reload();
  }
 
- const backupExport = $('#backup-export');
- const backupImportBtn = $('#backup-import-btn');
- const backupImportInput = $('#backup-import-input');
- const backupReset = $('#backup-reset');
- if (backupExport) backupExport.addEventListener('click', exportBackup);
+ const backupExport = $(__R[385]);
+ const backupImportBtn = $(__R[386]);
+ const backupImportInput = $(__R[387]);
+ const backupReset = $(__R[388]);
+ if (backupExport) backupExport.addEventListener(__R[389], exportBackup);
  if (backupImportBtn && backupImportInput) {
- backupImportBtn.addEventListener('click', () => backupImportInput.click());
+ backupImportBtn.addEventListener(__R[390], () => backupImportInput.click());
  }
- if (backupImportInput) backupImportInput.addEventListener('change', (e) => {
+ if (backupImportInput) backupImportInput.addEventListener(__R[391], (e) => {
  if (e.target.files[0]) importBackup(e.target.files[0]);
  });
- if (backupReset) backupReset.addEventListener('click', resetAllData);
+ if (backupReset) backupReset.addEventListener(__R[392], resetAllData);
 
- // ===== 章の評価システム =====
+ // ===== 章节评分系统 =====
  sections.forEach(sec => {
- const h3 = sec.querySelector('h3');
+ const h3 = sec.querySelector(__R[393]);
  if (!h3) return;
- const ratingDiv = document.createElement('div');
- ratingDiv.className = 'chapter-rating';
- ratingDiv.dataset.rating = localStorage.getItem('rating-' + sec.id) || '0';
+ const ratingDiv = document.createElement(__R[394]);
+ ratingDiv.className = __R[395];
+ ratingDiv.setAttribute(__R[396], __R[397]);
+ ratingDiv.setAttribute(__R[398], __R[399]);
+ ratingDiv.dataset.rating = localStorage.getItem(__R[400] + sec.id) || __R[401];
  for (let i = 1; i <= 5; i++) {
- const star = document.createElement('span');
- star.className = 'star';
- star.textContent = '★';
+ const star = document.createElement(__R[402]);
+ star.className = __R[403];
+ star.textContent = __R[404];
  star.dataset.value = i;
- star.addEventListener('click', () => {
+ star.setAttribute(__R[405], __R[406]);
+ star.setAttribute(__R[407], __R[408]);
+ star.setAttribute(__R[409], __T(9)([i]));
+ const chooseRating = () => {
  const current = parseInt(ratingDiv.dataset.rating, 10);
  const newRating = current === i ? 0 : i;
  ratingDiv.dataset.rating = newRating;
- localStorage.setItem('rating-' + sec.id, newRating);
+ localStorage.setItem(__R[410] + sec.id, newRating);
  updateStars(ratingDiv);
+ };
+ star.addEventListener(__R[411], chooseRating);
+ star.addEventListener(__R[412], (ev) => {
+ if (ev.key === __R[413] || ev.key === __R[414]) { ev.preventDefault(); chooseRating(); }
  });
  ratingDiv.appendChild(star);
  }
- // h3 の後に挿入
+ // 插入到h3后面
  h3.parentNode.insertBefore(ratingDiv, h3.nextSibling);
  updateStars(ratingDiv);
  });
 
  function updateStars(container) {
  const rating = parseInt(container.dataset.rating, 10);
- container.querySelectorAll('.star').forEach(s => {
- s.classList.toggle('active', parseInt(s.dataset.value, 10) <= rating);
+ container.querySelectorAll(__R[415]).forEach(s => {
+ const on = parseInt(s.dataset.value, 10) <= rating;
+ s.classList.toggle(__R[416], on);
+ s.setAttribute(__R[417], on ? __R[418] : __R[419]);
  });
  }
 
- // ===== scroll デバウンス最適化 =====
+ // ===== scroll 防抖优化 =====
  let scrollTicking = false;
  const originalOnScroll = onScroll;
  function debouncedScroll() {
@@ -1016,242 +1160,205 @@
  scrollTicking = true;
  }
  }
- window.removeEventListener('scroll', onScroll);
- window.addEventListener('scroll', debouncedScroll, { passive: true });
+ window.removeEventListener(__R[420], onScroll);
+ window.addEventListener(__R[421], debouncedScroll, { passive: true });
 
- // ===== システムのダークモード追従 =====
+ // ===== 系统深色模式跟随 =====
  if (window.matchMedia) {
- const mq = window.matchMedia('(prefers-color-scheme: dark)');
- if (mq.addEventListener) {
- mq.addEventListener('change', (e) => {
- if (!localStorage.getItem('theme')) {
- applyTheme(e.matches ? 'dark' : 'light');
- }
- });
- } else if (mq.addListener) {
- mq.addListener((e) => {
- if (!localStorage.getItem('theme')) {
- applyTheme(e.matches ? 'dark' : 'light');
- }
- });
- }
+ const mq = window.matchMedia(__R[422]);
+ const onSchemeChange = (e) => {
+ let cur = __R[423];
+ try { cur = localStorage.getItem(__R[424]) || __R[425]; } catch (err) {}
+ if (cur === __R[426]) applyTheme(__R[427], false);
+ };
+ if (mq.addEventListener) mq.addEventListener(__R[428], onSchemeChange);
+ else if (mq.addListener) mq.addListener(onSchemeChange);
  }
 
- // ===== 各章見出しにパンくずリストと難易度ラベルを自動追加 =====
+ // ===== 自动给每个章节标题添加面包屑与难度标签 =====
  sections.forEach(sec => {
- const id = sec.id || '';
- const h3 = sec.querySelector('h3');
+ const id = sec.id || __R[429];
+ const h3 = sec.querySelector(__R[430]);
  if (!h3) return;
 
- let level = 'intermediate';
- if (id.startsWith('di-ling') || id.startsWith('di-yi') || id.startsWith('di-er') || id.startsWith('di-san') || id.startsWith('di-er-shi-qi') || id.startsWith('di-er-shi-ba') || id.startsWith('di-er-shi-jiu') || id.startsWith('di-san-shi') || id.startsWith('fu-lu')) {
- level = 'beginner';
- } else if (id.startsWith('di-shi-wu') || id.startsWith('di-shi-liu') || id.startsWith('di-shi-qi') || id.startsWith('di-shi-ba') || id.startsWith('di-shi-jiu') || id.startsWith('di-er-shi')) {
- level = 'intermediate';
+ let level = __R[431];
+ if (id.startsWith(__R[432]) || id.startsWith(__R[433]) || id.startsWith(__R[434]) || id.startsWith(__R[435]) || id.startsWith(__R[436]) || id.startsWith(__R[437]) || id.startsWith(__R[438]) || id.startsWith(__R[439]) || id.startsWith(__R[440])) {
+ level = __R[441];
+ } else if (id.startsWith(__R[442]) || id.startsWith(__R[443]) || id.startsWith(__R[444]) || id.startsWith(__R[445]) || id.startsWith(__R[446]) || id.startsWith(__R[447])) {
+ level = __R[448];
  } else {
- level = 'advanced';
+ level = __R[449];
  }
 
- const text = sec.textContent || '';
+ const text = sec.textContent || __R[450];
  const cnChars = (text.match(/[\u4e00-\u9fa5]/g) || []).length;
  const minutes = Math.max(2, Math.round(cnChars / 400));
 
- const meta = document.createElement('div');
- meta.className = 'flex flex-wrap items-center gap-2 mb-2 text-xs';
- meta.innerHTML = `
- <span class="difficulty-tag difficulty-${level}">
- 
- ${level === 'beginner' ? '入門' : level === 'intermediate' ? '応用' : '上級'}
- </span>
- <span class="reading-time">
- 約 ${minutes} 分
- </span>
- `;
+ const meta = document.createElement(__R[451]);
+ meta.className = __R[452];
+ meta.innerHTML = __T(10)([level, level === 'beginner' ? '入门' : level === 'intermediate' ? '进阶' : '高阶', minutes]);
  h3.parentNode.insertBefore(meta, h3);
  });
 
- // ===== 章に「まとめ」ブロックを追加 =====
- function addChapterSummary(sec, points) {
- const div = document.createElement('div');
- div.className = 'chapter-summary';
- div.innerHTML = `<p class="font-semibold mb-1">この章のまとめ</p><ul class="list-disc pl-5 text-sm space-y-0.5">${points.map(p => `<li>${p}</li>`).join('')}</ul>`;
- const nav = sec.querySelector('.chapter-nav');
- if (nav) sec.insertBefore(div, nav);
- else sec.appendChild(div);
- }
- const summaries = {
- 'fu-lu-f': ['フォルダブルは成熟したが主流ではなく、「上積み」であって「困った時の救い」ではない', '横開き＝スマホ＋タブレット、縦開き＝携帯性＋外ディスプレイクイックビュー', '向いている人：ヘビーリーダー/ビジネス/ハーフオープン創作/携帯性重視の女性ユーザー', '選び方の6ポイント：ヒンジ方式、UTG内ディスプレイ、折り目、外ディスプレイサイズ、重量厚み、修理価格', '独自の使い方：分割マルチウィンドウ、90度ハーフオープン、外ディスプレイクイックビュー、デスクトップモード', '保守の要旨：低温で開閉しない、異物挟み込み防止、内側ディスプレイに普通フィルムを貼らない、ヒンジの防塵', '心の準備：折り目は残る、より重く厚い、バッテリーは並み、下取り額は低い、修理は高い', '選択哲学：買うのは独自のフォームファクターが必要だからで、「より先進」だからではない'],
- 'di-ling-zhang': ['本書の位置づけ：話せて手も動かせるデジタル解説書', '記号システムを理解：[ボタン]、>、太字、斜体の意味', 'スマホ容量が「目減り」する主な理由を知る', '自分のスマホ構成を自分でメモする習慣をつける', 'スマホ＝デジタル資産庫、予防第一が核心の考え方', 'データの価値はハードウェア本体を上回ることが多い'],
- 'di-yi-zhang': ['SoC＝CPU＋GPU＋NPU＋ISP＋モデムなどの集積', 'CPUのビッグ・リトルコア連携：性能とバッテリー持ちの両立', 'ディスプレイ OLED/LCD、リフレッシュレート、HDRの違い', 'カメラ系統の核心：センサーサイズ＞画素数', '端子の進化：Micro USB → Lightning → USB-C へ統一', '5G-Aは「通信・センシング融合」の新機能をもたらす'],
- 'di-yi-zhang-harmony': ['HarmonyOS＝分散型OS、設計段階から複数デバイスを考慮', 'HarmonyOS 4.3はAOSP互換、Androidアプリが動く', 'HarmonyOS NEXTは完全に独自、Androidアプリは非対応', 'アップグレード前に常用アプリのネイティブ版の有無を必ず確認'],
- 'di-er-zhang': ['3層ストレージ体系：本体/SDカード/クラウド', 'Androidのよくあるフォルダの意味（DCIM、Downloadなど）', 'データバックアップ＝クラウド＋ローカルの二重対策', '削除は消滅ではない、「上書き」して初めて本当に消える', 'よくあるファイル形式クイックリファレンス（画像/音声/動画/文書）', '「日時+イベント」の命名規則が基本', '72時間の自動クリアでSNSアプリのキャッシュ滞積を解消', '写真の二重保護：モザイク＋EXIF削除'],
- 'di-san-zhang': ['4G/5Gはそれぞれ役割があり、5G-Aは強化版', 'Wi-Fi 6/6E/7の主要な技術差', '公衆Wi-Fiは要注意、機密情報の入力を避ける', 'Bluetooth 5.xは継続進化、LE Audioが普及し始めた', 'NFCの通信距離は10cm以内、本質は物理的なセキュリティ'],
- 'di-si-zhang': ['アプリは公式ストアから入れるのが第一', 'APKパッケージ＝証明書＋リソース＋設定ファイル＋バイナリ', '「クリーンアップ/高速化」系アプリは要注意、常駐は正常な動作', 'アプリ署名検証による改ざん防止はシステムレベルの保護', 'ピュアモード＝公式ストアからのみインストール許可、マルウェア対策の最初の壁', '「電子寄生虫」とは、マルウェアを仕込まれた改造版アプリのこと', 'アプリストアの審査体制：ウイルススキャン＋権限審査＋開発者認証'],
- 'di-wu-zhang': ['ディスプレイ：解像度、リフレッシュレート、自動明るさ調整', 'サウンド：着信音/メディア/通知の音量を別々に管理', 'ストレージ：キャッシュと不要ファイルを定期的に整理', '生体認証：指紋 vs 顔、安全性は3D＞2D', 'スクリーンリーダー：iOSのVoiceOver/AndroidのTalkBackが視覚障害者の目になる', '拡大：高コントラスト、太字、カラーフィルターの3点セット', 'AI画像説明：AIが画像読み上げ、メニュー判読、認証コード判別を支援', 'リアルタイム字幕：聴覚障害ユーザーと騒がしい環境の救世主', 'RTT/TTY：声を失った人や聴覚障害のある人も電話ができる'],
- 'di-liu-zhang': ['ロック画面パスワード＋二要素認証が基本の防衛線', 'アプリ権限は必要な分だけ、最小権限の原則', '公衆Wi-Fiでは決済/ログインをしない', 'AI時代は見ても信じられない：顔すり替え・声真似・権威詐称・投資詐欺が横行', '打開策：動作確認＋合言葉検証＋二次確認', '写真共有前に個人情報をマスク、EXIFの位置と端末情報をオフに', 'IoT機器は初期パスワードを必ず変更', '詐欺に遭ったら覚える：うのみにしない、情報を出さない、送金しない'],
- 'di-qi-zhang-jichu': ['衛星通信：緊急時の「命綱」', '電波なし通信：遠距離トランシーバー、ネットなしでも通信可能', '車両事故検知：センサーフュージョンで重大な衝突を識別', 'NearLink（星閃）：低遅延ワイヤレス接続、可能性は大きい'],
- 'di-ba-zhang': ['通話録音は法令遵守に注意', 'iMessage/RCSで従来のSMSがリッチメッセージに進化', 'WeChatのチャット履歴は公式バックアップ機能を使う', 'メールアカウントは複数の一元管理に対応', '迷惑ブロック：システム判定＋ブラック/ホワイトリスト＋SMSキーワードフィルター', 'iOSの不明な発信者を消音で迷惑電話を防げるが、取りこぼしに注意', '誤表示は電話邦/360/騰訊やキャリアの窓口で申し立て可能'],
- 'di-jiu-zhang': ['WPS Officeは中国国内で最高の体験、Microsoft 365は互換性が最良', 'ノート3段階戦略：とりあえず記録→あとで読む→知識体系化', 'スマホスキャン：メモ/Microsoft Lens/白描/全能掃描王', 'クラウドストレージは目的別に組み合わせ：iCloud/OneDrive/百度/阿里雲盤、それぞれ得意な用途'],
- 'di-shi-zhang': ['支払いQRは見せた人に金が入る、絶対にスクショして送らない', '5分のセキュリティチェック：生体認証決済＋安全ロック＋パスワードレス決済確認＋デバイス管理', 'バス・地下鉄はスマホウォレットの仮想交通カード優先、オフラインでも使える', '医保電子証憑、社保照会、個税確定申告もスマホで完結', '詐欺防止の4つのしない：「安全口座」に送らない、支払いQRを見せない、知らないリンクを押さない、カード番号を教えない'],
- 'di-shi-yi-zhang': ['あるある4つ：レンズの汚れ、露出調整なし、フラッシュの乱用、デジタルズームの誤用', 'ナイトモードはマルチフレーム合成、2〜4秒しっかり保持', 'プロモード：ISOは低いほど画質が良く、シャッターで光を制御', '現像ワークフロー：補正→基本調整→部分仕上げ→スタイル化', 'スマート検索＋定期整理＋手動アルバム作成＝写真管理の3点セット'],
- 'di-shi-yi-zhang-advanced': ['動画の3要素：解像度、フレームレート、ビットレート', 'H.265はH.264より圧縮率が50%向上', 'ProResはAppleのプロ用コーデック、ファイルは巨大', 'HDR10/10+/Dolby Visionはそれぞれ役割が違う'],
- 'di-shi-er-zhang': ['網易雲はプレイリストコミュニティ、QQ音楽は楽曲ラインナップ最大、Apple Musicはシンプルでロスレス、Spotifyはレコメンドが強い', '小宇宙は中国語Podcastの第一選、倍速＋自動クリアを活用', 'ローカル動画はVLC（全形式）かnPlayer（ジェスチャー操作）', 'WeChat読書はハイライト共有＋Kindle同期、目保護モードは必ずオン', 'ゲームモードはフレームレートの安定を優先、本体が熱くなったら冷却ファンを'],
- 'di-shi-san-zhang': ['生産性ツール：TODO＋ポモドーロ＋カレンダー', '健康・運動：Appleヘルス/Google Fitがデータのハブ', 'ブラウザーはEdgeが第一、Copilotと併用で効率アップ', '検索で真偽を見分ける：公式ドメインを確認、.xyzなどの安価なTLDを避ける', 'クリーンアップは標準機能優先、Qingzhuoなどサードパーティは補助に、一括全消去は避ける', '迷惑対策アプリ：国家反詐欺センター＋ブランド管理アプリ＋キャリアの迷惑防止', 'スマホ標準の迷惑ブロック：iOSは不明な発信者を消音、Androidは各ブランドの電話アプリで有効化', '3層の重ね掛け：システムブロック＋キャリア＋反詐欺センター、誤ブロック防止にホワイトリスト', '気象警報：標準天気アプリ＋公式気象窓口、青黄橙赤の4段階で対応', '自然災害警報：気象＋防災の複数経路、豪雨・台風時は低地と看板から離れる', '地震警報≠地震予報：数秒〜数十秒の猶予。Androidは多くセキュリティ設定で有効化', 'TickTick（滴答清單）：TODO＋カレンダー＋ポモドーロ、自然言語で予定作成', '紙のスキャン：標準カメラ/スキャン王/Lens、はっきり撮ってからOCR', 'PCリモート操作：向日葵/ToDesk。知らない人にリモート操作アプリを入れろと言われたら詐欺', 'AI仕事術：Traeなど。重い作業はPCで、スマホから遠隔フォロー', 'LAN高速転送：LocalSend/AirDrop/飛鴿伝書；クリップボード：KDE Connect/ブランド間転送', '2FAワンタイムコード：Aegis/Microsoft Authenticator、バックアップコードは紙で2部'],
- 'di-shi-si-zhang': ['パスワードマネージャーなら覚えるのはマスターパスワード1つだけ', 'Bitwardenはオープンソース無料、1Passwordは使い心地が良い', 'マスターパスワードは長く複雑にし、二要素認証も有効に', 'パスワードのセキュリティ監査を定期的に', 'ゼロ知識アーキテクチャ：提供元にもパスワードは見えず、暗号化はローカルで完結', 'AES-256＋PBKDF2/Argon2 の鍵導出関数がパスワード管理の安全の要', 'LastPassの2022年事件の教訓：弱いマスターパスワードの利用者が最も危険', 'パスワード強度は「エントロピー」：長さ＋無作為性＞複雑な記号', 'HaveIBeenPwnedで流出を確認、1Password Watchtowerで異常を監視', 'PasskeyはFIDO2/WebAuthn準拠、フィッシング耐性がありパスワード送信も不要', 'Passkeyのデバイス間同期：iCloudキーチェーン/Googleパスワードマネージャーが対応済み', 'ハードウェアキー（YubiKey/Titan）はフィッシングとSIM乗っ取りに強く、高リスク層に最適', '1Passwordの共有ボールト＋Bitwardenの緊急アクセスで家族共有がより安全'],
- 'di-shi-wu-zhang': ['リチウム電池：こまめな充電OK、熱に弱く、経年劣化する', '健康状態が80%を下回るとバッテリー持ちが明らかに短くなる', '急速充電規格：PD/QC/VOOC/SuperChargeは互換なし', 'ワイヤレス充電Qi2は磁石アライメントを導入', '省電力の要：画面輝度を下げる＋バックグラウンド停止＋4Gへ切替'],
- 'di-shi-liu-zhang': ['アカウントはデジタル生活の戸籍簿、連絡先・写真・購入履歴・端末探しを束ねる', '3つの必須：二要素認証を有効化、回復キーを設定、「探す」が有効か確認', 'iCloud 5GBでは足りない、整理するか50GB（月6元）へアップグレード', '同期は双方向（削除したら両方消える）、バックアップは一方向のスナップショット（消しても残る）', 'Androidユーザーは個別に確認：ブランドクラウドバックアップ、Googleバックアップ、WeChatバックアップ'],
- 'di-shi-qi-zhang': ['デバイス間連携：Apple AirDrop/Huaweiマルチスクリーン連携/Xiaomi妙享/Windowsへの接続', 'TVへキャスト：iPhoneは画面ミラーリング、Androidは無線キャスト、失敗したら同じWi-Fiか確認', 'スマートウォッチ＝通知フィルタ＋健康ステーション＋手首で決済、ご両親への贈り物がいざという時に役立つ', 'スマートホームはエコシステムで選ぶ：Apple HomeKit/Xiaomi Mi Home/Huawei HarmonyOS Connect', '連携のセキュリティ：公共の場での画面出しはプライバシーに注意、古い端末は早めに解除'],
- 'di-shi-ba-zhang': ['端末全体のバックアップ：PCローカル（最も確実）＋クラウド（手間いらず）の二重対策', 'WeChatのチャット履歴が最も特別：公式バックアップ必須、機種変更ツールでは移せない', '3-2-1バックアップ法：データ3部、保存媒体2種類、遠隔地1か所', '機種変更：同じブランドは公式アプリ、別ブランドは事前にデータ中継の準備'],
- 'di-shi-jiu-zhang': ['動作重い・発熱の4ステップ：関連操作を思い出す→ストレージ確認→電力消費確認→電波確認', 'アプリ強制終了の標準フロー：再起動→更新→権限確認→キャッシュ削除→再インストール', '充電できない場合はまず充電ポートを掃除、ケーブル/アダプター交換でクロステストして原因特定', 'ネットにつながらない：機内モード切替→Wi-Fiを再接続→ルーター再起動', '再起動は大抵の奇妙な不具合を解決。修理は正規サービス窓口を選び、持込前にバックアップ＋アカウントをログアウト'],
- 'di-er-shi-zhang-jinjie': ['開発者モード：ビルド番号を7回連続タップで有効化', 'BLロック：メーカーの保護機能、解除は慎重に', 'Rootはリスクが利益を上回る、一般ユーザーには非推奨', 'MagiskもBL解除は必要だが、Root状態を隠せる'],
- 'di-er-shi-yi-zhang': ['VPN＝暗号化トンネル。無料VPNはかえってデータを盗む恐れ', '公衆Wi-Fiの中間者攻撃対策：HTTPS確認、自動接続オフ、重要操作はモバイル回線', 'HTTPSは4回のハンドシェイクで暗号化するが、フィッシングサイトもHTTPSを使える', 'DoH/DoTでDNS問い合わせを暗号化し、キャリアからの閲覧を防ぐ', 'シークレットモード＝ローカル消去のみ、ネット上の隠れ蓑ではない、ISPとサイトには見えている', 'セキュリティチェックリスト：Wi-Fi自動接続オフ、暗号化DNSへ変更、2FA有効化、アプリ権限確認、Juice Jacking対策'],
- 'di-er-shi-er-zhang': ['AIカメラ：シーン認識→マルチフレーム合成→AI最適化', '音声アシスタント：聞き取る→理解する→実行するの3段階', 'オンデバイスAI：速い、プライバシーに強い、オフライン対応', 'AI大規模モデルは汎用対話/執筆/翻訳/画像/学習に分かれる', '代表的な活用例：リアルタイム翻訳、AI消去、AI写真補正、文書処理、AI画像検索', 'CRISPEプロンプト框架：役割＋要望＋背景＋出力＋口調＋例', 'AIの利用ではハルシネーションとプライバシー流出に注意', '「役割-背景-タスク-制約」は取り組みやすいプロンプトの考え方', '良いプロンプトの特徴：具体的、背景あり、形式あり、制約あり、検証可能'],
- 'di-er-shi-san-zhang': ['自動化の要素：トリガー条件＋実行アクション＋任意の判断ロジック', 'iOSショートカット：ワンタップおはようフロー、自動省電力モード、QRコードで記帳', 'Android：自動タップ（画面マクロ）、Tasker（最強の自動化）、MacroDroid（初心者向け）', '落とし穴：位置トリガーの精度、iOSは手動確認が必要で自動実行されない、Taskerはアクセシビリティ権限が必要', '自動化の考え方：繰り返しの作業を条件→動作に、スマホがあなたの秘書に'],
- 'di-er-shi-si-zhang': ['Bootloaderは起動の門番、署名検証で改ざんを防ぐ', 'BL解除はブランドごとに方針が異なる（Xiaomi可/Huawei不可）', 'Rootの方法：Magisk/KernelSU/SuperSU', 'ROM書き換えの3類型：公式ROM/サードパーティRecovery/サードパーティROM'],
- 'di-er-shi-wu-zhang': ['古いスマホを売る：バックアップ→アカウントログアウト→暗号化消去→ダミーデータ充填後再消去', 'デジタル遺産：iCloudの遺産連絡先/Googleの非利用アカウント', '回収は公式の下取り優先、古い端末は監視カメラ/ナビとして再利用も'],
- 'di-er-shi-liu-zhang': ['AIスマホの3条件：オンデバイス大規模モデル、NPU性能TOPS、AI Agentのアプリ横断', '各社のAI戦略：Apple/Google/Huawei/Xiaomi/OPPO/vivo、それぞれ得意分野あり', '衛星通信：北斗短メッセージはミドル帯にも、天通通話はフラッグシップのまま', 'フォルダブル：ハードは成熟、アプリ対応は7割、ハーフオープン/分割表示が独自体験', '6Gはまだ先、Wi-Fi 7は実用化、Bluetooth LE Audioが普及し始めた', 'シリコンカーボン負極バッテリーで5000〜6000mAhがフラッグシップの標準に'],
- 'di-er-shi-qi-zhang': ['まずイージーモードか手動で文字/アイコンを大きく、環境を整えるだけで問題の大半は消える', '高齢者とスマホの3鉄則：急かさない、たとえ話、書き留める', '6大よくある詐欺は繰り返し注意、3つの防衛線で9割の詐欺を防げる', 'リモートサポートで遠くにいてもご両親のスマホをお助け', 'WeChatの介護モード＋音声入力が高齢者に最も実用的な2機能', 'SOS緊急通報と転倒検知、いざという時に命を救う設定'],
- 'di-er-shi-ba-zhang': ['機種選びの3段階：まずニーズ→次に予算→最後に機種', '見るべき核心スペックは5つ：SoC、ディスプレイ、カメラ、バッテリー充電、OSアップデート保証', '1500〜3500元はコスパ最高の狙い目ゾーン', '昨年のフラッグシップの方が今年のミドルレンジよりお得', '5つの罠：多レンズ詐欺、高画素の落とし穴、キャリア版、曲面ディスプレイ信仰、AI看板', '618とダブル11は1年でスマホ購入に最適な2つのタイミング'],
- 'di-er-shi-jiu-zhang': ['まずスクリーンタイムのデータを見る、現状把握が変化の第一歩', '娯楽アプリに使用制限、おやすみモードにタイマー設定、注意力を取り戻す', '20-20-20ルールが最も簡単で効果的な目の保護習慣', 'うつむいてスマホを見ると首に5〜6倍の負担、スマホを高く持ち＋定期的に首を動かす', '寝る1時間前からスマホを見ない、充電器は手の届かない所へ', '情報過多の不安の解消は「能動的に遮断」すること、「多く得る」ことではない'],
- 'di-san-shi-zhang': ['無線キャストの3勢力：AirPlay（Apple）、Miracast（Android）、DLNA（クロスプラットフォーム）', '有線キャストはより安定で遅延ゼロ、会議室にはHDMI変換ケーブル必携', 'Samsung DeX/Huaweiのデスクトップモードでスマホが軽オフィスPCに', '車載接続：CarPlay/Android Auto/HiCar/CarLifeの4方式', '会議室での画面出しの鉄則：事前テスト、プランB準備、通知プレビューをオフ'],
- 'di-san-shi-yi-zhang': ['撮る前に整理：誰が見るか、どんな価値を届けるか、どのプラットフォームに載せるか', '撮り始めの5つ：1080P/30fps、レンズを拭く、フォーカス露出ロック、縦横決め、グリッド線オン', 'カメラワーク5種：プッシュ、プル、パン、トラック、フォロー——安定が最優先', '編集は剪映（CapCut）：トリミング→トランジション→テロップ→BGM→書き出しの6ステップ', '最初の3秒で命運が決まる、1本の動画で伝えるのは1つのこと、続けることが才能より大事'],
- 'di-san-shi-er-zhang': ['スマホ紛失のゴールデン30分：他人のスマホで発信→リモートロック→SIM停止→決済凍結→知人へ連絡→警察届出', '詐欺被害後72時間：送金停止→証拠保全→96110に電話→警察届出→銀行連絡→パスワード変更', 'スマホのウイルス感染：セーフモード→怪しいアプリ削除→セキュリティスキャン→初期化（最終手段）', 'アカウント乗っ取り：パスワード変更→端末を強制ログアウト→ログイン履歴確認→二要素認証有効化→連携確認→決済確認', '脅迫メッセージの99.9%は詐欺、返信せず払わず、スクショしてブロック', 'AI顔偽造/音声偽造詐欺：まばたき・口の形・輪郭・光影の違和感をチェックし、顔を背けさせたり、プライベートな質問や既知の番号へのコールバックで確認', 'SIMスワップ乗っ取り：急に「圏外」になったら警戒。SIMカードPIN設定、キャリアの二段階認証、重要アカウントは認証アプリへ', '日常予防の5つ：ロック+2FA、端末を探す、SIM PIN、出所不明アプリを入れない、定期バックアップ', '地震・極端な天気：まず近くで避難、その後避離。安否は長電話よりSMSが省電力', '電波がない時は衛星SOSを優先（対応機種のみ）；警報と設定は第13章参照'],
- 'di-san-shi-san-zhang': ['Vision ProとARグラスはスマホ以外の新しいコンピューティング入口だが、短期間でスマホを置き換えるのは難しい', 'ブレイン・マシン・インターフェースは消費者向けまで10〜20年、倫理問題が技術成熟に先行', 'スマホは「不可視」化へ進化、デバイス中心からアイデンティティ中心へ', 'AI倫理、データ主権、デジタル格差は今後10年の核心課題', 'つながりつつ自立も保つ、デジタル生活の変わらぬ哲学'],
- };
- Object.keys(summaries).forEach(id => {
- const sec = document.getElementById(id);
- // インラインまとめのある章はスキップし重複を避ける
- if (sec && !sec.querySelector('.chapter-summary')) {
- addChapterSummary(sec, summaries[id]);
- }
- });
 
- // ===== コピーボタン（kbd 要素に追加） =====
- $$('.kbd').forEach(kbd => {
- const btn = document.createElement('button');
- btn.className = 'copy-btn';
- btn.innerHTML = '';
- btn.setAttribute('aria-label', 'コピー');
- btn.addEventListener('click', () => {
+ // ===== 复制按钮（给 kbd 元素添加） =====
+ $$(__R[453]).forEach(kbd => {
+ const btn = document.createElement(__R[454]);
+ btn.className = __R[455];
+ btn.innerHTML = __R[456];
+ btn.setAttribute(__R[457], __R[458]);
+ btn.addEventListener(__R[459], () => {
  const text = kbd.textContent.trim();
- navigator.clipboard.writeText(text).then(() => {
- btn.classList.add('copied');
- btn.innerHTML = '';
+ const onCopied = () => {
+ btn.classList.add(__R[460]);
+ btn.innerHTML = __R[461];
  setTimeout(() => {
- btn.classList.remove('copied');
- btn.innerHTML = '';
+ btn.classList.remove(__R[462]);
+ btn.innerHTML = __R[463];
  }, 1500);
- }).catch(() => {});
+ };
+ const onCopyFailed = () => { btn.title = __R[464]; };
+ const legacyCopy = () => {
+ const ta = document.createElement(__R[465]);
+ ta.value = text;
+ ta.setAttribute(__R[466], __R[467]);
+ ta.style.position = __R[468];
+ ta.style.opacity = __R[469];
+ document.body.appendChild(ta);
+ ta.select();
+ let ok = false;
+ try { ok = document.execCommand(__R[470]); } catch (e) {}
+ document.body.removeChild(ta);
+ return ok;
+ };
+ // 非安全上下文 / 旧浏览器可能没有 navigator.clipboard，需判空并降级
+ if (navigator.clipboard && navigator.clipboard.writeText) {
+ navigator.clipboard.writeText(text).then(onCopied).catch(() => {
+ if (legacyCopy()) onCopied(); else onCopyFailed();
+ });
+ } else {
+ if (legacyCopy()) onCopied(); else onCopyFailed();
+ }
  });
  kbd.parentNode.insertBefore(btn, kbd.nextSibling);
  });
 
- // ===== 折りたたみ可能な長文（h4 レベル） =====
+ // ===== 可折叠长内容（h4 级别） =====
  sections.forEach(sec => {
- const h4s = $$('h4', sec);
- h4s.forEach(h4 => {
- // 内容の長い h4 段落にのみ折りたたみを追加
+ const h4s = $$(__R[471], sec);
+ h4s.forEach((h4, hi) => {
+ // 只对内容较长的h4段落添加折叠
  let sibling = h4.nextElementSibling;
  let contentLength = 0;
  let elements = [];
- while (sibling && !sibling.matches('h4, h3, .chapter-nav, .chapter-summary')) {
- contentLength += (sibling.textContent || '').length;
+ while (sibling && !sibling.matches(__R[472])) {
+ contentLength += (sibling.textContent || __R[473]).length;
  elements.push(sibling);
  sibling = sibling.nextElementSibling;
  }
  if (contentLength > 800) {
- // 折りたたみヘッダーを追加
- const header = document.createElement('div');
- header.className = 'collapsible-header';
- header.innerHTML = '' + h4.innerHTML;
+ // 添加折叠头
+ const header = document.createElement(__R[474]);
+ header.className = __R[475];
+ header.innerHTML = __R[476] + h4.innerHTML;
+ header.setAttribute(__R[477], __R[478]);
+ header.setAttribute(__R[479], __R[480]);
+ header.setAttribute(__R[481], __R[482]);
  if (h4.id) header.id = h4.id;
  h4.replaceWith(header);
 
- const body = document.createElement('div');
- body.className = 'collapsible-body';
+ const body = document.createElement(__R[483]);
+ body.className = __R[484];
+ body.id = sec.id + __R[485] + hi + __R[486];
+ header.setAttribute(__R[487], body.id);
  elements.forEach(el => body.appendChild(el));
 
  header.after(body);
 
- header.addEventListener('click', () => {
- const isCollapsed = body.classList.contains('collapsed');
- body.classList.toggle('collapsed', !isCollapsed);
- header.classList.toggle('collapsed', !isCollapsed);
+ const toggleCollapse = () => {
+ const isCollapsed = body.classList.contains(__R[488]);
+ body.classList.toggle(__R[489], !isCollapsed);
+ header.classList.toggle(__R[490], !isCollapsed);
+ header.setAttribute(__R[491], isCollapsed ? __R[492] : __R[493]);
+ };
+ header.addEventListener(__R[494], toggleCollapse);
+ header.addEventListener(__R[495], (ev) => {
+ if (ev.key === __R[496] || ev.key === __R[497]) { ev.preventDefault(); toggleCollapse(); }
  });
  }
  });
  });
 
- // ===== ラーニングダッシュボード：読書進捗＋スマホ健康セルフチェック =====
- const dashProgressRing = $('#progress-ring-fg');
- const progressPercent = $('#progress-percent');
- const readCountEl = $('#read-count');
- const bookmarkCountEl = $('#bookmark-count');
- const lastChapterEl = $('#last-chapter');
- const healthScoreEl = $('#health-score');
- const healthBarEl = $('#health-bar');
- const healthMsgEl = $('#health-msg');
- const checkInputs = $$('.check-input');
+ // ===== 学习仪表盘：阅读进度 + 手机健康自检 =====
+ const dashProgressRing = $(__R[498]);
+ const progressPercent = $(__R[499]);
+ const readCountEl = $(__R[500]);
+ const bookmarkCountEl = $(__R[501]);
+ const lastChapterEl = $(__R[502]);
+ const healthScoreEl = $(__R[503]);
+ const healthBarEl = $(__R[504]);
+ const healthMsgEl = $(__R[505]);
+ const checkInputs = $$(__R[506]);
  const DASH_RING_CIRCUMFERENCE = 213.6;
 
  function updateDashboard() {
- // 読書の進捗
- const completed = $$('.chapter-check.checked').length;
+ // 阅读进度
+ const completed = $$(__R[507]).length;
  const total = sections.length;
  const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
  if (dashProgressRing) {
  dashProgressRing.style.strokeDashoffset = DASH_RING_CIRCUMFERENCE * (1 - pct / 100);
  }
- if (progressPercent) progressPercent.textContent = pct + '%';
- if (readCountEl) readCountEl.textContent = completed + ' / ' + total;
+ if (progressPercent) progressPercent.textContent = pct + __R[508];
+ if (readCountEl) readCountEl.textContent = completed + __R[509] + total;
 
- // ブックマーク数
- const bookmarks = $$('.toc-item.bookmarked').length;
+ // 书签数
+ const bookmarks = $$(__R[510]).length;
  if (bookmarkCountEl) bookmarkCountEl.textContent = bookmarks;
 
- // 前回の章
- const lastCh = localStorage.getItem(POSITION_CHAPTER_KEY) || '';
- if (lastChapterEl) lastChapterEl.textContent = lastCh || '—';
+ // 上次章节
+ const lastCh = localStorage.getItem(POSITION_CHAPTER_KEY) || __R[511];
+ if (lastChapterEl) lastChapterEl.textContent = lastCh || __R[512];
 
- // 健康セルフチェック
+ // 健康自检
  const checked = checkInputs.filter(c => c.checked).length;
  const totalChecks = checkInputs.length;
  const healthPct = totalChecks > 0 ? Math.round((checked / totalChecks) * 100) : 0;
- if (healthScoreEl) healthScoreEl.textContent = checked + ' / ' + totalChecks;
- if (healthBarEl) healthBarEl.style.width = healthPct + '%';
+ if (healthScoreEl) healthScoreEl.textContent = checked + __R[513] + totalChecks;
+ if (healthBarEl) healthBarEl.style.width = healthPct + __R[514];
  if (healthMsgEl) {
- if (checked === totalChecks) healthMsgEl.innerHTML = '満点！スマホのセキュリティ状況は優秀です';
- else if (checked >= totalChecks * 0.7) healthMsgEl.textContent = 'いいですね！あと ' + (totalChecks - checked) + ' 項を改善できます';
- else if (checked >= totalChecks * 0.4) healthMsgEl.textContent = '及第点、未チェックのセキュリティ項目を優先的に対応を';
- else healthMsgEl.innerHTML = 'スマホにセキュリティリスクがあります。早めに対処しましょう';
+ if (checked === totalChecks) healthMsgEl.innerHTML = __R[515];
+ else if (checked >= totalChecks * 0.7) healthMsgEl.textContent = __R[516] + (totalChecks - checked) + __R[517];
+ else if (checked >= totalChecks * 0.4) healthMsgEl.textContent = __R[518];
+ else healthMsgEl.innerHTML = __R[519];
  }
  }
 
- // セルフチェック状態を復元
+ // 恢复自检状态
  checkInputs.forEach((input, i) => {
- const saved = localStorage.getItem('health-check-' + i);
- if (saved === 'true') input.checked = true;
- input.addEventListener('change', () => {
- localStorage.setItem('health-check-' + i, input.checked);
+ const saved = localStorage.getItem(__R[520] + i);
+ if (saved === __R[521]) input.checked = true;
+ input.addEventListener(__R[522], () => {
+ localStorage.setItem(__R[523] + i, input.checked);
  updateDashboard();
  });
  });
 
  updateDashboard();
- // 3秒ごとに更新（章の完了チェックの変化を検出）
+ // 每隔3秒刷新一次（捕获章节完成勾选的变化）
  setInterval(updateDashboard, 3000);
 
- // ===== 音声読み上げ（TTS）=====
- const ttsControls = $('#tts-controls');
- const ttsPlayBtn = $('#tts-play');
- const ttsPrevBtn = $('#tts-prev');
- const ttsNextBtn = $('#tts-next');
- const ttsStopBtn = $('#tts-stop');
- const ttsSpeedUp = $('#tts-speed-up');
- const ttsSpeedDown = $('#tts-speed-down');
- const ttsSpeedDisplay = $('#tts-speed-display');
- const ttsLabel = $('#tts-label');
- const quickTtsBtn = $('#quick-tts');
+ // ===== 语音朗读（TTS）=====
+ const ttsControls = $(__R[524]);
+ const ttsPlayBtn = $(__R[525]);
+ const ttsPrevBtn = $(__R[526]);
+ const ttsNextBtn = $(__R[527]);
+ const ttsStopBtn = $(__R[528]);
+ const ttsSpeedUp = $(__R[529]);
+ const ttsSpeedDown = $(__R[530]);
+ const ttsSpeedDisplay = $(__R[531]);
+ const ttsLabel = $(__R[532]);
+ const quickTtsBtn = $(__R[533]);
  let ttsUtterance = null;
  let ttsSpeed = 1.0;
  let ttsActive = false;
@@ -1260,23 +1367,23 @@
  const ttsSectionIds = sections.map(s => s.id);
 
  function updateTtsSpeedDisplay() {
- ttsSpeedDisplay.textContent = ttsSpeed.toFixed(1) + 'x';
+ ttsSpeedDisplay.textContent = ttsSpeed.toFixed(1) + __R[534];
  }
 
  function getSectionText(sec) {
- if (!sec) return '';
- // 読み上げ不要の要素を複製して削除
+ if (!sec) return __R[535];
+ // 克隆并移除不需要朗读的元素
  const clone = sec.cloneNode(true);
- const removes = clone.querySelectorAll('.chapter-nav, .chapter-summary, .practice-box, .bookmark-btn, .chapter-check, .copy-btn, .collapsible-header, .collapsible-body');
+ const removes = clone.querySelectorAll(__R[536]);
  removes.forEach(el => el.remove());
- // 折りたたみ本体を削除しつつテキストは残す
- const text = clone.textContent.replace(/\s+/g, ' ').trim();
+ // 移除折叠体但保留其文字内容
+ const text = clone.textContent.replace(/\s+/g, __R[537]).trim();
  return text;
  }
 
  function speakSection(index) {
- if (!('speechSynthesis' in window)) {
- alert('申し訳ありません、このブラウザーは音声読み上げに対応していません。ChromeかEdgeをおすすめします。');
+ if (!(__R[538] in window)) {
+ alert(__R[539]);
  return;
  }
  if (index < 0 || index >= sections.length) return;
@@ -1287,30 +1394,30 @@
  const text = getSectionText(sec);
  if (!text) return;
 
- const h3 = sec.querySelector('h3');
- ttsLabel.textContent = h3 ? h3.textContent : 'タイトルなしの章';
+ const h3 = sec.querySelector(__R[540]);
+ ttsLabel.textContent = h3 ? h3.textContent : __R[541];
 
  ttsUtterance = new SpeechSynthesisUtterance(text);
- ttsUtterance.lang = 'ja-JP';
+ ttsUtterance.lang = __R[542];
  ttsUtterance.rate = ttsSpeed;
  ttsUtterance.pitch = 1.0;
  ttsUtterance.volume = 1.0;
 
- // より自然な日本語音声を使用する
+ // 尝试使用更自然的中文语音
  const voices = window.speechSynthesis.getVoices();
- const zhVoice = voices.find(v => v.lang.startsWith('ja'));
+ const zhVoice = voices.find(v => v.lang.startsWith(__R[543]) || v.lang.startsWith(__R[544]) || v.lang.startsWith(__R[545]));
  if (zhVoice) ttsUtterance.voice = zhVoice;
 
  ttsUtterance.onstart = () => {
  ttsActive = true;
- ttsPlayBtn.classList.add('playing');
- ttsPlayBtn.querySelector('.tts-ico').textContent = '⏸';
- ttsControls.classList.add('active');
- if (quickTtsBtn) quickTtsBtn.classList.add('tts-active');
+ ttsPlayBtn.classList.add(__R[546]);
+ ttsPlayBtn.querySelector(__R[547]).textContent = __R[548];
+ ttsControls.classList.add(__R[549]);
+ if (quickTtsBtn) quickTtsBtn.classList.add(__R[550]);
  };
 
  ttsUtterance.onend = () => {
- // 次の章を自動再生
+ // 自动播放下一章节
  if (ttsSectionIndex < sections.length - 1 && ttsActive) {
  ttsSectionIndex++;
  speakSection(ttsSectionIndex);
@@ -1320,8 +1427,8 @@
  };
 
  ttsUtterance.onerror = (e) => {
- if (e.error !== 'interrupted' && e.error !== 'canceled') {
- console.warn('TTS error:', e.error);
+ if (e.error !== __R[551] && e.error !== __R[552]) {
+ console.warn(__R[553], e.error);
  }
  stopTts();
  };
@@ -1332,9 +1439,9 @@
 
  function toggleTtsPlay() {
  if (!ttsActive) {
- // 現在表示中の章を見つける
+ // 找到当前可见章节
  if (ttsSectionIndex < 0) {
- // 先頭、または現在のスクロール位置に最も近い章から開始
+ // 从头开始或从当前滚动位置最近的章节开始
  const scrollCenter = window.scrollY + window.innerHeight / 2;
  let closestIdx = 0;
  let closestDist = Infinity;
@@ -1353,12 +1460,12 @@
  } else if (window.speechSynthesis.speaking) {
  if (window.speechSynthesis.paused) {
  window.speechSynthesis.resume();
- ttsPlayBtn.classList.add('playing');
- ttsPlayBtn.querySelector('.tts-ico').textContent = '⏸';
+ ttsPlayBtn.classList.add(__R[554]);
+ ttsPlayBtn.querySelector(__R[555]).textContent = __R[556];
  } else {
  window.speechSynthesis.pause();
- ttsPlayBtn.classList.remove('playing');
- ttsPlayBtn.querySelector('.tts-ico').textContent = '▶';
+ ttsPlayBtn.classList.remove(__R[557]);
+ ttsPlayBtn.querySelector(__R[558]).textContent = __R[559];
  }
  }
  }
@@ -1368,40 +1475,40 @@
  ttsActive = false;
  ttsSectionIndex = -1;
  ttsUtterance = null;
- ttsPlayBtn.classList.remove('playing');
- ttsPlayBtn.querySelector('.tts-ico').textContent = '▶';
- ttsControls.classList.remove('active');
- ttsLabel.textContent = '未再生';
- if (quickTtsBtn) quickTtsBtn.classList.remove('tts-active');
+ ttsPlayBtn.classList.remove(__R[560]);
+ ttsPlayBtn.querySelector(__R[561]).textContent = __R[562];
+ ttsControls.classList.remove(__R[563]);
+ ttsLabel.textContent = __R[564];
+ if (quickTtsBtn) quickTtsBtn.classList.remove(__R[565]);
  }
 
- // イベントのバインド
- if (ttsPlayBtn) ttsPlayBtn.addEventListener('click', toggleTtsPlay);
- if (ttsStopBtn) ttsStopBtn.addEventListener('click', stopTts);
- if (ttsPrevBtn) ttsPrevBtn.addEventListener('click', () => {
+ // 事件绑定
+ if (ttsPlayBtn) ttsPlayBtn.addEventListener(__R[566], toggleTtsPlay);
+ if (ttsStopBtn) ttsStopBtn.addEventListener(__R[567], stopTts);
+ if (ttsPrevBtn) ttsPrevBtn.addEventListener(__R[568], () => {
  if (ttsSectionIndex > 0) {
  ttsSectionIndex -= 2;
  if (ttsSectionIndex < 0) ttsSectionIndex = 0;
  speakSection(ttsSectionIndex);
  }
  });
- if (ttsNextBtn) ttsNextBtn.addEventListener('click', () => {
+ if (ttsNextBtn) ttsNextBtn.addEventListener(__R[569], () => {
  if (ttsSectionIndex < sections.length - 1) {
  speakSection(ttsSectionIndex + 1);
  }
  });
- if (ttsSpeedUp) ttsSpeedUp.addEventListener('click', () => {
+ if (ttsSpeedUp) ttsSpeedUp.addEventListener(__R[570], () => {
  ttsSpeed = Math.min(2.5, ttsSpeed + 0.25);
  updateTtsSpeedDisplay();
  if (ttsActive && ttsUtterance) {
  ttsUtterance.rate = ttsSpeed;
- // 現在のセグメントを作り直して再生
+ // 重新创建并播放当前段落
  const idx = ttsSectionIndex;
  window.speechSynthesis.cancel();
  setTimeout(() => { if (ttsActive) speakSection(idx); }, 100);
  }
  });
- if (ttsSpeedDown) ttsSpeedDown.addEventListener('click', () => {
+ if (ttsSpeedDown) ttsSpeedDown.addEventListener(__R[571], () => {
  ttsSpeed = Math.max(0.5, ttsSpeed - 0.25);
  updateTtsSpeedDisplay();
  if (ttsActive && ttsUtterance) {
@@ -1411,21 +1518,21 @@
  setTimeout(() => { if (ttsActive) speakSection(idx); }, 100);
  }
  });
- if (quickTtsBtn) quickTtsBtn.addEventListener('click', toggleTtsPlay);
+ if (quickTtsBtn) quickTtsBtn.addEventListener(__R[572], toggleTtsPlay);
 
- // キーボードショートカット：R キーで読み上げ切替
- document.addEventListener('keydown', (e) => {
- if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
- if (e.key === 'r' || e.key === 'R') {
+ // 键盘快捷键：按 R 键切换朗读
+ document.addEventListener(__R[573], (e) => {
+ if ([__R[574], __R[575]].includes(e.target.tagName)) return;
+ if (e.key === __R[576] || e.key === __R[577]) {
  if (!e.ctrlKey && !e.metaKey && !e.altKey) {
  toggleTtsPlay();
  }
- } else if (e.key === 'Escape' && ttsActive) {
+ } else if (e.key === __R[578] && ttsActive) {
  stopTts();
  }
  });
 
- // ===== 初期化 =====
+ // ===== 初始化 =====
  onScroll();
  tryRestorePosition();
  })();

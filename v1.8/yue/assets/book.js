@@ -66,7 +66,13 @@
  var bar = document.createElement('div');
  bar.id = 'announce-bar';
  bar.setAttribute('data-level', top.level || 'info');
- bar.innerHTML = '<span>' + top.text + '</span><button aria-label="关闭">✕</button>';
+ var span = document.createElement('span');
+ span.textContent = top.text;
+ var closeBtn = document.createElement('button');
+ closeBtn.setAttribute('aria-label', '关闭');
+ closeBtn.textContent = '✕';
+ bar.appendChild(span);
+ bar.appendChild(closeBtn);
  bar.querySelector('button').onclick = function () {
  bar.remove();
  var dis = RS.get('announce-dismissed', {});
@@ -93,6 +99,23 @@
  }
 })();
 
+/* 共享阅读器运行时（由 scripts/build_reader.py 生成，勿手改）。
+   本地化字符串在 __I18N 中，按语言由 bookkit build 注入。 */
+const __I18N = {"r":["use strict","#navbar","#sidebar","#overlay","#menu-toggle","#back-to-top","#reading-progress","#search-overlay","#search-input","#search-results","#toc-progress-bar","#reading-progress-text","#reading-percent","#content","#toc-list","#toc-filter","#print-btn","#quick-search","#quick-theme","#quick-print","#quick-toc","#restore-toast","#restore-toast-text","#restore-btn","#dismiss-btn","dark","切換去淺色模式","切換去深色模式","aria-label","title","aria-pressed","(prefers-color-scheme: dark)","dark","dark","light","light","dark","light","dark","dark","dark","dark","data-theme","data-theme","theme","auto","theme","auto","dark","light","dark","#theme-toggle","click","click",".content-section",".progress-ring .fg","stroke-dasharray","%","stroke-dashoffset","shadow-md","bg-white/95","dark:bg-gray-800/95","backdrop-blur-sm","shadow-md","bg-white/95","dark:bg-gray-800/95","backdrop-blur-sm","opacity-0","invisible","opacity-100","visible","opacity-0","invisible","opacity-100","visible","%","scroll","click","smooth","phoneCourse_scrollPos","phoneCourse_lastChapter","phoneCourse_lastSection","phoneCourse_lastOffset","","","h3","id","","phoneCourse_offset:","scroll","data-reader-mode","book","data-chapter-id","","0","","","0","chapter","phoneCourse_offset:","0","auto","","","instant","start","auto","auto","show","show","click","smooth","show","click","show","IntersectionObserver","anim-ready","visible","0px 0px -40px 0px","visible","visible","-translate-x-full","hidden","overflow-hidden","aria-expanded","true","-translate-x-full","hidden","overflow-hidden","aria-expanded","false","click","-translate-x-full","click","click","smooth","instant","start","smooth","start","scroll-target-flash","scroll-target-flash","click","a[href^=\"#\"]","href","#","#top","load",".toc-toggle-btn","click",".toc-toggle-icon","open","open","fa-chevron-down","fa-chevron-up","input",".toc-parent","a","li","","none","","none","#sidebar a","href","#",".toc-parent",":scope > ul.toc-child","open","open",".toc-toggle-btn .toc-toggle-icon","fa-chevron-up","fa-chevron-down","IntersectionObserver","id","active","active","nearest","smooth","0px 0px -60% 0px","phoneCourse_bookmarks","[]","string","h3","button","reader-ui bookmark-btn"," active","","<span>","已收藏","收藏","</span>","aria-label","取消收藏","收藏呢章","click","active","span","已收藏","收藏","aria-label","取消收藏","收藏呢章","bookmarked","phoneCourse_completed","[]","string","h3","button","chapter-check"," checked","","<span class=\"check-icon\"></span><span>","已讀","標記已讀","</span>","aria-label","取消已讀","標記做已讀","click","checked","span:last-child","已讀","標記已讀","aria-label","取消已讀","標記做已讀","flex","completed-toc","mark",".reader-ui","","h3","","","輸入關鍵詞開始搜尋","id","搵唔到相關內容","","div","px-4 py-2 text-xs text-gray-400 border-b border-gray-100 dark:border-gray-700","","\\$&","gi","...","","...","","div","search-result-item","div","result-title","div","result-excerpt","click",".search-result-item","click","active","aria-hidden","false","active","aria-hidden","true","","輸入關鍵詞開始搜尋","selected","nearest","#search-toggle","click","click","#search-close","click","click","input","keydown","ArrowDown","ArrowUp","Enter","px","fontSize","px","fontSize","",".font-size-btn","click","reset","increase","touchstart","touchend","div","chapter-nav","","<span></span>","click","click","#shortcuts-overlay","#backup-overlay","active","active","active","active","#quick-shortcuts","#quick-backup","click","click","#shortcuts-close","#backup-close","click","click","click","click","keydown","INPUT","TEXTAREA","k","active","p","Escape","active","active","active","t","T","?","active","reading-streak","reading-streak-date","#streak-toast","#streak-toast-text","0","🔥 連續閱讀第 "," 日！堅持落去！","show","show","3.0","theme","fontSize","health-check-",".chapter-check.checked",".content-section",".toc-item.bookmarked","href","#","",".chapter-rating",".content-section","0","application/json","a","手機班閱讀備份_",".json","備份匯出失敗：","theme","fontSize","px","health-check-",".chapter-check","checked",".toc-item[href=\"#","\"]","completed-toc",".toc-item[href=\"#","\"]","bookmarked","還原成功！頁面會重新載入嚟套用所有數據。","string","object","object","object","rating-","還原失敗：文件格式唔正確。","確定清除所有閱讀數據嗎？呢個操作唔可以復原！建議先匯出備份。","再確認一次：所有閱讀進度、書籤、評分會被刪除。確定繼續嗎？","theme","fontSize","rp:","phoneCourse_","reading-streak","rating-","health-check-","announce-dismissed","pc-gh-update","ios-offline-hint","liquidGlass","所有數據已清除。頁面會重新載入。","#backup-export","#backup-import-btn","#backup-import-input","#backup-reset","click","click","change","click","h3","div","reader-ui chapter-rating","role","group","aria-label","章節評分","rating-","0","span","star","★","role","button","tabindex","0","aria-label","rating-","click","keydown","Enter"," ",".star","active","aria-pressed","true","false","scroll","scroll","(prefers-color-scheme: dark)","auto","theme","auto","auto","auto","change","","h3","intermediate","di-ling","di-yi","di-er","di-san","di-er-shi-qi","di-er-shi-ba","di-er-shi-jiu","di-san-shi","fu-lu","beginner","di-shi-wu","di-shi-liu","di-shi-qi","di-shi-ba","di-shi-jiu","di-er-shi","intermediate","advanced","","div","flex flex-wrap items-center gap-2 mb-2 text-xs",".kbd","button","reader-ui copy-btn","","aria-label","複製","click","copied","","copied","","複製失敗，請自己揀文字","textarea","readonly","","fixed","0","copy","h4","h4, h3, .chapter-nav, .chapter-summary","","div","collapsible-header","","role","button","tabindex","0","aria-expanded","true","div","collapsible-body","-collapse-","-body","aria-controls","collapsed","collapsed","collapsed","aria-expanded","true","false","click","keydown","Enter"," ","#progress-ring-fg","#progress-percent","#read-count","#bookmark-count","#last-chapter","#health-score","#health-bar","#health-msg",".check-input",".chapter-check.checked","%"," / ",".toc-item.bookmarked","","—"," / ","%","滿分！你部手機安全狀況優秀","唔錯！仲有 "," 項可以完善","合格，建議優先處理未剔嘅安全項","你部手機有安全隱患，請盡快完善","health-check-","true","change","health-check-","#tts-controls","#tts-play","#tts-prev","#tts-next","#tts-stop","#tts-speed-up","#tts-speed-down","#tts-speed-display","#tts-label","#quick-tts","x","",".chapter-nav, .chapter-summary, .practice-box, .bookmark-btn, .chapter-check, .copy-btn, .collapsible-header, .collapsible-body"," ","speechSynthesis","不好意思，你個瀏覽器唔支援語音朗讀功能。建議用 Chrome 或者 Edge 瀏覽器。","h3","未命名章節","zh-HK","zh-HK","yue","zh-TW","playing",".tts-ico","⏸","active","tts-active","interrupted","canceled","TTS error:","playing",".tts-ico","⏸","playing",".tts-ico","▶","playing",".tts-ico","▶","active","未開始","tts-active","click","click","click","click","click","click","click","keydown","INPUT","TEXTAREA","r","R","Escape"],"t":[["0 / "," 章"],[""," / "," 章"],["scaleX(",")"],["上次讀到：",""],[""," / "," 章"],["<div class=\"p-4 text-center text-gray-400 text-sm\">","</div>"],["<div class=\"px-4 py-2 text-xs text-gray-400 border-b border-gray-100 dark:border-gray-700\">搵到 "," 個結果</div>"],["<a href=\"#","\" class=\"prev\"><span class=\"truncate\">","</span></a>"],["<a href=\"#","\" class=\"next\"><span class=\"truncate\">","</span></a>"],["畀呢章打 "," 星"],["\n <span class=\"reader-ui difficulty-tag difficulty-","\">\n \n ","\n </span>\n <span class=\"reading-time\">\n 約 "," 分鐘\n </span>\n "]]};
+const __R = __I18N.r || [];
+const __TPL = __I18N.t || [];
+function __T(n) {
+  return function (args) {
+    var parts = __TPL[n] || [];
+    var vals = args || [];
+    var s = '';
+    for (var i = 0; i < parts.length; i++) {
+      s += parts[i];
+      if (i < vals.length) s += String(vals[i]);
+    }
+    return s;
+  };
+}
 
  (function() {
  'use strict';
@@ -102,79 +125,81 @@
 
  const html = document.documentElement;
  const body = document.body;
- const navbar = $('#navbar');
- const sidebar = $('#sidebar');
- const overlay = $('#overlay');
- const menuToggle = $('#menu-toggle');
- const backToTop = $('#back-to-top');
- const progressBar = $('#reading-progress');
- const searchOverlay = $('#search-overlay');
- const searchInput = $('#search-input');
- const searchResults = $('#search-results');
- const tocProgressBar = $('#toc-progress-bar');
- const readingProgressText = $('#reading-progress-text');
- const readingPercent = $('#reading-percent');
- const contentEl = $('#content');
- const tocList = $('#toc-list');
- const tocFilter = $('#toc-filter');
- const printBtn = $('#print-btn');
- const quickSearch = $('#quick-search');
- const quickTheme = $('#quick-theme');
- const quickPrint = $('#quick-print');
- const quickToc = $('#quick-toc');
+ const navbar = $(__R[1]);
+ const sidebar = $(__R[2]);
+ const overlay = $(__R[3]);
+ const menuToggle = $(__R[4]);
+ const backToTop = $(__R[5]);
+ const progressBar = $(__R[6]);
+ const searchOverlay = $(__R[7]);
+ const searchInput = $(__R[8]);
+ const searchResults = $(__R[9]);
+ const tocProgressBar = $(__R[10]);
+ const readingProgressText = $(__R[11]);
+ const readingPercent = $(__R[12]);
+ const contentEl = $(__R[13]);
+ const tocList = $(__R[14]);
+ const tocFilter = $(__R[15]);
+ const printBtn = $(__R[16]);
+ const quickSearch = $(__R[17]);
+ const quickTheme = $(__R[18]);
+ const quickPrint = $(__R[19]);
+ const quickToc = $(__R[20]);
  let themeToggle = null;
- const restoreToast = $('#restore-toast');
- const restoreToastText = $('#restore-toast-text');
- const restoreBtn = $('#restore-btn');
- const dismissBtn = $('#dismiss-btn');
+ const restoreToast = $(__R[21]);
+ const restoreToastText = $(__R[22]);
+ const restoreBtn = $(__R[23]);
+ const dismissBtn = $(__R[24]);
 
- // ===== 主題 =====
+ // ===== 主题 =====
  function syncThemeControls() {
- const isDark = html.classList.contains('dark');
- const nextLabel = isDark ? '切換去淺色模式' : '切換去深色模式';
+ const isDark = html.classList.contains(__R[25]);
+ const nextLabel = isDark ? __R[26] : __R[27];
  [themeToggle, quickTheme].filter(Boolean).forEach(btn => {
- btn.setAttribute('aria-label', nextLabel);
- btn.setAttribute('title', nextLabel);
- btn.setAttribute('aria-pressed', String(isDark));
+ btn.setAttribute(__R[28], nextLabel);
+ btn.setAttribute(__R[29], nextLabel);
+ btn.setAttribute(__R[30], String(isDark));
  });
  }
- function applyTheme(theme) {
- const resolvedTheme = theme === 'dark' ? 'dark' : 'light';
- html.classList.toggle('dark', resolvedTheme === 'dark');
- body.classList.toggle('dark', resolvedTheme === 'dark');
- html.setAttribute('data-theme', resolvedTheme);
- body.setAttribute('data-theme', resolvedTheme);
- localStorage.setItem('theme', resolvedTheme);
+ function systemPrefersDark() {
+ try { return !!(window.matchMedia && window.matchMedia(__R[31]).matches); }
+ catch (e) { return false; }
+ }
+ function applyTheme(theme, persist) {
+ const resolvedTheme = theme === __R[32] ? __R[33] : theme === __R[34] ? __R[35]
+ : (systemPrefersDark() ? __R[36] : __R[37]);
+ html.classList.toggle(__R[38], resolvedTheme === __R[39]);
+ body.classList.toggle(__R[40], resolvedTheme === __R[41]);
+ html.setAttribute(__R[42], resolvedTheme);
+ body.setAttribute(__R[43], resolvedTheme);
+ if (persist) { try { localStorage.setItem(__R[44], theme); } catch (e) {} }
  syncThemeControls();
  }
- const savedTheme = localStorage.getItem('theme');
- if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
- applyTheme('dark');
- } else {
- applyTheme('light');
- }
+ let savedTheme = __R[45];
+ try { savedTheme = localStorage.getItem(__R[46]) || __R[47]; } catch (e) {}
+ applyTheme(savedTheme, false);
  function toggleTheme() {
- applyTheme(html.classList.contains('dark') ? 'light' : 'dark');
+ applyTheme(html.classList.contains(__R[48]) ? __R[49] : __R[50], true);
  }
- themeToggle = $('#theme-toggle');
- if (themeToggle) themeToggle.addEventListener('click', (e) => {
+ themeToggle = $(__R[51]);
+ if (themeToggle) themeToggle.addEventListener(__R[52], (e) => {
  e.preventDefault();
  toggleTheme();
  });
- if (quickTheme) quickTheme.addEventListener('click', (e) => {
+ if (quickTheme) quickTheme.addEventListener(__R[53], (e) => {
  e.preventDefault();
  toggleTheme();
  });
 
- // ===== 滾動：進度 + 陰影 + 返回頂部 + 目錄進度 + 進度環 =====
- const sections = $$('.content-section');
+ // ===== 滚动：进度 + 阴影 + 返回顶部 + 目录进度 + 进度环 =====
+ const sections = $$(__R[54]);
  const totalChapters = sections.length;
- if (readingProgressText) readingProgressText.textContent = `0 / ${totalChapters} 章`;
+ if (readingProgressText) readingProgressText.textContent = __T(0)([totalChapters]);
 
- // 進度環參數
- const progressRingFg = backToTop ? backToTop.querySelector('.progress-ring .fg') : null;
+ // 进度环参数
+ const progressRingFg = backToTop ? backToTop.querySelector(__R[55]) : null;
  const RING_CIRCUMFERENCE = 2 * Math.PI * 18; // r=18
- if (progressRingFg) progressRingFg.setAttribute('stroke-dasharray', RING_CIRCUMFERENCE.toFixed(1));
+ if (progressRingFg) progressRingFg.setAttribute(__R[56], RING_CIRCUMFERENCE.toFixed(1));
 
  let ticking = false;
  function onScroll() {
@@ -183,33 +208,33 @@
  const scrollY = window.scrollY;
  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
  const progress = docHeight > 0 ? (scrollY / docHeight) * 100 : 0;
- if (progressBar) progressBar.style.width = progress + '%';
+ if (progressBar) progressBar.style.width = progress + __R[57];
 
- // 進度環更新
+ // 进度环更新
  if (progressRingFg) {
  const offset = RING_CIRCUMFERENCE - (progress / 100) * RING_CIRCUMFERENCE;
- progressRingFg.setAttribute('stroke-dashoffset', offset.toFixed(1));
+ progressRingFg.setAttribute(__R[58], offset.toFixed(1));
  }
 
  if (navbar) {
  if (scrollY > 50) {
- navbar.classList.add('shadow-md', 'bg-white/95', 'dark:bg-gray-800/95', 'backdrop-blur-sm');
+ navbar.classList.add(__R[59], __R[60], __R[61], __R[62]);
  } else {
- navbar.classList.remove('shadow-md', 'bg-white/95', 'dark:bg-gray-800/95', 'backdrop-blur-sm');
+ navbar.classList.remove(__R[63], __R[64], __R[65], __R[66]);
  }
  }
 
  if (backToTop) {
  if (scrollY > 300) {
- backToTop.classList.remove('opacity-0', 'invisible');
- backToTop.classList.add('opacity-100', 'visible');
+ backToTop.classList.remove(__R[67], __R[68]);
+ backToTop.classList.add(__R[69], __R[70]);
  } else {
- backToTop.classList.add('opacity-0', 'invisible');
- backToTop.classList.remove('opacity-100', 'visible');
+ backToTop.classList.add(__R[71], __R[72]);
+ backToTop.classList.remove(__R[73], __R[74]);
  }
  }
 
- // 閱讀到第幾章
+ // 阅读到第几章
  let passedChapters = 0;
  const viewportTop = scrollY + 100;
  sections.forEach(sec => {
@@ -217,14 +242,14 @@
  });
  if (readingProgressText) {
  const passed = Math.max(0, Math.min(totalChapters, passedChapters));
- readingProgressText.textContent = `${passed} / ${totalChapters} 章`;
+ readingProgressText.textContent = __T(1)([passed, totalChapters]);
  }
  if (readingPercent) {
  const pct = Math.round(progress);
- readingPercent.textContent = pct + '%';
+ readingPercent.textContent = pct + __R[75];
  }
  if (tocProgressBar) {
- tocProgressBar.style.transform = `scaleX(${Math.min(1, progress/100)})`;
+ tocProgressBar.style.transform = __T(2)([Math.min(1, progress/100)]);
  }
 
  ticking = false;
@@ -232,34 +257,34 @@
  ticking = true;
  }
  }
- window.addEventListener('scroll', onScroll, { passive: true });
+ window.addEventListener(__R[76], onScroll, { passive: true });
 
  if (backToTop) {
- backToTop.addEventListener('click', () => {
- window.scrollTo({ top: 0, behavior: 'smooth' });
+ backToTop.addEventListener(__R[77], () => {
+ window.scrollTo({ top: 0, behavior: __R[78] });
  });
  }
 
- // ===== 閱讀位置記憶 =====
- const POSITION_KEY = 'phoneCourse_scrollPos';
- const POSITION_CHAPTER_KEY = 'phoneCourse_lastChapter';
- const POSITION_SECTION_KEY = 'phoneCourse_lastSection';
- const POSITION_OFFSET_KEY = 'phoneCourse_lastOffset';
+ // ===== 阅读位置记忆 =====
+ const POSITION_KEY = __R[79];
+ const POSITION_CHAPTER_KEY = __R[80];
+ const POSITION_SECTION_KEY = __R[81];
+ const POSITION_OFFSET_KEY = __R[82];
  let savePosTimer = null;
  function saveReadingPosition() {
  const scrollY = window.scrollY;
- if (scrollY < 200) return; // 太近頭唔儲存
+ if (scrollY < 200) return; // 太靠前不保存
  localStorage.setItem(POSITION_KEY, scrollY.toString());
- // 搵到而家章節個名
- let currentChapter = '';
- let currentSectionId = '';
+ // 找到当前章节名、章 id 与章内偏移（恢复时按 id 定位，避免占位高度漂移）
+ let currentChapter = __R[83];
+ let currentSectionId = __R[84];
  let currentOffset = 0;
  const viewportTop = scrollY + 100;
  for (let i = sections.length - 1; i >= 0; i--) {
  if (sections[i].offsetTop <= viewportTop) {
- const h3 = sections[i].querySelector('h3');
+ const h3 = sections[i].querySelector(__R[85]);
  if (h3) currentChapter = h3.textContent;
- currentSectionId = sections[i].getAttribute('id') || '';
+ currentSectionId = sections[i].getAttribute(__R[86]) || __R[87];
  currentOffset = Math.max(0, scrollY - sections[i].offsetTop);
  break;
  }
@@ -268,174 +293,219 @@
  if (currentSectionId) {
  localStorage.setItem(POSITION_SECTION_KEY, currentSectionId);
  localStorage.setItem(POSITION_OFFSET_KEY, String(currentOffset));
+ // 分章页专用：按章 id 保存章内偏移（全局键只记“全书最后位置”）
+ try { localStorage.setItem(__R[88] + currentSectionId, String(currentOffset)); } catch (e) {}
  }
  }
- window.addEventListener('scroll', () => {
+ window.addEventListener(__R[89], () => {
  clearTimeout(savePosTimer);
  savePosTimer = setTimeout(saveReadingPosition, 1000);
  }, { passive: true });
 
- // 頁面載入時還原位置
+ // 页面加载时恢复位置
+ // 分章页由 split 在 <html> 上写入 data-reader-mode/chapter-id；单文件没有这两个属性
+ const READER_MODE = document.documentElement.getAttribute(__R[90]) || __R[91];
+ const CHAPTER_ID = document.documentElement.getAttribute(__R[92]) || __R[93];
+
  function tryRestorePosition() {
- const savedPos = parseInt(localStorage.getItem(POSITION_KEY) || '0', 10);
- const savedChapter = localStorage.getItem(POSITION_CHAPTER_KEY) || '';
- const savedSectionId = localStorage.getItem(POSITION_SECTION_KEY) || '';
- const savedOffset = parseInt(localStorage.getItem(POSITION_OFFSET_KEY) || '0', 10);
+ let savedPos = parseInt(localStorage.getItem(POSITION_KEY) || __R[94], 10);
+ const savedChapter = localStorage.getItem(POSITION_CHAPTER_KEY) || __R[95];
+ let savedSectionId = localStorage.getItem(POSITION_SECTION_KEY) || __R[96];
+ const savedOffset = parseInt(localStorage.getItem(POSITION_OFFSET_KEY) || __R[97], 10);
+ if (READER_MODE === __R[98]) {
+ // 只有“上次读的就是本章”才恢复；翻到新章一律从顶部开始，且不弹提示
+ // （旧实现直接跳 savedPos，而 savedPos 是另一页的像素 → 每次翻章落在章尾）
+ if (!CHAPTER_ID || savedSectionId !== CHAPTER_ID) return;
+ let offset = 0;
+ try { offset = parseInt(localStorage.getItem(__R[99] + CHAPTER_ID) || __R[100], 10); } catch (e) {}
+ if (!(offset > 500)) return;
+ window.scrollTo({ top: offset, behavior: __R[101] });
+ savedSectionId = __R[102];
+ savedPos = offset;          // 复用下方统一的本地化 toast 逻辑
+ } else if (savedSectionId && !document.getElementById(savedSectionId)) {
+ // 单文件：保存的章节不在本文档里就留在顶部
+ savedSectionId = __R[103];
+ }
  if (savedPos > 500 && savedChapter && restoreToast && restoreToastText) {
  // 方案 W5：默认直达上次位置。优先按章节 id 定位：content-visibility 下
  // 直接跳 scrollY 会因未渲染章节的占位高度而漂移；先强制渲染该章再补章内偏移。
  const sectionEl = savedSectionId ? document.getElementById(savedSectionId) : null;
  if (sectionEl) {
- sectionEl.scrollIntoView({ behavior: 'instant', block: 'start' });
+ sectionEl.scrollIntoView({ behavior: __R[104], block: __R[105] });
  requestAnimationFrame(() => {
- window.scrollTo({ top: sectionEl.offsetTop + savedOffset, behavior: 'auto' });
+ window.scrollTo({ top: sectionEl.offsetTop + savedOffset, behavior: __R[106] });
  });
  } else {
- window.scrollTo({ top: savedPos, behavior: 'auto' });
+ window.scrollTo({ top: savedPos, behavior: __R[107] });
  }
- restoreToastText.textContent = `上次讀到：${savedChapter}`;
- setTimeout(() => restoreToast.classList.add('show'), 800);
- // 10秒後自動隱藏
- setTimeout(() => restoreToast.classList.remove('show'), 15000);
+ restoreToastText.textContent = __T(3)([savedChapter]);
+ setTimeout(() => restoreToast.classList.add(__R[108]), 800);
+ // 10秒后自动隐藏
+ setTimeout(() => restoreToast.classList.remove(__R[109]), 15000);
  }
  }
  if (restoreBtn) {
  // 位置已自动恢复：按钮改为「撤销」，把读者送回本次打开时的位置（顶部）
- restoreBtn.addEventListener('click', () => {
- window.scrollTo({ top: 0, behavior: 'smooth' });
- if (restoreToast) restoreToast.classList.remove('show');
+ restoreBtn.addEventListener(__R[110], () => {
+ window.scrollTo({ top: 0, behavior: __R[111] });
+ if (restoreToast) restoreToast.classList.remove(__R[112]);
  });
  }
  if (dismissBtn) {
- dismissBtn.addEventListener('click', () => {
- if (restoreToast) restoreToast.classList.remove('show');
+ dismissBtn.addEventListener(__R[113], () => {
+ if (restoreToast) restoreToast.classList.remove(__R[114]);
  });
  }
 
- // ===== 滾動入場動畫 =====
+ // ===== 滚动入场动画 =====
  // 渐进增强：只有观察器可用时才启用隐藏态，否则正文保持默认可见
- const supportsIO = 'IntersectionObserver' in window;
- if (supportsIO) html.classList.add('anim-ready');
+ const supportsIO = __R[115] in window;
+ if (supportsIO) html.classList.add(__R[116]);
  const visibleObserver = supportsIO ? new IntersectionObserver((entries) => {
  entries.forEach(entry => {
  if (entry.isIntersecting || entry.intersectionRatio > 0) {
- entry.target.classList.add('visible');
+ entry.target.classList.add(__R[117]);
  visibleObserver.unobserve(entry.target);
  }
  });
- }, { rootMargin: '0px 0px -40px 0px', threshold: 0 }) : null;
+ }, { rootMargin: __R[118], threshold: 0 }) : null;
  // 阈值必须为 0：超长章节用 0.05 永远达不到，会整章白屏
  // 兜底：观察器若因任何原因未触发，2 秒后强制全部显示
  setTimeout(() => {
- sections.forEach(sec => sec.classList.add('visible'));
+ sections.forEach(sec => sec.classList.add(__R[119]));
  }, 2000);
- // 第一屏嘅內容直接見到
+ // 第一屏的内容直接可见
  sections.forEach((sec, i) => {
  const rect = sec.getBoundingClientRect();
  if (!visibleObserver || rect.top < window.innerHeight) {
- sec.classList.add('visible');
+ sec.classList.add(__R[120]);
  } else {
  visibleObserver.observe(sec);
  }
  });
 
- // ===== 側邊欄開/閂 =====
+ // ===== 侧边栏打开/关闭 =====
  function openSidebar() {
- sidebar.classList.remove('-translate-x-full');
- overlay.classList.remove('hidden');
- body.classList.add('overflow-hidden');
- if (menuToggle) menuToggle.setAttribute('aria-expanded', 'true');
+ sidebar.classList.remove(__R[121]);
+ overlay.classList.remove(__R[122]);
+ body.classList.add(__R[123]);
+ if (menuToggle) menuToggle.setAttribute(__R[124], __R[125]);
  }
  function closeSidebar() {
- sidebar.classList.add('-translate-x-full');
- overlay.classList.add('hidden');
- body.classList.remove('overflow-hidden');
- if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
+ sidebar.classList.add(__R[126]);
+ overlay.classList.add(__R[127]);
+ body.classList.remove(__R[128]);
+ if (menuToggle) menuToggle.setAttribute(__R[129], __R[130]);
  }
- if (menuToggle) menuToggle.addEventListener('click', () => {
- if (sidebar.classList.contains('-translate-x-full')) openSidebar();
+ if (menuToggle) menuToggle.addEventListener(__R[131], () => {
+ if (sidebar.classList.contains(__R[132])) openSidebar();
  else closeSidebar();
  });
- if (overlay) overlay.addEventListener('click', closeSidebar);
+ if (overlay) overlay.addEventListener(__R[133], closeSidebar);
 
- // 快捷工具：打開目錄
- if (quickToc) quickToc.addEventListener('click', () => {
+ // 快捷工具：打开目录
+ if (quickToc) quickToc.addEventListener(__R[134], () => {
  if (window.innerWidth < 1024) openSidebar();
- else window.scrollTo({ top: 0, behavior: 'smooth' });
+ else window.scrollTo({ top: 0, behavior: __R[135] });
  });
 
- // ===== 全局錨點導航：補償固定導航欄偏移 =====
- // 一定要用 scrollIntoView 而唔係手動計座標：.content-section 設咗
- // content-visibility:auto + contain-intrinsic-size(0 800px)，螢幕外章節
- // 按 800px 佔位，getBoundingClientRect 攞到嘅係佔位座標，直接 scrollTo
- // 會跌入錯誤位置（越後嘅章節累計偏差越大）。scrollIntoView 由瀏覽器
- // 負責按需渲染目標並定位，配合 html{scroll-padding-top:5rem} 抵消固定
- // 導航欄高度。
+ // ===== 全局锚点导航：补偿固定导航栏偏移 =====
+ // 必须用 scrollIntoView 而非手动算坐标：.content-section 设了
+ // content-visibility:auto + contain-intrinsic-size(auto 500px)，屏幕外章节
+ // 按估算高度占位，getBoundingClientRect 拿到的是占位坐标，直接 scrollTo
+ // 会落到错误位置（越靠后的章节累计偏差越大）。scrollIntoView 由浏览器
+ // 负责按需渲染目标并定位，配合 html{scroll-padding-top:5rem} 抵消固定
+ // 导航栏高度。
  function scrollToAnchor(id) {
  const el = document.getElementById(id);
  if (!el) return;
- // 第一步：instant 模式先強制渲染目標章節並定位，避免 content-visibility
- // 喺 smooth 滾動過程中因延遲渲染導致定位飄移。
- el.scrollIntoView({ behavior: 'instant', block: 'start' });
- // 第二步：喺目標渲染咗、座標穩定之後，再觸發一次 smooth 滾動令體驗順滑。
+ // content-visibility:auto 下未渲染区块按估算高度占位，滚动落点会随
+ // 就地渲染（占位 → 实高）漂移。对策：instant 归位后跨帧校准——
+ // 渲染扩张发生在帧边界，同帧内量两次只会得到「没动」的假收敛，
+ // 必须等下一帧回读落点，不在导航栏下沿就再滚，几帧内收敛后再平滑。
+ const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+ let tries = 0;
+ const calibrate = () => {
+ tries += 1;
+ el.scrollIntoView({ behavior: __R[136], block: __R[137] });
  requestAnimationFrame(() => {
- el.scrollIntoView({ behavior: 'smooth', block: 'start' });
- el.classList.add('scroll-target-flash');
- setTimeout(() => el.classList.remove('scroll-target-flash'), 1200);
- });
+ const top = el.getBoundingClientRect().top;
+ if (tries < 8 && Math.abs(top - pad) > 2) {
+ calibrate();
+ return;
  }
- document.addEventListener('click', (e) => {
- const link = e.target.closest('a[href^="#"]');
+ requestAnimationFrame(() => {
+ el.scrollIntoView({ behavior: __R[138], block: __R[139] });
+ el.classList.add(__R[140]);
+ setTimeout(() => el.classList.remove(__R[141]), 1200);
+ });
+ });
+ };
+ calibrate();
+ // 渲染扩张（占位 → 实高）可能在校准收敛之后才落地，落点会被再推偏：
+ // 随后几拍复查，漂了就重新校准。每章只渲染一次，几拍内彻底稳定。
+ [300, 800, 1600].forEach(ms => setTimeout(() => {
+ if (Math.abs(el.getBoundingClientRect().top - pad) > 2) calibrate();
+ }, ms));
+ }
+ document.addEventListener(__R[142], (e) => {
+ const link = e.target.closest(__R[143]);
  if (!link) return;
- const href = link.getAttribute('href');
- if (!href || href === '#' || href === '#top') return;
+ const href = link.getAttribute(__R[144]);
+ if (!href || href === __R[145] || href === __R[146]) return;
  e.preventDefault();
  const targetId = href.slice(1);
  if (window.innerWidth < 1024) closeSidebar();
  requestAnimationFrame(() => scrollToAnchor(targetId));
  }, { passive: false });
 
- // ===== 目錄摺疊 =====
- $$('.toc-toggle-btn').forEach(btn => {
- btn.addEventListener('click', (e) => {
+ // 初始 #hash 载入走同一套校准：现代浏览器对 content-visibility:auto 的目标
+ // 会先渲染再定位，这里补一次 instant 落点，兜住占位未渲染时的定位偏差。
+ window.addEventListener(__R[147], () => {
+ if (location.hash.length > 1) scrollToAnchor(location.hash.slice(1));
+ });
+
+ // ===== 目录折叠 =====
+ $$(__R[148]).forEach(btn => {
+ btn.addEventListener(__R[149], (e) => {
  e.preventDefault();
  e.stopPropagation();
  const targetId = btn.dataset.target;
  if (!targetId) return;
  const childList = document.getElementById(targetId);
  if (!childList) return;
- const icon = btn.querySelector('.toc-toggle-icon');
- const isOpen = childList.classList.contains('open');
- childList.classList.toggle('open', !isOpen);
+ const icon = btn.querySelector(__R[150]);
+ const isOpen = childList.classList.contains(__R[151]);
+ childList.classList.toggle(__R[152], !isOpen);
  if (icon) {
- icon.classList.toggle('fa-chevron-down', !isOpen);
- icon.classList.toggle('fa-chevron-up', isOpen);
+ icon.classList.toggle(__R[153], !isOpen);
+ icon.classList.toggle(__R[154], isOpen);
  }
  });
  });
 
- // ===== 目錄篩選 =====
+ // ===== 目录筛选 =====
  if (tocFilter && tocList) {
- tocFilter.addEventListener('input', () => {
+ tocFilter.addEventListener(__R[155], () => {
  const q = tocFilter.value.trim().toLowerCase();
- $$('.toc-parent', tocList).forEach(parent => {
+ $$(__R[156], tocList).forEach(parent => {
  let hasMatch = false;
- $$('a', parent).forEach(a => {
+ $$(__R[157], parent).forEach(a => {
  const txt = a.textContent.toLowerCase();
  const show = !q || txt.includes(q);
- a.closest('li').style.display = show ? '' : 'none';
+ a.closest(__R[158]).style.display = show ? __R[159] : __R[160];
  if (show) hasMatch = true;
  });
- parent.style.display = hasMatch ? '' : 'none';
+ parent.style.display = hasMatch ? __R[161] : __R[162];
  });
  });
  }
 
- // ===== 目錄高亮 =====
+ // ===== 目录高亮 =====
  const tocLinkMap = new Map();
- $$('#sidebar a').forEach(item => {
- const href = item.getAttribute('href');
- if (href && href.startsWith('#')) {
+ $$(__R[163]).forEach(item => {
+ const href = item.getAttribute(__R[164]);
+ if (href && href.startsWith(__R[165])) {
  tocLinkMap.set(href.slice(1), item);
  }
  });
@@ -443,40 +513,46 @@
  let currentActive = null;
  function ensureParentExpanded(link) {
  if (!link) return;
- const parentLi = link.closest('.toc-parent');
+ const parentLi = link.closest(__R[166]);
  if (!parentLi) return;
- const childList = parentLi.querySelector(':scope > ul.toc-child');
- if (childList && !childList.classList.contains('open')) {
- childList.classList.add('open');
- const btn = parentLi.querySelector('.toc-toggle-btn .toc-toggle-icon');
+ const childList = parentLi.querySelector(__R[167]);
+ if (childList && !childList.classList.contains(__R[168])) {
+ childList.classList.add(__R[169]);
+ const btn = parentLi.querySelector(__R[170]);
  if (btn) {
- btn.classList.remove('fa-chevron-up');
- btn.classList.add('fa-chevron-down');
+ btn.classList.remove(__R[171]);
+ btn.classList.add(__R[172]);
  }
  }
  }
- const observer = new IntersectionObserver((entries) => {
+ let observer = null;
+ if (__R[173] in window) {
+ observer = new IntersectionObserver((entries) => {
  entries.forEach(entry => {
  if (entry.isIntersecting) {
- const id = entry.target.getAttribute('id');
- if (currentActive) currentActive.classList.remove('active');
+ const id = entry.target.getAttribute(__R[174]);
+ if (currentActive) currentActive.classList.remove(__R[175]);
  const link = tocLinkMap.get(id);
  if (link) {
- link.classList.add('active');
+ link.classList.add(__R[176]);
  currentActive = link;
  ensureParentExpanded(link);
- try { link.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { link.scrollIntoView(); }
+ try { link.scrollIntoView({ block: __R[177], behavior: __R[178] }); } catch (e) { link.scrollIntoView(); }
  }
  }
  });
- }, { root: null, rootMargin: '0px 0px -60% 0px', threshold: 0 });
+ }, { root: null, rootMargin: __R[179], threshold: 0 });
 
- sections.forEach(section => observer.observe(section));
+ }
+ sections.forEach(section => { if (observer) observer.observe(section); });
 
- // ===== 書籤系統 =====
- const BOOKMARKS_KEY = 'phoneCourse_bookmarks';
+ // ===== 书签系统 =====
+ const BOOKMARKS_KEY = __R[180];
  function getBookmarks() {
- try { return JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || '[]'); } catch { return []; }
+ try {
+ const v = JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || __R[181]);
+ return Array.isArray(v) ? v.filter(x => typeof x === __R[182]) : [];
+ } catch (e) { return []; }
  }
  function saveBookmarks(bm) { localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(bm)); }
  function toggleBookmark(id) {
@@ -489,41 +565,44 @@
  }
  function isBookmarked(id) { return getBookmarks().includes(id); }
 
- // 為每個章節加書籤按鈕
+ // 给每个章节添加书签按钮
  sections.forEach(sec => {
  const id = sec.id;
  if (!id) return;
- const h3 = sec.querySelector('h3');
+ const h3 = sec.querySelector(__R[183]);
  if (!h3) return;
- const btn = document.createElement('button');
- btn.className = 'bookmark-btn' + (isBookmarked(id) ? ' active' : '');
- btn.innerHTML = '<span>' + (isBookmarked(id) ? '已收藏' : '收藏') + '</span>';
- btn.setAttribute('aria-label', isBookmarked(id) ? '取消收藏' : '收藏呢章');
- btn.addEventListener('click', () => {
+ const btn = document.createElement(__R[184]);
+ btn.className = __R[185] + (isBookmarked(id) ? __R[186] : __R[187]);
+ btn.innerHTML = __R[188] + (isBookmarked(id) ? __R[189] : __R[190]) + __R[191];
+ btn.setAttribute(__R[192], isBookmarked(id) ? __R[193] : __R[194]);
+ btn.addEventListener(__R[195], () => {
  const added = toggleBookmark(id);
- btn.classList.toggle('active', added);
- btn.querySelector('span').textContent = added ? '已收藏' : '收藏';
- btn.setAttribute('aria-label', added ? '取消收藏' : '收藏呢章');
- // 更新側邊欄標記
+ btn.classList.toggle(__R[196], added);
+ btn.querySelector(__R[197]).textContent = added ? __R[198] : __R[199];
+ btn.setAttribute(__R[200], added ? __R[201] : __R[202]);
+ // 更新侧边栏标记
  updateTocBookmark(id, added);
  });
- // 插入喺 h3 後面
+ // 插入到h3后面
  h3.parentNode.insertBefore(btn, h3.nextSibling);
  });
 
  function updateTocBookmark(id, isBookmarked) {
  const tocLink = tocLinkMap.get(id);
  if (tocLink) {
- tocLink.classList.toggle('bookmarked', isBookmarked);
+ tocLink.classList.toggle(__R[203], isBookmarked);
  }
  }
- // 初始化側邊欄書籤標記
+ // 初始化侧边栏书签标记
  getBookmarks().forEach(id => updateTocBookmark(id, true));
 
- // ===== 章節完成剔選 =====
- const COMPLETED_KEY = 'phoneCourse_completed';
+ // ===== 章节完成勾选 =====
+ const COMPLETED_KEY = __R[204];
  function getCompleted() {
- try { return JSON.parse(localStorage.getItem(COMPLETED_KEY) || '[]'); } catch { return []; }
+ try {
+ const v = JSON.parse(localStorage.getItem(COMPLETED_KEY) || __R[205]);
+ return Array.isArray(v) ? v.filter(x => typeof x === __R[206]) : [];
+ } catch (e) { return []; }
  }
  function saveCompleted(arr) { localStorage.setItem(COMPLETED_KEY, JSON.stringify(arr)); }
  function toggleCompleted(id) {
@@ -539,25 +618,25 @@
  sections.forEach(sec => {
  const id = sec.id;
  if (!id) return;
- const h3 = sec.querySelector('h3');
+ const h3 = sec.querySelector(__R[207]);
  if (!h3) return;
- // 搵到 meta 列或 h3 前面嘅元素
+ // 找到meta条或h3前面的元素
  const metaDiv = h3.previousElementSibling;
- const check = document.createElement('button');
- check.className = 'chapter-check' + (isCompleted(id) ? ' checked' : '');
- check.innerHTML = '<span class="check-icon"></span><span>' + (isCompleted(id) ? '已讀' : '標記已讀') + '</span>';
- check.setAttribute('aria-label', isCompleted(id) ? '取消已讀' : '標記做已讀');
- check.addEventListener('click', () => {
+ const check = document.createElement(__R[208]);
+ check.className = __R[209] + (isCompleted(id) ? __R[210] : __R[211]);
+ check.innerHTML = __R[212] + (isCompleted(id) ? __R[213] : __R[214]) + __R[215];
+ check.setAttribute(__R[216], isCompleted(id) ? __R[217] : __R[218]);
+ check.addEventListener(__R[219], () => {
  const done = toggleCompleted(id);
- check.classList.toggle('checked', done);
- check.querySelector('span:last-child').textContent = done ? '已讀' : '標記已讀';
- check.setAttribute('aria-label', done ? '取消已讀' : '標記做已讀');
- // 更新側邊欄
+ check.classList.toggle(__R[220], done);
+ check.querySelector(__R[221]).textContent = done ? __R[222] : __R[223];
+ check.setAttribute(__R[224], done ? __R[225] : __R[226]);
+ // 更新侧边栏
  updateTocCompleted(id, done);
- // 更新完成進度
+ // 更新完成进度
  updateCompletedProgress();
  });
- if (metaDiv && metaDiv.classList.contains('flex')) {
+ if (metaDiv && metaDiv.classList.contains(__R[227])) {
  metaDiv.appendChild(check);
  } else {
  h3.parentNode.insertBefore(check, h3.nextSibling.nextSibling);
@@ -567,7 +646,7 @@
  function updateTocCompleted(id, done) {
  const tocLink = tocLinkMap.get(id);
  if (tocLink) {
- tocLink.classList.toggle('completed-toc', done);
+ tocLink.classList.toggle(__R[228], done);
  }
  }
  getCompleted().forEach(id => updateTocCompleted(id, true));
@@ -575,28 +654,53 @@
  function updateCompletedProgress() {
  const completed = getCompleted().length;
  if (readingProgressText) {
- // 都更新埋完成數顯示
+ // 也更新完成数显示
  const passed = parseInt(readingProgressText.textContent) || 0;
- readingProgressText.textContent = `${passed} / ${totalChapters} 章`;
+ readingProgressText.textContent = __T(4)([passed, totalChapters]);
  }
  }
 
- // ===== 搜尋（增強：鍵盤導航 + 結果計數） =====
+ // ===== 搜索（增强：键盘导航 + 结果计数） =====
  let searchSelectedIdx = -1;
  let searchResultItems = [];
 
  // 方案 W5：不再预建全书索引。120 章 × textContent 全量拷进 JS 数组会让
  // 低端安卓首次搜索内存峰值翻倍；改为 runSearch 逐章扫描、只保留命中章。
+ function appendHighlighted(container, text, re) {
+ re.lastIndex = 0;
+ let last = 0, m;
+ while ((m = re.exec(text)) !== null) {
+ if (m.index > last) container.appendChild(document.createTextNode(text.slice(last, m.index)));
+ const mark = document.createElement(__R[229]);
+ mark.textContent = m[0];
+ container.appendChild(mark);
+ last = m.index + m[0].length;
+ if (m.index === re.lastIndex) re.lastIndex++;
+ }
+ if (last < text.length) container.appendChild(document.createTextNode(text.slice(last)));
+ }
+
+ function searchableSection(sec) {
+ if (!sec.__search) {
+ const clone = sec.cloneNode(true);
+ clone.querySelectorAll(__R[230]).forEach(n => n.remove());
+ const raw = clone.textContent || __R[231];
+ const h3 = clone.querySelector(__R[232]);
+ sec.__search = { text: raw, lower: raw.toLowerCase(),
+ title: h3 ? h3.textContent : __R[233] };
+ }
+ return sec.__search;
+ }
 
  function renderSearchPlaceholder(message) {
  if (searchResults) {
- searchResults.innerHTML = `<div class="p-4 text-center text-gray-400 text-sm">${message}</div>`;
+ searchResults.innerHTML = __T(5)([message]);
  }
  }
  function runSearch(query) {
- const normalizedQuery = (query || '').trim().toLowerCase();
+ const normalizedQuery = (query || __R[234]).trim().toLowerCase();
  if (!normalizedQuery) {
- renderSearchPlaceholder('輸入關鍵詞開始搜尋');
+ renderSearchPlaceholder(__R[235]);
  searchSelectedIdx = -1;
  searchResultItems = [];
  return;
@@ -604,43 +708,54 @@
  const results = [];
  // 逐章读取 textContent：只保留命中的前 20 章，扫完一章即释放上一章
  for (const section of sections) {
- const id = section.getAttribute('id');
- const h3 = section.querySelector('h3');
- const title = h3 ? h3.textContent : '';
- const text = section.textContent;
- if (!title.toLowerCase().includes(normalizedQuery) &&
- !text.toLowerCase().includes(normalizedQuery)) continue;
- results.push({ id, title, text });
+ const id = section.getAttribute(__R[236]);
+ const info = searchableSection(section);
+ if (!info.title.toLowerCase().includes(normalizedQuery) &&
+ !info.lower.includes(normalizedQuery)) continue;
+ results.push({ id, title: info.title, text: info.text });
  if (results.length >= 20) break;
  }
 
  if (results.length === 0) {
- renderSearchPlaceholder('搵唔到相關內容');
+ renderSearchPlaceholder(__R[237]);
  searchSelectedIdx = -1;
  searchResultItems = [];
  return;
  }
 
- const countHtml = `<div class="px-4 py-2 text-xs text-gray-400 border-b border-gray-100 dark:border-gray-700">搵到 ${results.length} 個結果</div>`;
- searchResults.innerHTML = countHtml + results.map(item => {
+ const countHtml = __T(6)([results.length]);
+ searchResults.textContent = __R[238];
+ const countNode = document.createElement(__R[239]);
+ countNode.className = __R[240];
+ countNode.textContent = countHtml.replace(/<[^>]+>/g, __R[241]).trim();
+ searchResults.appendChild(countNode);
+
+ const re = new RegExp(normalizedQuery.replace(/[.*+?^${}()|[\]\\]/g, __R[242]), __R[243]);
+ results.forEach(item => {
  const idx = item.text.toLowerCase().indexOf(normalizedQuery);
  const start = Math.max(0, idx - 40);
  const end = Math.min(item.text.length, idx + normalizedQuery.length + 80);
- let excerpt = (start > 0 ? '...' : '') + item.text.slice(start, end) + (end < item.text.length ? '...' : '');
- const re = new RegExp(normalizedQuery.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
- const highlightedTitle = item.title.replace(re, '<mark>$&</mark>');
- const highlightedExcerpt = excerpt.replace(re, '<mark>$&</mark>');
- return `<div class="search-result-item" data-target="${item.id}">
- <div class="result-title">${highlightedTitle}</div>
- <div class="result-excerpt">${highlightedExcerpt}</div>
- </div>`;
- }).join('');
+ const excerpt = (start > 0 ? __R[244] : __R[245]) + item.text.slice(start, end) + (end < item.text.length ? __R[246] : __R[247]);
+ const el = document.createElement(__R[248]);
+ el.className = __R[249];
+ el.dataset.target = item.id;
+ const title = document.createElement(__R[250]);
+ title.className = __R[251];
+ appendHighlighted(title, item.title, re);
+ const ex = document.createElement(__R[252]);
+ ex.className = __R[253];
+ appendHighlighted(ex, excerpt, re);
+ el.appendChild(title);
+ el.appendChild(ex);
+ el.addEventListener(__R[254], () => { closeSearch(); scrollToAnchor(item.id); });
+ searchResults.appendChild(el);
+ });
 
- searchResultItems = $$('.search-result-item', searchResults);
+ searchResultItems = $$(__R[255], searchResults);
  searchSelectedIdx = -1;
 
  searchResultItems.forEach(el => {
- el.addEventListener('click', () => {
+ el.addEventListener(__R[256], () => {
  const targetId = el.dataset.target;
  if (targetId) {
  closeSearch();
@@ -651,8 +766,8 @@
  }
  function openSearch() {
  if (!searchOverlay) return;
- searchOverlay.classList.add('active');
- searchOverlay.setAttribute('aria-hidden', 'false');
+ searchOverlay.classList.add(__R[257]);
+ searchOverlay.setAttribute(__R[258], __R[259]);
  if (searchInput) {
  setTimeout(() => {
  searchInput.focus();
@@ -664,51 +779,51 @@
  }
  function closeSearch() {
  if (searchOverlay) {
- searchOverlay.classList.remove('active');
- searchOverlay.setAttribute('aria-hidden', 'true');
+ searchOverlay.classList.remove(__R[260]);
+ searchOverlay.setAttribute(__R[261], __R[262]);
  }
- if (searchInput) searchInput.value = '';
- renderSearchPlaceholder('輸入關鍵詞開始搜尋');
+ if (searchInput) searchInput.value = __R[263];
+ renderSearchPlaceholder(__R[264]);
  searchSelectedIdx = -1;
  searchResultItems = [];
  }
 
  function updateSearchSelection() {
  searchResultItems.forEach((el, i) => {
- el.classList.toggle('selected', i === searchSelectedIdx);
+ el.classList.toggle(__R[265], i === searchSelectedIdx);
  });
  if (searchSelectedIdx >= 0 && searchResultItems[searchSelectedIdx]) {
- searchResultItems[searchSelectedIdx].scrollIntoView({ block: 'nearest' });
+ searchResultItems[searchSelectedIdx].scrollIntoView({ block: __R[266] });
  }
  }
 
- const searchToggle = $('#search-toggle');
- if (searchToggle) searchToggle.addEventListener('click', openSearch);
- if (quickSearch) quickSearch.addEventListener('click', openSearch);
- const searchClose = $('#search-close');
- if (searchClose) searchClose.addEventListener('click', closeSearch);
- if (searchOverlay) searchOverlay.addEventListener('click', (e) => {
+ const searchToggle = $(__R[267]);
+ if (searchToggle) searchToggle.addEventListener(__R[268], openSearch);
+ if (quickSearch) quickSearch.addEventListener(__R[269], openSearch);
+ const searchClose = $(__R[270]);
+ if (searchClose) searchClose.addEventListener(__R[271], closeSearch);
+ if (searchOverlay) searchOverlay.addEventListener(__R[272], (e) => {
  if (e.target === searchOverlay) closeSearch();
  });
 
  let searchTimer = null;
- if (searchInput) searchInput.addEventListener('input', () => {
+ if (searchInput) searchInput.addEventListener(__R[273], () => {
  clearTimeout(searchTimer);
  searchTimer = setTimeout(() => runSearch(searchInput.value), 200);
  });
 
- // 搜尋鍵盤導航
- if (searchInput) searchInput.addEventListener('keydown', (e) => {
+ // 搜索键盘导航
+ if (searchInput) searchInput.addEventListener(__R[274], (e) => {
  if (!searchResultItems.length) return;
- if (e.key === 'ArrowDown') {
+ if (e.key === __R[275]) {
  e.preventDefault();
  searchSelectedIdx = Math.min(searchSelectedIdx + 1, searchResultItems.length - 1);
  updateSearchSelection();
- } else if (e.key === 'ArrowUp') {
+ } else if (e.key === __R[276]) {
  e.preventDefault();
  searchSelectedIdx = Math.max(searchSelectedIdx - 1, 0);
  updateSearchSelection();
- } else if (e.key === 'Enter' && searchSelectedIdx >= 0) {
+ } else if (e.key === __R[277] && searchSelectedIdx >= 0) {
  e.preventDefault();
  const el = searchResultItems[searchSelectedIdx];
  if (el) {
@@ -721,120 +836,120 @@
  }
  });
 
- // ===== 字號 =====
+ // ===== 字号 =====
  const DEFAULT_FONT_SIZE = 16;
  function setFontSize(size) {
- contentEl.style.fontSize = size + 'px';
- localStorage.setItem('fontSize', size + 'px');
+ contentEl.style.fontSize = size + __R[278];
+ localStorage.setItem(__R[279], size + __R[280]);
  }
- const savedFontSize = parseInt(localStorage.getItem('fontSize') || '', 10);
+ const savedFontSize = parseInt(localStorage.getItem(__R[281]) || __R[282], 10);
  setFontSize(Number.isFinite(savedFontSize) ? savedFontSize : DEFAULT_FONT_SIZE);
 
- $$('.font-size-btn').forEach(btn => {
- btn.addEventListener('click', () => {
+ $$(__R[283]).forEach(btn => {
+ btn.addEventListener(__R[284], () => {
  const action = btn.dataset.action;
  const current = parseFloat(getComputedStyle(contentEl).fontSize);
  let newSize;
- if (action === 'reset') newSize = DEFAULT_FONT_SIZE;
- else if (action === 'increase') newSize = Math.min(current + 2, 24);
+ if (action === __R[285]) newSize = DEFAULT_FONT_SIZE;
+ else if (action === __R[286]) newSize = Math.min(current + 2, 24);
  else newSize = Math.max(current - 2, 12);
  setFontSize(newSize);
  });
  });
 
- // ===== 觸控滑動閂側邊欄 =====
+ // ===== 触摸滑动关闭侧边栏 =====
  let touchStartX = 0;
  let touchStartY = 0;
- sidebar.addEventListener('touchstart', (e) => {
+ sidebar.addEventListener(__R[287], (e) => {
  touchStartX = e.touches[0].clientX;
  touchStartY = e.touches[0].clientY;
  }, { passive: true });
- sidebar.addEventListener('touchend', (e) => {
+ sidebar.addEventListener(__R[288], (e) => {
  const dx = e.changedTouches[0].clientX - touchStartX;
  const dy = Math.abs(e.changedTouches[0].clientY - touchStartY);
  if (dx < -60 && dy < 50 && window.innerWidth < 1024) closeSidebar();
  }, { passive: true });
 
- // ===== 章節導航 =====
+ // ===== 章节导航 =====
  const sectionIds = sections.map(s => s.id);
  sections.forEach((section, i) => {
- const nav = document.createElement('div');
- nav.className = 'chapter-nav';
- let navHtml = '';
+ const nav = document.createElement(__R[289]);
+ nav.className = __R[290];
+ let navHtml = __R[291];
  if (i > 0) {
- navHtml += `<a href="#${sectionIds[i-1]}" class="prev"><span class="truncate">${sections[i-1].querySelector('h3')?.textContent || '上一章'}</span></a>`;
+ navHtml += __T(7)([sectionIds[i-1], (sections[i-1].querySelector('h3') || {}).textContent || '上一章']);
  } else {
- navHtml += '<span></span>';
+ navHtml += __R[292];
  }
  if (i < sections.length - 1) {
- navHtml += `<a href="#${sectionIds[i+1]}" class="next"><span class="truncate">${sections[i+1].querySelector('h3')?.textContent || '下一章'}</span></a>`;
+ navHtml += __T(8)([sectionIds[i+1], (sections[i+1].querySelector('h3') || {}).textContent || '下一章']);
  }
  nav.innerHTML = navHtml;
  section.appendChild(nav);
  });
 
- // ===== 列印 =====
+ // ===== 打印 =====
  function doPrint() { window.print(); }
- if (printBtn) printBtn.addEventListener('click', doPrint);
- if (quickPrint) quickPrint.addEventListener('click', doPrint);
+ if (printBtn) printBtn.addEventListener(__R[293], doPrint);
+ if (quickPrint) quickPrint.addEventListener(__R[294], doPrint);
 
- // ===== 全局鍵盤快捷鍵 =====
- const shortcutsOverlay = $('#shortcuts-overlay');
- const backupOverlay = $('#backup-overlay');
- function openShortcuts() { if (shortcutsOverlay) shortcutsOverlay.classList.add('active'); }
- function closeShortcuts() { if (shortcutsOverlay) shortcutsOverlay.classList.remove('active'); }
- function openBackup() { if (backupOverlay) backupOverlay.classList.add('active'); }
- function closeBackup() { if (backupOverlay) backupOverlay.classList.remove('active'); }
+ // ===== 全局键盘快捷键 =====
+ const shortcutsOverlay = $(__R[295]);
+ const backupOverlay = $(__R[296]);
+ function openShortcuts() { if (shortcutsOverlay) shortcutsOverlay.classList.add(__R[297]); }
+ function closeShortcuts() { if (shortcutsOverlay) shortcutsOverlay.classList.remove(__R[298]); }
+ function openBackup() { if (backupOverlay) backupOverlay.classList.add(__R[299]); }
+ function closeBackup() { if (backupOverlay) backupOverlay.classList.remove(__R[300]); }
 
- const quickShortcuts = $('#quick-shortcuts');
- const quickBackup = $('#quick-backup');
- if (quickShortcuts) quickShortcuts.addEventListener('click', openShortcuts);
- if (quickBackup) quickBackup.addEventListener('click', openBackup);
- const shortcutsClose = $('#shortcuts-close');
- const backupClose = $('#backup-close');
- if (shortcutsClose) shortcutsClose.addEventListener('click', closeShortcuts);
- if (backupClose) backupClose.addEventListener('click', closeBackup);
+ const quickShortcuts = $(__R[301]);
+ const quickBackup = $(__R[302]);
+ if (quickShortcuts) quickShortcuts.addEventListener(__R[303], openShortcuts);
+ if (quickBackup) quickBackup.addEventListener(__R[304], openBackup);
+ const shortcutsClose = $(__R[305]);
+ const backupClose = $(__R[306]);
+ if (shortcutsClose) shortcutsClose.addEventListener(__R[307], closeShortcuts);
+ if (backupClose) backupClose.addEventListener(__R[308], closeBackup);
 
- // 撳遮罩閂彈窗
- if (shortcutsOverlay) shortcutsOverlay.addEventListener('click', (e) => {
+ // 点击遮罩关闭弹窗
+ if (shortcutsOverlay) shortcutsOverlay.addEventListener(__R[309], (e) => {
  if (e.target === shortcutsOverlay) closeShortcuts();
  });
- if (backupOverlay) backupOverlay.addEventListener('click', (e) => {
+ if (backupOverlay) backupOverlay.addEventListener(__R[310], (e) => {
  if (e.target === backupOverlay) closeBackup();
  });
 
- document.addEventListener('keydown', (e) => {
- if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
- if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+ document.addEventListener(__R[311], (e) => {
+ if ([__R[312], __R[313]].includes(e.target.tagName)) return;
+ if ((e.ctrlKey || e.metaKey) && e.key === __R[314]) {
  e.preventDefault();
- if (searchOverlay && searchOverlay.classList.contains('active')) closeSearch();
+ if (searchOverlay && searchOverlay.classList.contains(__R[315])) closeSearch();
  else openSearch();
- } else if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
- // 瀏覽器已經處理咗列印
- } else if (e.key === 'Escape') {
- if (searchOverlay && searchOverlay.classList.contains('active')) closeSearch();
- if (shortcutsOverlay && shortcutsOverlay.classList.contains('active')) closeShortcuts();
- if (backupOverlay && backupOverlay.classList.contains('active')) closeBackup();
- } else if (e.key === 't' || e.key === 'T') {
+ } else if ((e.ctrlKey || e.metaKey) && e.key === __R[316]) {
+ // 浏览器已经处理打印
+ } else if (e.key === __R[317]) {
+ if (searchOverlay && searchOverlay.classList.contains(__R[318])) closeSearch();
+ if (shortcutsOverlay && shortcutsOverlay.classList.contains(__R[319])) closeShortcuts();
+ if (backupOverlay && backupOverlay.classList.contains(__R[320])) closeBackup();
+ } else if (e.key === __R[321] || e.key === __R[322]) {
  if (!e.ctrlKey && !e.metaKey) toggleTheme();
- } else if (e.key === '?') {
+ } else if (e.key === __R[323]) {
  if (!e.ctrlKey && !e.metaKey && shortcutsOverlay) {
- shortcutsOverlay.classList.contains('active') ? closeShortcuts() : openShortcuts();
+ shortcutsOverlay.classList.contains(__R[324]) ? closeShortcuts() : openShortcuts();
  }
  }
  });
 
- // ===== 閱讀連續日數追蹤 =====
- const STREAK_KEY = 'reading-streak';
- const STREAK_DATE_KEY = 'reading-streak-date';
- const streakToast = $('#streak-toast');
- const streakToastText = $('#streak-toast-text');
+ // ===== 阅读连续天数追踪 =====
+ const STREAK_KEY = __R[325];
+ const STREAK_DATE_KEY = __R[326];
+ const streakToast = $(__R[327]);
+ const streakToastText = $(__R[328]);
 
  function updateStreak() {
  try {
  const today = new Date().toDateString();
  const lastDate = localStorage.getItem(STREAK_DATE_KEY);
- let streak = parseInt(localStorage.getItem(STREAK_KEY) || '0', 10);
+ let streak = parseInt(localStorage.getItem(STREAK_KEY) || __R[329], 10);
 
  if (lastDate !== today) {
  const yesterday = new Date(Date.now() - 86400000).toDateString();
@@ -846,25 +961,25 @@
  localStorage.setItem(STREAK_KEY, streak.toString());
  localStorage.setItem(STREAK_DATE_KEY, today);
 
- // 顯示連續日數提示
+ // 显示连续天数提示
  if (streak >= 2 && streakToast && streakToastText) {
- streakToastText.textContent = '🔥 連續閱讀第 ' + streak + ' 日！堅持落去！';
- streakToast.classList.add('show');
- setTimeout(() => streakToast.classList.remove('show'), 5000);
+ streakToastText.textContent = __R[330] + streak + __R[331];
+ streakToast.classList.add(__R[332]);
+ setTimeout(() => streakToast.classList.remove(__R[333]), 5000);
  }
  }
- } catch(e) { /* localStorage 可能用唔到 */ }
+ } catch(e) { /* localStorage 可能不可用 */ }
  }
  updateStreak();
 
- // ===== 備份/還原功能 =====
+ // ===== 备份/恢复功能 =====
  function exportBackup() {
  try {
  const data = {
- version: '3.0',
+ version: __R[334],
  exportDate: new Date().toISOString(),
- theme: localStorage.getItem('theme'),
- fontSize: localStorage.getItem('fontSize'),
+ theme: localStorage.getItem(__R[335]),
+ fontSize: localStorage.getItem(__R[336]),
  readingPosition: localStorage.getItem(POSITION_KEY),
  readingChapter: localStorage.getItem(POSITION_CHAPTER_KEY),
  streak: localStorage.getItem(STREAK_KEY),
@@ -874,34 +989,34 @@
  bookmarks: [],
  ratings: {}
  };
- // 收集健康自我檢測狀態
+ // 收集健康自检状态
  for (let i = 0; i < 8; i++) {
- data.healthChecks[i] = localStorage.getItem('health-check-' + i);
+ data.healthChecks[i] = localStorage.getItem(__R[337] + i);
  }
- // 收集章節完成狀態
- $$('.chapter-check.checked').forEach(c => {
- const sec = c.closest('.content-section');
+ // 收集章节完成状态
+ $$(__R[338]).forEach(c => {
+ const sec = c.closest(__R[339]);
  if (sec) data.chapterChecks[sec.id] = true;
  });
- // 收集書籤
- $$('.toc-item.bookmarked').forEach(b => {
- data.bookmarks.push(b.getAttribute('href').replace('#', ''));
+ // 收藏书签
+ $$(__R[340]).forEach(b => {
+ data.bookmarks.push(b.getAttribute(__R[341]).replace(__R[342], __R[343]));
  });
- // 收集評分
- $$('.chapter-rating').forEach(r => {
- const sec = r.closest('.content-section');
- if (sec) data.ratings[sec.id] = r.dataset.rating || '0';
+ // 收集评分
+ $$(__R[344]).forEach(r => {
+ const sec = r.closest(__R[345]);
+ if (sec) data.ratings[sec.id] = r.dataset.rating || __R[346];
  });
 
- const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+ const blob = new Blob([JSON.stringify(data, null, 2)], { type: __R[347] });
  const url = URL.createObjectURL(blob);
- const a = document.createElement('a');
+ const a = document.createElement(__R[348]);
  a.href = url;
- a.download = '手機班閱讀備份_' + new Date().toISOString().slice(0,10) + '.json';
+ a.download = __R[349] + new Date().toISOString().slice(0,10) + __R[350];
  a.click();
  URL.revokeObjectURL(url);
  } catch(e) {
- alert('備份匯出失敗：' + e.message);
+ alert(__R[351] + e.message);
  }
  }
 
@@ -910,101 +1025,130 @@
  reader.onload = (e) => {
  try {
  const data = JSON.parse(e.target.result);
- if (data.theme) localStorage.setItem('theme', data.theme);
- if (data.fontSize) localStorage.setItem('fontSize', data.fontSize);
+ if (data.theme) localStorage.setItem(__R[352], data.theme);
+ if (data.fontSize) {
+ const fs = parseInt(data.fontSize, 10);
+ if (fs >= 12 && fs <= 32) localStorage.setItem(__R[353], fs + __R[354]);
+ }
  if (data.readingPosition) localStorage.setItem(POSITION_KEY, data.readingPosition);
  if (data.readingChapter) localStorage.setItem(POSITION_CHAPTER_KEY, data.readingChapter);
  if (data.streak) localStorage.setItem(STREAK_KEY, data.streak);
  if (data.streakDate) localStorage.setItem(STREAK_DATE_KEY, data.streakDate);
- // 還原健康自我檢測
+ // 恢复健康自检
  if (data.healthChecks) {
  Object.keys(data.healthChecks).forEach(i => {
- localStorage.setItem('health-check-' + i, data.healthChecks[i]);
+ localStorage.setItem(__R[355] + i, data.healthChecks[i]);
  });
  }
- // 還原章節完成狀態
+ // 恢复章节完成状态
  if (data.chapterChecks) {
  Object.keys(data.chapterChecks).forEach(id => {
  const sec = document.getElementById(id);
  if (sec) {
- const check = sec.querySelector('.chapter-check');
- if (check) check.classList.add('checked');
- const tocItem = document.querySelector('.toc-item[href="#' + id + '"]');
- if (tocItem) tocItem.classList.add('completed-toc');
+ const check = sec.querySelector(__R[356]);
+ if (check) check.classList.add(__R[357]);
+ const tocItem = document.querySelector(__R[358] + id + __R[359]);
+ if (tocItem) tocItem.classList.add(__R[360]);
  }
  });
  }
- // 還原書籤
+ // 恢复书签
  if (data.bookmarks) {
  data.bookmarks.forEach(id => {
- const tocItem = document.querySelector('.toc-item[href="#' + id + '"]');
- if (tocItem) tocItem.classList.add('bookmarked');
+ const tocItem = document.querySelector(__R[361] + id + __R[362]);
+ if (tocItem) tocItem.classList.add(__R[363]);
  });
  }
- alert('還原成功！頁面會重新載入嚟套用所有數據。');
+ alert(__R[364]);
+ // 落盘：书签 / 已读 / 评分写回 localStorage（旧实现只改 DOM，刷新即丢）
+ try {
+ const ids = v => Array.isArray(v) ? v.filter(x => typeof x === __R[365] && /^[A-Za-z][\w-]*$/.test(x)) : [];
+ if (Array.isArray(data.chapterChecks)) saveCompleted(ids(data.chapterChecks));
+ else if (data.chapterChecks && typeof data.chapterChecks === __R[366]) saveCompleted(ids(Object.keys(data.chapterChecks)));
+ if (Array.isArray(data.bookmarks)) saveBookmarks(ids(data.bookmarks));
+ else if (data.bookmarks && typeof data.bookmarks === __R[367]) saveBookmarks(ids(Object.keys(data.bookmarks)));
+ if (data.ratings && typeof data.ratings === __R[368]) {
+ Object.keys(data.ratings).forEach(id => { if (/^[A-Za-z][\w-]*$/.test(id)) localStorage.setItem(__R[369] + id, String(parseInt(data.ratings[id], 10) || 0)); });
+ }
+ } catch (e) {}
  location.reload();
  } catch(err) {
- alert('還原失敗：文件格式唔正確。' + err.message);
+ alert(__R[370] + err.message);
  }
  };
  reader.readAsText(file);
  }
 
  function resetAllData() {
- if (!confirm('確定清除所有閱讀數據嗎？呢個操作唔可以復原！建議先匯出備份。')) return;
- if (!confirm('再確認一次：所有閱讀進度、書籤、評分會被刪除。確定繼續嗎？')) return;
- localStorage.clear();
- alert('所有數據已清除。頁面會重新載入。');
+ if (!confirm(__R[371])) return;
+ if (!confirm(__R[372])) return;
+ const OWNED = [__R[373], __R[374], __R[375], __R[376], __R[377], __R[378],
+ __R[379], __R[380], __R[381], __R[382], __R[383]];
+ Object.keys(localStorage).forEach(k => {
+ if (OWNED.some(p => k === p || k.indexOf(p) === 0)) { try { localStorage.removeItem(k); } catch (e) {} }
+ });
+ alert(__R[384]);
  location.reload();
  }
 
- const backupExport = $('#backup-export');
- const backupImportBtn = $('#backup-import-btn');
- const backupImportInput = $('#backup-import-input');
- const backupReset = $('#backup-reset');
- if (backupExport) backupExport.addEventListener('click', exportBackup);
+ const backupExport = $(__R[385]);
+ const backupImportBtn = $(__R[386]);
+ const backupImportInput = $(__R[387]);
+ const backupReset = $(__R[388]);
+ if (backupExport) backupExport.addEventListener(__R[389], exportBackup);
  if (backupImportBtn && backupImportInput) {
- backupImportBtn.addEventListener('click', () => backupImportInput.click());
+ backupImportBtn.addEventListener(__R[390], () => backupImportInput.click());
  }
- if (backupImportInput) backupImportInput.addEventListener('change', (e) => {
+ if (backupImportInput) backupImportInput.addEventListener(__R[391], (e) => {
  if (e.target.files[0]) importBackup(e.target.files[0]);
  });
- if (backupReset) backupReset.addEventListener('click', resetAllData);
+ if (backupReset) backupReset.addEventListener(__R[392], resetAllData);
 
- // ===== 章節評分系統 =====
+ // ===== 章节评分系统 =====
  sections.forEach(sec => {
- const h3 = sec.querySelector('h3');
+ const h3 = sec.querySelector(__R[393]);
  if (!h3) return;
- const ratingDiv = document.createElement('div');
- ratingDiv.className = 'chapter-rating';
- ratingDiv.dataset.rating = localStorage.getItem('rating-' + sec.id) || '0';
+ const ratingDiv = document.createElement(__R[394]);
+ ratingDiv.className = __R[395];
+ ratingDiv.setAttribute(__R[396], __R[397]);
+ ratingDiv.setAttribute(__R[398], __R[399]);
+ ratingDiv.dataset.rating = localStorage.getItem(__R[400] + sec.id) || __R[401];
  for (let i = 1; i <= 5; i++) {
- const star = document.createElement('span');
- star.className = 'star';
- star.textContent = '★';
+ const star = document.createElement(__R[402]);
+ star.className = __R[403];
+ star.textContent = __R[404];
  star.dataset.value = i;
- star.addEventListener('click', () => {
+ star.setAttribute(__R[405], __R[406]);
+ star.setAttribute(__R[407], __R[408]);
+ star.setAttribute(__R[409], __T(9)([i]));
+ const chooseRating = () => {
  const current = parseInt(ratingDiv.dataset.rating, 10);
  const newRating = current === i ? 0 : i;
  ratingDiv.dataset.rating = newRating;
- localStorage.setItem('rating-' + sec.id, newRating);
+ localStorage.setItem(__R[410] + sec.id, newRating);
  updateStars(ratingDiv);
+ };
+ star.addEventListener(__R[411], chooseRating);
+ star.addEventListener(__R[412], (ev) => {
+ if (ev.key === __R[413] || ev.key === __R[414]) { ev.preventDefault(); chooseRating(); }
  });
  ratingDiv.appendChild(star);
  }
- // 插入喺 h3 後面
+ // 插入到h3后面
  h3.parentNode.insertBefore(ratingDiv, h3.nextSibling);
  updateStars(ratingDiv);
  });
 
  function updateStars(container) {
  const rating = parseInt(container.dataset.rating, 10);
- container.querySelectorAll('.star').forEach(s => {
- s.classList.toggle('active', parseInt(s.dataset.value, 10) <= rating);
+ container.querySelectorAll(__R[415]).forEach(s => {
+ const on = parseInt(s.dataset.value, 10) <= rating;
+ s.classList.toggle(__R[416], on);
+ s.setAttribute(__R[417], on ? __R[418] : __R[419]);
  });
  }
 
- // ===== scroll 防抖優化 =====
+ // ===== scroll 防抖优化 =====
  let scrollTicking = false;
  const originalOnScroll = onScroll;
  function debouncedScroll() {
@@ -1016,242 +1160,205 @@
  scrollTicking = true;
  }
  }
- window.removeEventListener('scroll', onScroll);
- window.addEventListener('scroll', debouncedScroll, { passive: true });
+ window.removeEventListener(__R[420], onScroll);
+ window.addEventListener(__R[421], debouncedScroll, { passive: true });
 
- // ===== 跟隨系統深色模式 =====
+ // ===== 系统深色模式跟随 =====
  if (window.matchMedia) {
- const mq = window.matchMedia('(prefers-color-scheme: dark)');
- if (mq.addEventListener) {
- mq.addEventListener('change', (e) => {
- if (!localStorage.getItem('theme')) {
- applyTheme(e.matches ? 'dark' : 'light');
- }
- });
- } else if (mq.addListener) {
- mq.addListener((e) => {
- if (!localStorage.getItem('theme')) {
- applyTheme(e.matches ? 'dark' : 'light');
- }
- });
- }
+ const mq = window.matchMedia(__R[422]);
+ const onSchemeChange = (e) => {
+ let cur = __R[423];
+ try { cur = localStorage.getItem(__R[424]) || __R[425]; } catch (err) {}
+ if (cur === __R[426]) applyTheme(__R[427], false);
+ };
+ if (mq.addEventListener) mq.addEventListener(__R[428], onSchemeChange);
+ else if (mq.addListener) mq.addListener(onSchemeChange);
  }
 
- // ===== 自動為每個章節標題加麵包屑與難度標籤 =====
+ // ===== 自动给每个章节标题添加面包屑与难度标签 =====
  sections.forEach(sec => {
- const id = sec.id || '';
- const h3 = sec.querySelector('h3');
+ const id = sec.id || __R[429];
+ const h3 = sec.querySelector(__R[430]);
  if (!h3) return;
 
- let level = 'intermediate';
- if (id.startsWith('di-ling') || id.startsWith('di-yi') || id.startsWith('di-er') || id.startsWith('di-san') || id.startsWith('di-er-shi-qi') || id.startsWith('di-er-shi-ba') || id.startsWith('di-er-shi-jiu') || id.startsWith('di-san-shi') || id.startsWith('fu-lu')) {
- level = 'beginner';
- } else if (id.startsWith('di-shi-wu') || id.startsWith('di-shi-liu') || id.startsWith('di-shi-qi') || id.startsWith('di-shi-ba') || id.startsWith('di-shi-jiu') || id.startsWith('di-er-shi')) {
- level = 'intermediate';
+ let level = __R[431];
+ if (id.startsWith(__R[432]) || id.startsWith(__R[433]) || id.startsWith(__R[434]) || id.startsWith(__R[435]) || id.startsWith(__R[436]) || id.startsWith(__R[437]) || id.startsWith(__R[438]) || id.startsWith(__R[439]) || id.startsWith(__R[440])) {
+ level = __R[441];
+ } else if (id.startsWith(__R[442]) || id.startsWith(__R[443]) || id.startsWith(__R[444]) || id.startsWith(__R[445]) || id.startsWith(__R[446]) || id.startsWith(__R[447])) {
+ level = __R[448];
  } else {
- level = 'advanced';
+ level = __R[449];
  }
 
- const text = sec.textContent || '';
+ const text = sec.textContent || __R[450];
  const cnChars = (text.match(/[\u4e00-\u9fa5]/g) || []).length;
  const minutes = Math.max(2, Math.round(cnChars / 400));
 
- const meta = document.createElement('div');
- meta.className = 'flex flex-wrap items-center gap-2 mb-2 text-xs';
- meta.innerHTML = `
- <span class="difficulty-tag difficulty-${level}">
- 
- ${level === 'beginner' ? '入門' : level === 'intermediate' ? '進階' : '高階'}
- </span>
- <span class="reading-time">
- 約 ${minutes} 分鐘
- </span>
- `;
+ const meta = document.createElement(__R[451]);
+ meta.className = __R[452];
+ meta.innerHTML = __T(10)([level, level === 'beginner' ? '入门' : level === 'intermediate' ? '进阶' : '高阶', minutes]);
  h3.parentNode.insertBefore(meta, h3);
  });
 
- // ===== 為章節加入「小結」區塊 =====
- function addChapterSummary(sec, points) {
- const div = document.createElement('div');
- div.className = 'chapter-summary';
- div.innerHTML = `<p class="font-semibold mb-1">本章小結</p><ul class="list-disc pl-5 text-sm space-y-0.5">${points.map(p => `<li>${p}</li>`).join('')}</ul>`;
- const nav = sec.querySelector('.chapter-nav');
- if (nav) sec.insertBefore(div, nav);
- else sec.appendChild(div);
- }
- const summaries = {
- 'fu-lu-f': ['摺疊屏已經成熟但唔係主流，係「錦上添花」而唔係「雪中送炭」嘅設備', '橫向摺疊=手機+平板，縱向摺疊=便攜+外屏速覽', '適合：重度閱讀/商務/懸停創作/追求便攜嘅女性用戶', '選購六睇：鉸鏈類型、UTG 內屏、摺痕、外屏尺寸、重量厚度、售後維修價', '獨有玩法：分屏多工、90 度懸停、外屏速覽、電腦模式', '保養核心：低溫咪開合、防異物夾屏、內屏咪貼普通膜、鉸鏈防塵', '心理預期：摺痕永在、更重更厚、續航一般、保值率低、維修貴', '選購哲學：買佢係因為需要獨特形態，唔係因為佢「更加先進」'],
- 'di-ling-zhang': ['明確本書定位：識講嘢、識動手嘅數碼科普', '掌握符號系統：[按鈕]、>、粗體、斜體嘅含義', '了解手機容量「縮水」嘅幾個主要原因', '養成自己動手記低自己手機配置嘅習慣', '手機 = 數碼資產庫，預防為主嘅核心理念', '數據嘅價值往往高過硬件本身'],
- 'di-yi-zhang': ['SoC = CPU + GPU + NPU + ISP + 基帶等模組嘅集成', 'CPU 大小核協同工作：性能同續航兼顧', '螢幕 OLED/LCD、刷新率、HDR 嘅差異', '影像系統核心：感光元件尺寸 > 像素數', '插口演進：Micro USB → Lightning → USB-C 統一', '5G-A 帶嚟「通感一體」新能力'],
- 'di-yi-zhang-harmony': ['鴻蒙 = 分佈式操作系統，由設計就考慮多設備', '鴻蒙 4.3 兼容 AOSP，行到安卓 App', '鴻蒙 NEXT 完全自主，唔再支援安卓應用', '升級之前務必確認常用 App 已經有原生版本'],
- 'di-er-zhang': ['三層儲存體系：機身 / SD 卡 / 雲', '安卓常見資料夾嘅含義（DCIM、Download 等）', '數據備份 = 雲備份 + 本地備份雙保險', '刪除唔等於銷毀，要「覆寫」先至真係擦除', '常見文件格式速查（圖片/音頻/視頻/文檔）', '「時間+事件」命名法係基本規範', '72小時自動清理解決社交 App 快取堆積', '圖片雙重保護：打碼 + EXIF 剝離'],
- 'di-san-zhang': ['4G/5G 各有定位，5G-A 係增強版', 'Wi-Fi 6/6E/7 嘅關鍵技術差異', '公共 Wi-Fi 必須警惕，避免輸入敏感資訊', '藍牙 5.x 持續升級，LE Audio 已經開始普及', 'NFC 工作距離 10cm 以內，本質係物理安全保障'],
- 'di-si-zhang': ['App 安裝首選官方應用商店', 'APK 安裝包 = 證書 + 資源 + 配置文件 + 二進制檔', '慎用「清理加速」類 App，常駐後台係合理嘅', '應用簽名驗證防篡改係系統級保護', '純淨模式 = 只准官方商店安裝，係防惡意軟件第一道牆', '「電子寄生蟲」專指被植入木馬嘅破解版軟件', '應用商店審核機制：病毒掃描+權限審核+開發者認證'],
- 'di-wu-zhang': ['顯示：分辨率、刷新率、自動亮度調節', '聲音：鈴聲/媒體/通知音量分開管理', '儲存：定時清理快取同唔要嘅文件', '生物辨識：指紋 vs 面容，安全性 3D > 2D', '螢幕閱讀器：iOS 旁白 / 安卓 TalkBack 係視障用戶嘅眼睛', '放大：高對比、粗體、色彩濾鏡三件套', 'AI 影像描述：等 AI 幫手讀圖、認菜單、認驗證碼', '即時字幕：聽障用戶同嘈雜環境嘅救星', 'RTT/TTY：失聲+失聰用戶都打得到電話'],
- 'di-liu-zhang': ['鎖屏密碼 + 雙重認證係基礎防線', '應用權限按需開啟，最小化授權原則', '公共 Wi-Fi 唔好做支付/登入動作', 'AI 時代眼見唔一定為實：換臉擬聲、冒充權威、虛假投資係最常見嘅套路', '破局思路：動作驗證+暗號核驗+二次核實', '相片分享之前先脫敏，閂埋 EXIF 入面嘅位置同設備資訊', 'IoT 設備必須改預設密碼', '遇到詐騙緊記：唔好輕信、唔好洩漏、唔好轉賬'],
- 'di-qi-zhang-jichu': ['衛星通訊：緊急情況下嘅「救命稻草」', '無網通：遠距離對講，冇網都通到訊', '車禍偵測：感光元件融合識別嚴重碰撞', '星閃：低延遲無線連接，潛力好大'],
- 'di-ba-zhang': ['通話錄音留意法律合規', 'iMessage/RCS 令傳統短訊升級做富媒體', '微信聊天記錄要用自帶嘅備份功能', '郵件帳戶支援多帳號統一管理', '滋擾攔截：系統識別 + 黑白名單 + 短訊關鍵詞過濾', 'iOS 靜音未知來電可以擋陌生滋擾，但要留意漏接', '誤標記可以透過電話邦/360/騰訊同電信商渠道申訴'],
- 'di-jiu-zhang': ['WPS Office 喺國內體驗最好，Microsoft 365 兼容性最勁', '筆記三階段策略：隨手記→陣間讀→知識體系', '手機掃描：備忘錄/Mic Lens/白描/全能掃描王', '網盤按需組合：iCloud/OneDrive/百度/阿里雲盤各有適用場景'],
- 'di-shi-zhang': ['付款碼邊個睇就邊個收錢，千祈咪截圖發畀任何人', '5分鐘安全體檢：生物支付+安全鎖+免密支付檢查+設備管理', '巴士地鐵優先用手機錢包虛擬交通卡，離線都嘟到', '醫保電子憑證、社保查詢、個稅彙算手機上都搞得掂', '防騙四不：唔好轉賬去安全帳戶、唔好發付款碼、唔好撳陌生連結、唔好畀銀行卡號'],
- 'di-shi-yi-zhang': ['四個常見錯誤：鏡頭髒、唔調曝光、亂用閃光燈、錯用數碼變焦', '夜景模式靠多幀合成，手持要穩 2-4 秒', '專業模式：ISO 越低畫質越好，快門控光', '後期工作流：校正→基礎調整→局部精修→風格化', '智能搜尋+定時清理+手動建相簿=相片管理三件套'],
- 'di-shi-yi-zhang-advanced': ['視頻三要素：分辨率、幀率、碼率', 'H.265 比 H.264 壓縮率高 50%', 'ProRes 係蘋果專業編碼，檔案好大', 'HDR10/10+/Dolby Vision 各有定位'],
- 'di-shi-er-zhang': ['網易雲主打歌單社區，QQ 音樂版權最全，Apple Music 簡潔無損，Spotify 推薦演算法強', '小宇宙係中文播客首選，好好用倍速+自動清理', '本地視頻用 VLC（全格式）或者 nPlayer（手勢控制）', '微信讀書劃線社交+Kindle 同步，護眼模式一定要開', '遊戲模式優先保證幀率流暢，手機發燙可以用散熱背夾'],
- 'di-shi-san-zhang': ['效率工具：待辦+番茄鐘+日曆', '健康運動：蘋果健康/Google Fit 係數據中樞', '瀏覽器首選 Edge，配埋 Copilot 提升效率', '搜尋辨真偽：認準官方域名，避開 .xyz 呢啲平價後綴', '清理優先用系統自帶；清濁呢啲第三方只係補充，咪一鍵清晒', '防滋擾實用軟件：國家反詐中心 + 品牌管家 + 電信商防滋擾', '手機自帶滋擾攔截：iOS 靜音未知來電；安卓各品牌電話 App 入面開', '三層疊加：系統攔截 + 電信商 + 反詐中心，留意白名單防誤殺', '天氣預警：系統天氣 App+官方氣象渠道，藍黃橙紅四級應對', '自然災害預警：氣象+應急多渠道，暴雨颱風遠離低窪同廣告牌', '地震預警≠地震預報：提早幾秒到幾十秒；安卓多數喺安全設定度開', '滴答清單：清單+日曆+番茄鐘，自然語言建日程', '紙本掃描：系統相機/掃描全能王/Lens，影清再 OCR', '遙控電腦：向日葵/ToDesk；陌生人叫你裝遠控=詐騙', 'AI 辦公：Trae 等；重活喺電腦做，手機可以遙距跟進', '區域網快傳：LocalSend/隔空投送/飛鴿；剪貼板：KDE Connect/品牌互傳', '2FA動態密碼：Aegis/Microsoft Authenticator，後備碼紙本兩份'],
- 'di-shi-si-zhang': ['密碼管理器只需記一個主密碼', 'Bitwarden 開源免費，1Password 體驗好', '主密碼要長而且複雜，並開雙重認證', '定期做密碼安全審計', '零知識架構：服務商都睇唔到你嘅密碼，加密喺本地完成', 'AES-256 + PBKDF2/Argon2 衍生函數係密碼庫嘅安全基石', 'LastPass 2022 事件警示：主密碼弱嘅用戶最危險', '密碼強度睇「熵」：長度+隨機性 > 複雜符號', 'HaveIBeenPwned 查洩漏，1Password Watchtower 監控異常', 'Passkey 基於 FIDO2/WebAuthn，防釣魚又唔使傳密碼', 'Passkey 跨設備同步：iCloud 鑰匙圈/Google 密碼管理器已支援', '硬件金鑰（YubiKey/Titan）防釣魚防 SIM 劫持，適合高敏感人群', '1Password 共享保險庫 + Bitwarden 緊急存取，家庭團隊共用更安全'],
- 'di-shi-wu-zhang': ['鋰電池：隨用隨充，怕熱，會老化', '健康度低過 80% 續航明顯變短', '快充協議：PD/QC/VOOC/SuperCharge 互唔通用', '無線充電 Qi2 加入磁吸定位', '慳電核心：較低螢幕亮度+閂後台+轉 4G'],
- 'di-shi-liu-zhang': ['帳號係數碼生活嘅戶口簿，牽住通訊錄、相片、購買記錄、搵手機', '三個必須：開雙重認證、設復原金鑰、確認搵手機已開咗', 'iCloud 5GB 唔夠用，清理或者升級 50GB/每月 6 蚊', '同步係雙向嘅（刪咗都刪），備份係單向快照（刪咗仲喺度）', '安卓用戶要分開檢查：品牌雲備份、谷歌備份、微信備份'],
- 'di-shi-qi-zhang': ['跨設備協同：蘋果 AirDrop/華為多屏協同/小米妙享/連接至 Windows', '投屏去電視：iPhone 用螢幕鏡像，安卓用無線投屏，唔得就檢查係咪同一 Wi-Fi', '智能手錶 = 通知過濾+健康站+手腕支付，畀爸媽買一個隨時救急', '智能家居按生態揀：蘋果 HomeKit/小米米家/華為鴻蒙智聯', '聯動安全：公共場合投屏留意私隱，舊設備及時解綁'],
- 'di-shi-ba-zhang': ['成機備份：電腦本地（最可靠）+ 雲端（最安心）雙保險', '微信聊天記錄最特別：一定要用微信自帶嘅備份，換機工具搬唔到', '三二一備份法則：3 份數據、2 種儲存媒介、1 份異地', '換機：同品牌用官方換機 App，跨品牌提前整定數據中轉'],
- 'di-shi-jiu-zhang': ['卡頓發熱四步行：關聯回想→查儲存→查耗電→睇訊號', '應用閃退標準處理流程：閂咗重開→更新→查權限→清快取→裝過', '充唔入電先清潔充電口，換線/換火牛交叉測試定位問題', '網絡連唔上：開關飛行模式→忘記 Wi-Fi 重連→重啟路由器', '萬能重啟大法解決大部分奇怪問題，維修揀官方授權點，攞去整之前備份+登出帳號'],
- 'di-er-shi-zhang-jinjie': ['開發者模式：連點版本號 7 次開', 'BL 鎖：廠商安全保護，解鎖要小心', 'Root 風險大過收益，一般用戶唔建議', 'Magisk 仍要解 BL，但可以隱藏 Root 狀態'],
- 'di-er-shi-yi-zhang': ['VPN = 加密隧道，免費 VPN 隨時反過嚟偷你嘅數據', '公共 Wi-Fi 防中間人攻擊：認 HTTPS、閂自動連線、敏感嘢用流動數據', 'HTTPS 握手四次對話完成加密，但釣魚網站都用得 HTTPS', 'DoH/DoT 加密 DNS 查詢，防止電信商偷睇你嘅上網記錄', '無痕模式 = 本地擦除器，唔係網絡隱身衣，ISP 同網站照樣睇到你', '安全清單：閂自動連 Wi-Fi、轉加密 DNS、開 2FA、查 App 權限、防 Juice Jacking'],
- 'di-er-shi-er-zhang': ['AI 相機：識別場景→多幀合成→智能優化', '語音助手：聽清→聽明→執行三步', '端側 AI：速度快、私隱好、可以離線', 'AI 大模型分通用對話/寫作/翻譯/影像/學習場景', '典型應用例子：即時翻譯、AI 消除、AI 執相、文件處理、AI 搵圖', 'CRISPE 提示詞框架：角色+請求+背景+輸出+語氣+示例', '用 AI 要提防幻覺同私隱洩漏', '「角色-背景-任務-限制」係更容易上手嘅提示詞溝通思路', '好提示詞嘅特徵：具體、有背景、有格式、有限制、可以驗證'],
- 'di-er-shi-san-zhang': ['自動化要素：觸發條件 + 執行動作 + 可選判斷邏輯', 'iOS 捷徑：一鍵早安流程、自動省電模式、掃碼記賬', '安卓：自動點擊器（螢幕宏）、Tasker（最勁自動化）、MacroDroid（新手友好）', '踩坑：位置觸發唔準、iOS 唔自動行要手動確認、Tasker 要無障礙權限', '自動化思維：將重複勞動變成條件→動作，手機就係你嘅私人助理'],
- 'di-er-shi-si-zhang': ['Bootloader 係啟動守門人，簽名驗證防篡改', 'BL 解鎖各品牌政策唔同（小米得/華為鎖）', 'Root 方案：Magisk/KernelSU/SuperSU', '刷機三類型：官方 ROM/第三方 Recovery/第三方 ROM'],
- 'di-er-shi-wu-zhang': ['賣舊手機：先備份→登出帳號→加密擦除→填充再擦除', '數碼遺產：iCloud 遺產聯絡人/Google 唔活躍帳戶', '回收優先官方以舊換新，舊機仲可以做監控/導航'],
- 'di-er-shi-liu-zhang': ['AI 手機三標準：端側大模型、NPU 算力 TOPS、AI Agent 跨 App 場景', '各廠商 AI 戰略：蘋果/谷歌/華為/小米/OPPO/vivo 各有所長', '衛星通訊：北斗短報文下放中端，天通通話仲係旗艦', '摺疊屏：硬件成熟、App 適配七成、懸停/分屏係獨有體驗', '6G仲喺度發展，Wi-Fi 7已經落地，藍牙LE Audio開始普及', '硅碳負極電池令 5000-6000mAh 成為旗艦標配'],
- 'di-er-shi-qi-zhang': ['先開簡易模式或者手動整大字體/圖示，環境整好大半問題就冇咗', '帶長輩用手機三鐵律：咪催、用類比、寫低嚟', '六大常見騙局要重複提點，三道防線擋得 90% 詐騙', '遙距協助令你喺外地都幫到爸媽整手機', '微信關懷模式+語音輸入係長輩最實用嘅兩個功能', 'SOS 緊急求助同跌倒偵測，關鍵時刻救命嘅設定'],
- 'di-er-shi-ba-zhang': ['揀機三板斧：先諗需求→再定預算→最後挑機型', '核心參數只睇五項：處理器、螢幕、鏡頭、電池充電、系統更新承諾', '1500-3500元係性價比最高、最推薦嘅甜點區間', '買去年嘅旗艦好過買今年嘅中端', '五大坑：多鏡頭騙局、高像素陷阱、電信商客製化、曲面屏迷信、AI 噱頭', '618同雙11係一年入面最適合買手機嘅兩個時機'],
- 'di-er-shi-jiu-zhang': ['先睇螢幕使用時間數據，認清現狀係改變嘅第一步', '畀娛樂 App 設限額，畀勿擾模式設定時，重新掌控注意力', '20-20-20法則係最簡單有效嘅護眼習慣', '低頭睇手機時條頸承重 5-6 倍，舉高手機+定時鬆下條頸', '瞓前 1 個鐘唔睇手機，叉電器放到伸手掂唔到嘅地方', '資訊焦慮嘅解藥係「主動屏蔽」，唔係「攞更多」'],
- 'di-san-shi-zhang': ['無線投屏三大陣營：AirPlay（蘋果）、Miracast（安卓）、DLNA（跨平台推媒體）', '有線投屏更加穩定零延遲，會議室場景必備轉 HDMI 線', 'Samsung DeX/華為桌面模式等手機變身輕辦公電腦', '車載互聯：CarPlay/Android Auto/HiCar/CarLife 四大方案', '會議室投屏鐵律：提早試、備定 Plan B、閂通知預覽'],
- 'di-san-shi-yi-zhang': ['拍之前諗清楚：觀眾係邊個、提供乜嘢價值、喺邊個平台發', '開拍 5 件事：1080P/30fps、抹鏡頭、鎖對焦曝光、定橫定直、開網格線', '運鏡五招：推、拉、搖、移、跟——穩係第一要務', '剪片用剪映：剪裁→轉場→字幕→BGM→匯出，六步行', '前 3 秒定生死，一條片只講一件事，堅持好過天賦'],
- 'di-san-shi-er-zhang': ['手機唔見黃金 30 分鐘：借手機打→遙距鎖定→掛失 SIM 卡→凍結支付→通知親友→報警', '被騙後 72 小時：停止轉賬→保留證據→打 96110→報警→聯絡銀行→改密碼', '手機中毒：安全模式→刪咗可疑 App→安全掃描→回復出廠（終極方案）', '帳號被盜：改密碼→踢走設備→查登入記錄→開雙重認證→查綁定→查支付', '勒索訊息 99.9% 係詐騙，唔好覆唔好畀錢，截圖拉黑', 'AI 換臉/擬聲詐騙：睇眨眼/嘴型/邊緣/光影破綻，叫對方轉頭遮臉、問私人問題、回撥已知號碼', 'SIM swap 劫持：手機突然「無服務」就要警覺；設 SIM 卡 PIN、開電信商二次驗證、重要帳號轉用驗證器 App', '日常預防五件事：鎖屏+2FA、搵手機、SIM 卡 PIN、唔裝來歷不明 App、定時備份', '地震/極端天氣：先就近避險再撤離，短訊報平安慳電過長途通話', '無訊號時優先衛星 SOS（機型支援）；預警同設定見第十三章'],
- 'di-san-shi-san-zhang': ['Vision Pro 同 AR 眼鏡係手機以外嘅新運算入口，但短期難以取代手機', '腦機介面距離消費級仲有 10-20 年，倫理問題先過技術成熟', '手機正向「隱身」方向進化，由設備中心走向身份中心', 'AI 倫理、數據主權、數碼鴻溝係未來 10 年嘅核心議題', '保持連線又保持獨立，係數碼生活唔變嘅哲學'],
- };
- Object.keys(summaries).forEach(id => {
- const sec = document.getElementById(id);
- // 跳過已有內聯小結嘅章節，避免重複
- if (sec && !sec.querySelector('.chapter-summary')) {
- addChapterSummary(sec, summaries[id]);
- }
- });
 
- // ===== 複製按鈕（加喺 kbd 元素度） =====
- $$('.kbd').forEach(kbd => {
- const btn = document.createElement('button');
- btn.className = 'copy-btn';
- btn.innerHTML = '';
- btn.setAttribute('aria-label', '複製');
- btn.addEventListener('click', () => {
+ // ===== 复制按钮（给 kbd 元素添加） =====
+ $$(__R[453]).forEach(kbd => {
+ const btn = document.createElement(__R[454]);
+ btn.className = __R[455];
+ btn.innerHTML = __R[456];
+ btn.setAttribute(__R[457], __R[458]);
+ btn.addEventListener(__R[459], () => {
  const text = kbd.textContent.trim();
- navigator.clipboard.writeText(text).then(() => {
- btn.classList.add('copied');
- btn.innerHTML = '';
+ const onCopied = () => {
+ btn.classList.add(__R[460]);
+ btn.innerHTML = __R[461];
  setTimeout(() => {
- btn.classList.remove('copied');
- btn.innerHTML = '';
+ btn.classList.remove(__R[462]);
+ btn.innerHTML = __R[463];
  }, 1500);
- }).catch(() => {});
+ };
+ const onCopyFailed = () => { btn.title = __R[464]; };
+ const legacyCopy = () => {
+ const ta = document.createElement(__R[465]);
+ ta.value = text;
+ ta.setAttribute(__R[466], __R[467]);
+ ta.style.position = __R[468];
+ ta.style.opacity = __R[469];
+ document.body.appendChild(ta);
+ ta.select();
+ let ok = false;
+ try { ok = document.execCommand(__R[470]); } catch (e) {}
+ document.body.removeChild(ta);
+ return ok;
+ };
+ // 非安全上下文 / 旧浏览器可能没有 navigator.clipboard，需判空并降级
+ if (navigator.clipboard && navigator.clipboard.writeText) {
+ navigator.clipboard.writeText(text).then(onCopied).catch(() => {
+ if (legacyCopy()) onCopied(); else onCopyFailed();
+ });
+ } else {
+ if (legacyCopy()) onCopied(); else onCopyFailed();
+ }
  });
  kbd.parentNode.insertBefore(btn, kbd.nextSibling);
  });
 
- // ===== 可以摺疊嘅長內容（h4 級別） =====
+ // ===== 可折叠长内容（h4 级别） =====
  sections.forEach(sec => {
- const h4s = $$('h4', sec);
- h4s.forEach(h4 => {
- // 只係對內容較長嘅 h4 段落加摺疊
+ const h4s = $$(__R[471], sec);
+ h4s.forEach((h4, hi) => {
+ // 只对内容较长的h4段落添加折叠
  let sibling = h4.nextElementSibling;
  let contentLength = 0;
  let elements = [];
- while (sibling && !sibling.matches('h4, h3, .chapter-nav, .chapter-summary')) {
- contentLength += (sibling.textContent || '').length;
+ while (sibling && !sibling.matches(__R[472])) {
+ contentLength += (sibling.textContent || __R[473]).length;
  elements.push(sibling);
  sibling = sibling.nextElementSibling;
  }
  if (contentLength > 800) {
- // 加摺疊頭
- const header = document.createElement('div');
- header.className = 'collapsible-header';
- header.innerHTML = '' + h4.innerHTML;
+ // 添加折叠头
+ const header = document.createElement(__R[474]);
+ header.className = __R[475];
+ header.innerHTML = __R[476] + h4.innerHTML;
+ header.setAttribute(__R[477], __R[478]);
+ header.setAttribute(__R[479], __R[480]);
+ header.setAttribute(__R[481], __R[482]);
  if (h4.id) header.id = h4.id;
  h4.replaceWith(header);
 
- const body = document.createElement('div');
- body.className = 'collapsible-body';
+ const body = document.createElement(__R[483]);
+ body.className = __R[484];
+ body.id = sec.id + __R[485] + hi + __R[486];
+ header.setAttribute(__R[487], body.id);
  elements.forEach(el => body.appendChild(el));
 
  header.after(body);
 
- header.addEventListener('click', () => {
- const isCollapsed = body.classList.contains('collapsed');
- body.classList.toggle('collapsed', !isCollapsed);
- header.classList.toggle('collapsed', !isCollapsed);
+ const toggleCollapse = () => {
+ const isCollapsed = body.classList.contains(__R[488]);
+ body.classList.toggle(__R[489], !isCollapsed);
+ header.classList.toggle(__R[490], !isCollapsed);
+ header.setAttribute(__R[491], isCollapsed ? __R[492] : __R[493]);
+ };
+ header.addEventListener(__R[494], toggleCollapse);
+ header.addEventListener(__R[495], (ev) => {
+ if (ev.key === __R[496] || ev.key === __R[497]) { ev.preventDefault(); toggleCollapse(); }
  });
  }
  });
  });
 
- // ===== 學習儀表板：閱讀進度 + 手機健康自我檢測 =====
- const dashProgressRing = $('#progress-ring-fg');
- const progressPercent = $('#progress-percent');
- const readCountEl = $('#read-count');
- const bookmarkCountEl = $('#bookmark-count');
- const lastChapterEl = $('#last-chapter');
- const healthScoreEl = $('#health-score');
- const healthBarEl = $('#health-bar');
- const healthMsgEl = $('#health-msg');
- const checkInputs = $$('.check-input');
+ // ===== 学习仪表盘：阅读进度 + 手机健康自检 =====
+ const dashProgressRing = $(__R[498]);
+ const progressPercent = $(__R[499]);
+ const readCountEl = $(__R[500]);
+ const bookmarkCountEl = $(__R[501]);
+ const lastChapterEl = $(__R[502]);
+ const healthScoreEl = $(__R[503]);
+ const healthBarEl = $(__R[504]);
+ const healthMsgEl = $(__R[505]);
+ const checkInputs = $$(__R[506]);
  const DASH_RING_CIRCUMFERENCE = 213.6;
 
  function updateDashboard() {
- // 閱讀進度
- const completed = $$('.chapter-check.checked').length;
+ // 阅读进度
+ const completed = $$(__R[507]).length;
  const total = sections.length;
  const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
  if (dashProgressRing) {
  dashProgressRing.style.strokeDashoffset = DASH_RING_CIRCUMFERENCE * (1 - pct / 100);
  }
- if (progressPercent) progressPercent.textContent = pct + '%';
- if (readCountEl) readCountEl.textContent = completed + ' / ' + total;
+ if (progressPercent) progressPercent.textContent = pct + __R[508];
+ if (readCountEl) readCountEl.textContent = completed + __R[509] + total;
 
- // 書籤數
- const bookmarks = $$('.toc-item.bookmarked').length;
+ // 书签数
+ const bookmarks = $$(__R[510]).length;
  if (bookmarkCountEl) bookmarkCountEl.textContent = bookmarks;
 
- // 上次章節
- const lastCh = localStorage.getItem(POSITION_CHAPTER_KEY) || '';
- if (lastChapterEl) lastChapterEl.textContent = lastCh || '—';
+ // 上次章节
+ const lastCh = localStorage.getItem(POSITION_CHAPTER_KEY) || __R[511];
+ if (lastChapterEl) lastChapterEl.textContent = lastCh || __R[512];
 
- // 健康自我檢測
+ // 健康自检
  const checked = checkInputs.filter(c => c.checked).length;
  const totalChecks = checkInputs.length;
  const healthPct = totalChecks > 0 ? Math.round((checked / totalChecks) * 100) : 0;
- if (healthScoreEl) healthScoreEl.textContent = checked + ' / ' + totalChecks;
- if (healthBarEl) healthBarEl.style.width = healthPct + '%';
+ if (healthScoreEl) healthScoreEl.textContent = checked + __R[513] + totalChecks;
+ if (healthBarEl) healthBarEl.style.width = healthPct + __R[514];
  if (healthMsgEl) {
- if (checked === totalChecks) healthMsgEl.innerHTML = '滿分！你部手機安全狀況優秀';
- else if (checked >= totalChecks * 0.7) healthMsgEl.textContent = '唔錯！仲有 ' + (totalChecks - checked) + ' 項可以完善';
- else if (checked >= totalChecks * 0.4) healthMsgEl.textContent = '合格，建議優先處理未剔嘅安全項';
- else healthMsgEl.innerHTML = '你部手機有安全隱患，請盡快完善';
+ if (checked === totalChecks) healthMsgEl.innerHTML = __R[515];
+ else if (checked >= totalChecks * 0.7) healthMsgEl.textContent = __R[516] + (totalChecks - checked) + __R[517];
+ else if (checked >= totalChecks * 0.4) healthMsgEl.textContent = __R[518];
+ else healthMsgEl.innerHTML = __R[519];
  }
  }
 
- // 還原自我檢測狀態
+ // 恢复自检状态
  checkInputs.forEach((input, i) => {
- const saved = localStorage.getItem('health-check-' + i);
- if (saved === 'true') input.checked = true;
- input.addEventListener('change', () => {
- localStorage.setItem('health-check-' + i, input.checked);
+ const saved = localStorage.getItem(__R[520] + i);
+ if (saved === __R[521]) input.checked = true;
+ input.addEventListener(__R[522], () => {
+ localStorage.setItem(__R[523] + i, input.checked);
  updateDashboard();
  });
  });
 
  updateDashboard();
- // 每 3 秒刷新一次（捕捉章節完成剔選嘅變化）
+ // 每隔3秒刷新一次（捕获章节完成勾选的变化）
  setInterval(updateDashboard, 3000);
 
- // ===== 語音朗讀（TTS）=====
- const ttsControls = $('#tts-controls');
- const ttsPlayBtn = $('#tts-play');
- const ttsPrevBtn = $('#tts-prev');
- const ttsNextBtn = $('#tts-next');
- const ttsStopBtn = $('#tts-stop');
- const ttsSpeedUp = $('#tts-speed-up');
- const ttsSpeedDown = $('#tts-speed-down');
- const ttsSpeedDisplay = $('#tts-speed-display');
- const ttsLabel = $('#tts-label');
- const quickTtsBtn = $('#quick-tts');
+ // ===== 语音朗读（TTS）=====
+ const ttsControls = $(__R[524]);
+ const ttsPlayBtn = $(__R[525]);
+ const ttsPrevBtn = $(__R[526]);
+ const ttsNextBtn = $(__R[527]);
+ const ttsStopBtn = $(__R[528]);
+ const ttsSpeedUp = $(__R[529]);
+ const ttsSpeedDown = $(__R[530]);
+ const ttsSpeedDisplay = $(__R[531]);
+ const ttsLabel = $(__R[532]);
+ const quickTtsBtn = $(__R[533]);
  let ttsUtterance = null;
  let ttsSpeed = 1.0;
  let ttsActive = false;
@@ -1260,23 +1367,23 @@
  const ttsSectionIds = sections.map(s => s.id);
 
  function updateTtsSpeedDisplay() {
- ttsSpeedDisplay.textContent = ttsSpeed.toFixed(1) + 'x';
+ ttsSpeedDisplay.textContent = ttsSpeed.toFixed(1) + __R[534];
  }
 
  function getSectionText(sec) {
- if (!sec) return '';
- // 複製並移除唔需要朗讀嘅元素
+ if (!sec) return __R[535];
+ // 克隆并移除不需要朗读的元素
  const clone = sec.cloneNode(true);
- const removes = clone.querySelectorAll('.chapter-nav, .chapter-summary, .practice-box, .bookmark-btn, .chapter-check, .copy-btn, .collapsible-header, .collapsible-body');
+ const removes = clone.querySelectorAll(__R[536]);
  removes.forEach(el => el.remove());
- // 移除摺疊本體但保留佢嘅文字內容
- const text = clone.textContent.replace(/\s+/g, ' ').trim();
+ // 移除折叠体但保留其文字内容
+ const text = clone.textContent.replace(/\s+/g, __R[537]).trim();
  return text;
  }
 
  function speakSection(index) {
- if (!('speechSynthesis' in window)) {
- alert('不好意思，你個瀏覽器唔支援語音朗讀功能。建議用 Chrome 或者 Edge 瀏覽器。');
+ if (!(__R[538] in window)) {
+ alert(__R[539]);
  return;
  }
  if (index < 0 || index >= sections.length) return;
@@ -1287,30 +1394,30 @@
  const text = getSectionText(sec);
  if (!text) return;
 
- const h3 = sec.querySelector('h3');
- ttsLabel.textContent = h3 ? h3.textContent : '未命名章節';
+ const h3 = sec.querySelector(__R[540]);
+ ttsLabel.textContent = h3 ? h3.textContent : __R[541];
 
  ttsUtterance = new SpeechSynthesisUtterance(text);
- ttsUtterance.lang = 'zh-HK';
+ ttsUtterance.lang = __R[542];
  ttsUtterance.rate = ttsSpeed;
  ttsUtterance.pitch = 1.0;
  ttsUtterance.volume = 1.0;
 
- // 試下用啲更自然嘅中文語音
+ // 尝试使用更自然的中文语音
  const voices = window.speechSynthesis.getVoices();
- const zhVoice = voices.find(v => v.lang.startsWith('zh-HK') || v.lang.startsWith('yue') || v.lang.startsWith('zh-TW') || v.lang.startsWith('zh-CN'));
+ const zhVoice = voices.find(v => v.lang.startsWith(__R[543]) || v.lang.startsWith(__R[544]) || v.lang.startsWith(__R[545]));
  if (zhVoice) ttsUtterance.voice = zhVoice;
 
  ttsUtterance.onstart = () => {
  ttsActive = true;
- ttsPlayBtn.classList.add('playing');
- ttsPlayBtn.querySelector('.tts-ico').textContent = '⏸';
- ttsControls.classList.add('active');
- if (quickTtsBtn) quickTtsBtn.classList.add('tts-active');
+ ttsPlayBtn.classList.add(__R[546]);
+ ttsPlayBtn.querySelector(__R[547]).textContent = __R[548];
+ ttsControls.classList.add(__R[549]);
+ if (quickTtsBtn) quickTtsBtn.classList.add(__R[550]);
  };
 
  ttsUtterance.onend = () => {
- // 自動播下一章節
+ // 自动播放下一章节
  if (ttsSectionIndex < sections.length - 1 && ttsActive) {
  ttsSectionIndex++;
  speakSection(ttsSectionIndex);
@@ -1320,8 +1427,8 @@
  };
 
  ttsUtterance.onerror = (e) => {
- if (e.error !== 'interrupted' && e.error !== 'canceled') {
- console.warn('TTS error:', e.error);
+ if (e.error !== __R[551] && e.error !== __R[552]) {
+ console.warn(__R[553], e.error);
  }
  stopTts();
  };
@@ -1332,9 +1439,9 @@
 
  function toggleTtsPlay() {
  if (!ttsActive) {
- // 搵到而家見到嘅章節
+ // 找到当前可见章节
  if (ttsSectionIndex < 0) {
- // 由頭開始或者由而家滾動位置最近嘅章節開始
+ // 从头开始或从当前滚动位置最近的章节开始
  const scrollCenter = window.scrollY + window.innerHeight / 2;
  let closestIdx = 0;
  let closestDist = Infinity;
@@ -1353,12 +1460,12 @@
  } else if (window.speechSynthesis.speaking) {
  if (window.speechSynthesis.paused) {
  window.speechSynthesis.resume();
- ttsPlayBtn.classList.add('playing');
- ttsPlayBtn.querySelector('.tts-ico').textContent = '⏸';
+ ttsPlayBtn.classList.add(__R[554]);
+ ttsPlayBtn.querySelector(__R[555]).textContent = __R[556];
  } else {
  window.speechSynthesis.pause();
- ttsPlayBtn.classList.remove('playing');
- ttsPlayBtn.querySelector('.tts-ico').textContent = '▶';
+ ttsPlayBtn.classList.remove(__R[557]);
+ ttsPlayBtn.querySelector(__R[558]).textContent = __R[559];
  }
  }
  }
@@ -1368,40 +1475,40 @@
  ttsActive = false;
  ttsSectionIndex = -1;
  ttsUtterance = null;
- ttsPlayBtn.classList.remove('playing');
- ttsPlayBtn.querySelector('.tts-ico').textContent = '▶';
- ttsControls.classList.remove('active');
- ttsLabel.textContent = '未開始';
- if (quickTtsBtn) quickTtsBtn.classList.remove('tts-active');
+ ttsPlayBtn.classList.remove(__R[560]);
+ ttsPlayBtn.querySelector(__R[561]).textContent = __R[562];
+ ttsControls.classList.remove(__R[563]);
+ ttsLabel.textContent = __R[564];
+ if (quickTtsBtn) quickTtsBtn.classList.remove(__R[565]);
  }
 
- // 事件綁定
- if (ttsPlayBtn) ttsPlayBtn.addEventListener('click', toggleTtsPlay);
- if (ttsStopBtn) ttsStopBtn.addEventListener('click', stopTts);
- if (ttsPrevBtn) ttsPrevBtn.addEventListener('click', () => {
+ // 事件绑定
+ if (ttsPlayBtn) ttsPlayBtn.addEventListener(__R[566], toggleTtsPlay);
+ if (ttsStopBtn) ttsStopBtn.addEventListener(__R[567], stopTts);
+ if (ttsPrevBtn) ttsPrevBtn.addEventListener(__R[568], () => {
  if (ttsSectionIndex > 0) {
  ttsSectionIndex -= 2;
  if (ttsSectionIndex < 0) ttsSectionIndex = 0;
  speakSection(ttsSectionIndex);
  }
  });
- if (ttsNextBtn) ttsNextBtn.addEventListener('click', () => {
+ if (ttsNextBtn) ttsNextBtn.addEventListener(__R[569], () => {
  if (ttsSectionIndex < sections.length - 1) {
  speakSection(ttsSectionIndex + 1);
  }
  });
- if (ttsSpeedUp) ttsSpeedUp.addEventListener('click', () => {
+ if (ttsSpeedUp) ttsSpeedUp.addEventListener(__R[570], () => {
  ttsSpeed = Math.min(2.5, ttsSpeed + 0.25);
  updateTtsSpeedDisplay();
  if (ttsActive && ttsUtterance) {
  ttsUtterance.rate = ttsSpeed;
- // 重新建過同播返而家呢段
+ // 重新创建并播放当前段落
  const idx = ttsSectionIndex;
  window.speechSynthesis.cancel();
  setTimeout(() => { if (ttsActive) speakSection(idx); }, 100);
  }
  });
- if (ttsSpeedDown) ttsSpeedDown.addEventListener('click', () => {
+ if (ttsSpeedDown) ttsSpeedDown.addEventListener(__R[571], () => {
  ttsSpeed = Math.max(0.5, ttsSpeed - 0.25);
  updateTtsSpeedDisplay();
  if (ttsActive && ttsUtterance) {
@@ -1411,16 +1518,16 @@
  setTimeout(() => { if (ttsActive) speakSection(idx); }, 100);
  }
  });
- if (quickTtsBtn) quickTtsBtn.addEventListener('click', toggleTtsPlay);
+ if (quickTtsBtn) quickTtsBtn.addEventListener(__R[572], toggleTtsPlay);
 
- // 鍵盤快捷鍵：㩒 R 掣切換朗讀
- document.addEventListener('keydown', (e) => {
- if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
- if (e.key === 'r' || e.key === 'R') {
+ // 键盘快捷键：按 R 键切换朗读
+ document.addEventListener(__R[573], (e) => {
+ if ([__R[574], __R[575]].includes(e.target.tagName)) return;
+ if (e.key === __R[576] || e.key === __R[577]) {
  if (!e.ctrlKey && !e.metaKey && !e.altKey) {
  toggleTtsPlay();
  }
- } else if (e.key === 'Escape' && ttsActive) {
+ } else if (e.key === __R[578] && ttsActive) {
  stopTts();
  }
  });

@@ -66,7 +66,13 @@
  var bar = document.createElement('div');
  bar.id = 'announce-bar';
  bar.setAttribute('data-level', top.level || 'info');
- bar.innerHTML = '<span>' + top.text + '</span><button aria-label="关闭">✕</button>';
+ var span = document.createElement('span');
+ span.textContent = top.text;
+ var closeBtn = document.createElement('button');
+ closeBtn.setAttribute('aria-label', '关闭');
+ closeBtn.textContent = '✕';
+ bar.appendChild(span);
+ bar.appendChild(closeBtn);
  bar.querySelector('button').onclick = function () {
  bar.remove();
  var dis = RS.get('announce-dismissed', {});
@@ -93,6 +99,23 @@
  }
 })();
 
+/* 共享阅读器运行时（由 scripts/build_reader.py 生成，勿手改）。
+   本地化字符串在 __I18N 中，按语言由 bookkit build 注入。 */
+const __I18N = {"r":["use strict","#navbar","#sidebar","#overlay","#menu-toggle","#back-to-top","#reading-progress","#search-overlay","#search-input","#search-results","#toc-progress-bar","#reading-progress-text","#reading-percent","#content","#toc-list","#toc-filter","#print-btn","#quick-search","#quick-theme","#quick-print","#quick-toc","#restore-toast","#restore-toast-text","#restore-btn","#dismiss-btn","dark","Zum hellen Modus wechseln","Zum dunklen Modus wechseln","aria-label","title","aria-pressed","(prefers-color-scheme: dark)","dark","dark","light","light","dark","light","dark","dark","dark","dark","data-theme","data-theme","theme","auto","theme","auto","dark","light","dark","#theme-toggle","click","click",".content-section",".progress-ring .fg","stroke-dasharray","%","stroke-dashoffset","shadow-md","bg-white/95","dark:bg-gray-800/95","backdrop-blur-sm","shadow-md","bg-white/95","dark:bg-gray-800/95","backdrop-blur-sm","opacity-0","invisible","opacity-100","visible","opacity-0","invisible","opacity-100","visible","%","scroll","click","smooth","phoneCourse_scrollPos","phoneCourse_lastChapter","phoneCourse_lastSection","phoneCourse_lastOffset","","","h3","id","","phoneCourse_offset:","scroll","data-reader-mode","book","data-chapter-id","","0","","","0","chapter","phoneCourse_offset:","0","auto","","","instant","start","auto","auto","show","show","click","smooth","show","click","show","IntersectionObserver","anim-ready","visible","0px 0px -40px 0px","visible","visible","-translate-x-full","hidden","overflow-hidden","aria-expanded","true","-translate-x-full","hidden","overflow-hidden","aria-expanded","false","click","-translate-x-full","click","click","smooth","instant","start","smooth","start","scroll-target-flash","scroll-target-flash","click","a[href^=\"#\"]","href","#","#top","load",".toc-toggle-btn","click",".toc-toggle-icon","open","open","fa-chevron-down","fa-chevron-up","input",".toc-parent","a","li","","none","","none","#sidebar a","href","#",".toc-parent",":scope > ul.toc-child","open","open",".toc-toggle-btn .toc-toggle-icon","fa-chevron-up","fa-chevron-down","IntersectionObserver","id","active","active","nearest","smooth","0px 0px -60% 0px","phoneCourse_bookmarks","[]","string","h3","button","reader-ui bookmark-btn"," active","","<span>","In den Lesezeichen","Lesezeichen","</span>","aria-label","Aus den Lesezeichen entfernen","Kapitel zu den Lesezeichen hinzufügen","click","active","span","In den Lesezeichen","Lesezeichen","aria-label","Aus den Lesezeichen entfernen","Kapitel zu den Lesezeichen hinzufügen","bookmarked","phoneCourse_completed","[]","string","h3","button","chapter-check"," checked","","<span class=\"check-icon\"></span><span>","Gelesen","Gelesen","</span>","aria-label","Markierung zurücknehmen","Als gelesen markieren","click","checked","span:last-child","Gelesen","Gelesen","aria-label","Markierung zurücknehmen","Als gelesen markieren","flex","completed-toc","mark",".reader-ui","","h3","","","Stichwörter eingeben, um zu suchen","id","Keine Treffer","","div","px-4 py-2 text-xs text-gray-400 border-b border-gray-100 dark:border-gray-700","","\\$&","gi","...","","...","","div","search-result-item","div","result-title","div","result-excerpt","click",".search-result-item","click","active","aria-hidden","false","active","aria-hidden","true","","Stichwörter eingeben, um zu suchen","selected","nearest","#search-toggle","click","click","#search-close","click","click","input","keydown","ArrowDown","ArrowUp","Enter","px","fontSize","px","fontSize","",".font-size-btn","click","reset","increase","touchstart","touchend","div","chapter-nav","","<span></span>","click","click","#shortcuts-overlay","#backup-overlay","active","active","active","active","#quick-shortcuts","#quick-backup","click","click","#shortcuts-close","#backup-close","click","click","click","click","keydown","INPUT","TEXTAREA","k","active","p","Escape","active","active","active","t","T","?","active","reading-streak","reading-streak-date","#streak-toast","#streak-toast-text","0","🔥 Tag "," Lesen in Folge. Bleib dran!","show","show","3.0","theme","fontSize","health-check-",".chapter-check.checked",".content-section",".toc-item.bookmarked","href","#","",".chapter-rating",".content-section","0","application/json","a","PhoneClass-Lese-Backup_",".json","Backup-Export fehlgeschlagen: ","theme","fontSize","px","health-check-",".chapter-check","checked",".toc-item[href=\"#","\"]","completed-toc",".toc-item[href=\"#","\"]","bookmarked","Wiederherstellung erfolgreich! Die Seite lädt neu, um alle Daten anzuwenden.","string","object","object","object","rating-","Wiederherstellung fehlgeschlagen: falsches Dateiformat. ","Alle Lesedaten löschen? Das kann nicht rückgängig gemacht werden! Zuerst ein Backup exportieren.","Nochmals bestätigen: gesamter Lesefortschritt, Lesezeichen und Bewertungen werden gelöscht. Fortfahren?","theme","fontSize","rp:","phoneCourse_","reading-streak","rating-","health-check-","announce-dismissed","pc-gh-update","ios-offline-hint","liquidGlass","Alle Daten gelöscht. Die Seite lädt neu.","#backup-export","#backup-import-btn","#backup-import-input","#backup-reset","click","click","change","click","h3","div","reader-ui chapter-rating","role","group","aria-label","Kapitelbewertung","rating-","0","span","star","★","role","button","tabindex","0","aria-label","rating-","click","keydown","Enter"," ",".star","active","aria-pressed","true","false","scroll","scroll","(prefers-color-scheme: dark)","auto","theme","auto","auto","auto","change","","h3","intermediate","di-ling","di-yi","di-er","di-san","di-er-shi-qi","di-er-shi-ba","di-er-shi-jiu","di-san-shi","fu-lu","beginner","di-shi-wu","di-shi-liu","di-shi-qi","di-shi-ba","di-shi-jiu","di-er-shi","intermediate","advanced","","div","flex flex-wrap items-center gap-2 mb-2 text-xs",".kbd","button","reader-ui copy-btn","","aria-label","Kopieren","click","copied","","copied","","Kopieren fehlgeschlagen. Bitte den Text manuell auswählen.","textarea","readonly","","fixed","0","copy","h4","h4, h3, .chapter-nav, .chapter-summary","","div","collapsible-header","","role","button","tabindex","0","aria-expanded","true","div","collapsible-body","-collapse-","-body","aria-controls","collapsed","collapsed","collapsed","aria-expanded","true","false","click","keydown","Enter"," ","#progress-ring-fg","#progress-percent","#read-count","#bookmark-count","#last-chapter","#health-score","#health-bar","#health-msg",".check-input",".chapter-check.checked","%"," / ",".toc-item.bookmarked","","—"," / ","%","Volle Punktzahl! Die Sicherheit deines Handys ist top","Gut! "," Punkte noch zu verbessern","Ausreichend: zuerst die ungehakten Sicherheitspunkte angehen","Dein Handy hat Sicherheitslücken - bitte bald schließen","health-check-","true","change","health-check-","#tts-controls","#tts-play","#tts-prev","#tts-next","#tts-stop","#tts-speed-up","#tts-speed-down","#tts-speed-display","#tts-label","#quick-tts","x","",".chapter-nav, .chapter-summary, .practice-box, .bookmark-btn, .chapter-check, .copy-btn, .collapsible-header, .collapsible-body"," ","speechSynthesis","Entschuldigung, dein Browser unterstützt keine Sprachausgabe. Nimm Chrome oder Edge.","h3","Kapitel ohne Titel","de-DE","de","zh-TW","zh-HK","playing",".tts-ico","⏸","active","tts-active","interrupted","canceled","TTS error:","playing",".tts-ico","⏸","playing",".tts-ico","▶","playing",".tts-ico","▶","active","Nicht begonnen","tts-active","click","click","click","click","click","click","click","keydown","INPUT","TEXTAREA","r","R","Escape"],"t":[["0 / "," Kapitel"],[""," / "," Kapitel"],["scaleX(",")"],["Zuletzt gelesen: ",""],[""," / "," Kapitel"],["<div class=\"p-4 text-center text-gray-400 text-sm\">","</div>"],["<div class=\"px-4 py-2 text-xs text-gray-400 border-b border-gray-100 dark:border-gray-700\">"," Ergebnisse gefunden</div>"],["<a href=\"#","\" class=\"prev\"><span class=\"truncate\">","</span></a>"],["<a href=\"#","\" class=\"next\"><span class=\"truncate\">","</span></a>"],["Dieses Kapitel mit "," Sternen bewerten"],["\n <span class=\"reader-ui difficulty-tag difficulty-","\">\n \n ","\n </span>\n <span class=\"reading-time\">\n ~"," Min. Lesezeit\n </span>\n "]]};
+const __R = __I18N.r || [];
+const __TPL = __I18N.t || [];
+function __T(n) {
+  return function (args) {
+    var parts = __TPL[n] || [];
+    var vals = args || [];
+    var s = '';
+    for (var i = 0; i < parts.length; i++) {
+      s += parts[i];
+      if (i < vals.length) s += String(vals[i]);
+    }
+    return s;
+  };
+}
 
  (function() {
  'use strict';
@@ -102,79 +125,81 @@
 
  const html = document.documentElement;
  const body = document.body;
- const navbar = $('#navbar');
- const sidebar = $('#sidebar');
- const overlay = $('#overlay');
- const menuToggle = $('#menu-toggle');
- const backToTop = $('#back-to-top');
- const progressBar = $('#reading-progress');
- const searchOverlay = $('#search-overlay');
- const searchInput = $('#search-input');
- const searchResults = $('#search-results');
- const tocProgressBar = $('#toc-progress-bar');
- const readingProgressText = $('#reading-progress-text');
- const readingPercent = $('#reading-percent');
- const contentEl = $('#content');
- const tocList = $('#toc-list');
- const tocFilter = $('#toc-filter');
- const printBtn = $('#print-btn');
- const quickSearch = $('#quick-search');
- const quickTheme = $('#quick-theme');
- const quickPrint = $('#quick-print');
- const quickToc = $('#quick-toc');
+ const navbar = $(__R[1]);
+ const sidebar = $(__R[2]);
+ const overlay = $(__R[3]);
+ const menuToggle = $(__R[4]);
+ const backToTop = $(__R[5]);
+ const progressBar = $(__R[6]);
+ const searchOverlay = $(__R[7]);
+ const searchInput = $(__R[8]);
+ const searchResults = $(__R[9]);
+ const tocProgressBar = $(__R[10]);
+ const readingProgressText = $(__R[11]);
+ const readingPercent = $(__R[12]);
+ const contentEl = $(__R[13]);
+ const tocList = $(__R[14]);
+ const tocFilter = $(__R[15]);
+ const printBtn = $(__R[16]);
+ const quickSearch = $(__R[17]);
+ const quickTheme = $(__R[18]);
+ const quickPrint = $(__R[19]);
+ const quickToc = $(__R[20]);
  let themeToggle = null;
- const restoreToast = $('#restore-toast');
- const restoreToastText = $('#restore-toast-text');
- const restoreBtn = $('#restore-btn');
- const dismissBtn = $('#dismiss-btn');
+ const restoreToast = $(__R[21]);
+ const restoreToastText = $(__R[22]);
+ const restoreBtn = $(__R[23]);
+ const dismissBtn = $(__R[24]);
 
- // ===== Thema =====
+ // ===== 主题 =====
  function syncThemeControls() {
- const isDark = html.classList.contains('dark');
- const nextLabel = isDark ? 'Zum hellen Modus wechseln' : 'Zum dunklen Modus wechseln';
+ const isDark = html.classList.contains(__R[25]);
+ const nextLabel = isDark ? __R[26] : __R[27];
  [themeToggle, quickTheme].filter(Boolean).forEach(btn => {
- btn.setAttribute('aria-label', nextLabel);
- btn.setAttribute('title', nextLabel);
- btn.setAttribute('aria-pressed', String(isDark));
+ btn.setAttribute(__R[28], nextLabel);
+ btn.setAttribute(__R[29], nextLabel);
+ btn.setAttribute(__R[30], String(isDark));
  });
  }
- function applyTheme(theme) {
- const resolvedTheme = theme === 'dark' ? 'dark' : 'light';
- html.classList.toggle('dark', resolvedTheme === 'dark');
- body.classList.toggle('dark', resolvedTheme === 'dark');
- html.setAttribute('data-theme', resolvedTheme);
- body.setAttribute('data-theme', resolvedTheme);
- localStorage.setItem('theme', resolvedTheme);
+ function systemPrefersDark() {
+ try { return !!(window.matchMedia && window.matchMedia(__R[31]).matches); }
+ catch (e) { return false; }
+ }
+ function applyTheme(theme, persist) {
+ const resolvedTheme = theme === __R[32] ? __R[33] : theme === __R[34] ? __R[35]
+ : (systemPrefersDark() ? __R[36] : __R[37]);
+ html.classList.toggle(__R[38], resolvedTheme === __R[39]);
+ body.classList.toggle(__R[40], resolvedTheme === __R[41]);
+ html.setAttribute(__R[42], resolvedTheme);
+ body.setAttribute(__R[43], resolvedTheme);
+ if (persist) { try { localStorage.setItem(__R[44], theme); } catch (e) {} }
  syncThemeControls();
  }
- const savedTheme = localStorage.getItem('theme');
- if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
- applyTheme('dark');
- } else {
- applyTheme('light');
- }
+ let savedTheme = __R[45];
+ try { savedTheme = localStorage.getItem(__R[46]) || __R[47]; } catch (e) {}
+ applyTheme(savedTheme, false);
  function toggleTheme() {
- applyTheme(html.classList.contains('dark') ? 'light' : 'dark');
+ applyTheme(html.classList.contains(__R[48]) ? __R[49] : __R[50], true);
  }
- themeToggle = $('#theme-toggle');
- if (themeToggle) themeToggle.addEventListener('click', (e) => {
+ themeToggle = $(__R[51]);
+ if (themeToggle) themeToggle.addEventListener(__R[52], (e) => {
  e.preventDefault();
  toggleTheme();
  });
- if (quickTheme) quickTheme.addEventListener('click', (e) => {
+ if (quickTheme) quickTheme.addEventListener(__R[53], (e) => {
  e.preventDefault();
  toggleTheme();
  });
 
- // ===== Scrollen: Fortschritt + Schatten + nach oben + Inhaltsfortschritt + Fortschrittsring =====
- const sections = $$('.content-section');
+ // ===== 滚动：进度 + 阴影 + 返回顶部 + 目录进度 + 进度环 =====
+ const sections = $$(__R[54]);
  const totalChapters = sections.length;
- if (readingProgressText) readingProgressText.textContent = `0 / ${totalChapters} Kapitel`;
+ if (readingProgressText) readingProgressText.textContent = __T(0)([totalChapters]);
 
- // Parameter des Fortschrittsrings
- const progressRingFg = backToTop ? backToTop.querySelector('.progress-ring .fg') : null;
+ // 进度环参数
+ const progressRingFg = backToTop ? backToTop.querySelector(__R[55]) : null;
  const RING_CIRCUMFERENCE = 2 * Math.PI * 18; // r=18
- if (progressRingFg) progressRingFg.setAttribute('stroke-dasharray', RING_CIRCUMFERENCE.toFixed(1));
+ if (progressRingFg) progressRingFg.setAttribute(__R[56], RING_CIRCUMFERENCE.toFixed(1));
 
  let ticking = false;
  function onScroll() {
@@ -183,33 +208,33 @@
  const scrollY = window.scrollY;
  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
  const progress = docHeight > 0 ? (scrollY / docHeight) * 100 : 0;
- if (progressBar) progressBar.style.width = progress + '%';
+ if (progressBar) progressBar.style.width = progress + __R[57];
 
- // Fortschrittsring aktualisieren
+ // 进度环更新
  if (progressRingFg) {
  const offset = RING_CIRCUMFERENCE - (progress / 100) * RING_CIRCUMFERENCE;
- progressRingFg.setAttribute('stroke-dashoffset', offset.toFixed(1));
+ progressRingFg.setAttribute(__R[58], offset.toFixed(1));
  }
 
  if (navbar) {
  if (scrollY > 50) {
- navbar.classList.add('shadow-md', 'bg-white/95', 'dark:bg-gray-800/95', 'backdrop-blur-sm');
+ navbar.classList.add(__R[59], __R[60], __R[61], __R[62]);
  } else {
- navbar.classList.remove('shadow-md', 'bg-white/95', 'dark:bg-gray-800/95', 'backdrop-blur-sm');
+ navbar.classList.remove(__R[63], __R[64], __R[65], __R[66]);
  }
  }
 
  if (backToTop) {
  if (scrollY > 300) {
- backToTop.classList.remove('opacity-0', 'invisible');
- backToTop.classList.add('opacity-100', 'visible');
+ backToTop.classList.remove(__R[67], __R[68]);
+ backToTop.classList.add(__R[69], __R[70]);
  } else {
- backToTop.classList.add('opacity-0', 'invisible');
- backToTop.classList.remove('opacity-100', 'visible');
+ backToTop.classList.add(__R[71], __R[72]);
+ backToTop.classList.remove(__R[73], __R[74]);
  }
  }
 
- // Bis zu welchem Kapitel gelesen wurde
+ // 阅读到第几章
  let passedChapters = 0;
  const viewportTop = scrollY + 100;
  sections.forEach(sec => {
@@ -217,14 +242,14 @@
  });
  if (readingProgressText) {
  const passed = Math.max(0, Math.min(totalChapters, passedChapters));
- readingProgressText.textContent = `${passed} / ${totalChapters} Kapitel`;
+ readingProgressText.textContent = __T(1)([passed, totalChapters]);
  }
  if (readingPercent) {
  const pct = Math.round(progress);
- readingPercent.textContent = pct + '%';
+ readingPercent.textContent = pct + __R[75];
  }
  if (tocProgressBar) {
- tocProgressBar.style.transform = `scaleX(${Math.min(1, progress/100)})`;
+ tocProgressBar.style.transform = __T(2)([Math.min(1, progress/100)]);
  }
 
  ticking = false;
@@ -232,34 +257,34 @@
  ticking = true;
  }
  }
- window.addEventListener('scroll', onScroll, { passive: true });
+ window.addEventListener(__R[76], onScroll, { passive: true });
 
  if (backToTop) {
- backToTop.addEventListener('click', () => {
- window.scrollTo({ top: 0, behavior: 'smooth' });
+ backToTop.addEventListener(__R[77], () => {
+ window.scrollTo({ top: 0, behavior: __R[78] });
  });
  }
 
- // ===== Gedächtnis der Leseposition =====
- const POSITION_KEY = 'phoneCourse_scrollPos';
- const POSITION_CHAPTER_KEY = 'phoneCourse_lastChapter';
- const POSITION_SECTION_KEY = 'phoneCourse_lastSection';
- const POSITION_OFFSET_KEY = 'phoneCourse_lastOffset';
+ // ===== 阅读位置记忆 =====
+ const POSITION_KEY = __R[79];
+ const POSITION_CHAPTER_KEY = __R[80];
+ const POSITION_SECTION_KEY = __R[81];
+ const POSITION_OFFSET_KEY = __R[82];
  let savePosTimer = null;
  function saveReadingPosition() {
  const scrollY = window.scrollY;
- if (scrollY < 200) return; // Zu früh zum Speichern
+ if (scrollY < 200) return; // 太靠前不保存
  localStorage.setItem(POSITION_KEY, scrollY.toString());
- // Den Namen des aktuellen Kapitels finden
- let currentChapter = '';
- let currentSectionId = '';
+ // 找到当前章节名、章 id 与章内偏移（恢复时按 id 定位，避免占位高度漂移）
+ let currentChapter = __R[83];
+ let currentSectionId = __R[84];
  let currentOffset = 0;
  const viewportTop = scrollY + 100;
  for (let i = sections.length - 1; i >= 0; i--) {
  if (sections[i].offsetTop <= viewportTop) {
- const h3 = sections[i].querySelector('h3');
+ const h3 = sections[i].querySelector(__R[85]);
  if (h3) currentChapter = h3.textContent;
- currentSectionId = sections[i].getAttribute('id') || '';
+ currentSectionId = sections[i].getAttribute(__R[86]) || __R[87];
  currentOffset = Math.max(0, scrollY - sections[i].offsetTop);
  break;
  }
@@ -268,174 +293,219 @@
  if (currentSectionId) {
  localStorage.setItem(POSITION_SECTION_KEY, currentSectionId);
  localStorage.setItem(POSITION_OFFSET_KEY, String(currentOffset));
+ // 分章页专用：按章 id 保存章内偏移（全局键只记“全书最后位置”）
+ try { localStorage.setItem(__R[88] + currentSectionId, String(currentOffset)); } catch (e) {}
  }
  }
- window.addEventListener('scroll', () => {
+ window.addEventListener(__R[89], () => {
  clearTimeout(savePosTimer);
  savePosTimer = setTimeout(saveReadingPosition, 1000);
  }, { passive: true });
 
- // Position beim Laden der Seite wiederherstellen
+ // 页面加载时恢复位置
+ // 分章页由 split 在 <html> 上写入 data-reader-mode/chapter-id；单文件没有这两个属性
+ const READER_MODE = document.documentElement.getAttribute(__R[90]) || __R[91];
+ const CHAPTER_ID = document.documentElement.getAttribute(__R[92]) || __R[93];
+
  function tryRestorePosition() {
- const savedPos = parseInt(localStorage.getItem(POSITION_KEY) || '0', 10);
- const savedChapter = localStorage.getItem(POSITION_CHAPTER_KEY) || '';
- const savedSectionId = localStorage.getItem(POSITION_SECTION_KEY) || '';
- const savedOffset = parseInt(localStorage.getItem(POSITION_OFFSET_KEY) || '0', 10);
+ let savedPos = parseInt(localStorage.getItem(POSITION_KEY) || __R[94], 10);
+ const savedChapter = localStorage.getItem(POSITION_CHAPTER_KEY) || __R[95];
+ let savedSectionId = localStorage.getItem(POSITION_SECTION_KEY) || __R[96];
+ const savedOffset = parseInt(localStorage.getItem(POSITION_OFFSET_KEY) || __R[97], 10);
+ if (READER_MODE === __R[98]) {
+ // 只有“上次读的就是本章”才恢复；翻到新章一律从顶部开始，且不弹提示
+ // （旧实现直接跳 savedPos，而 savedPos 是另一页的像素 → 每次翻章落在章尾）
+ if (!CHAPTER_ID || savedSectionId !== CHAPTER_ID) return;
+ let offset = 0;
+ try { offset = parseInt(localStorage.getItem(__R[99] + CHAPTER_ID) || __R[100], 10); } catch (e) {}
+ if (!(offset > 500)) return;
+ window.scrollTo({ top: offset, behavior: __R[101] });
+ savedSectionId = __R[102];
+ savedPos = offset;          // 复用下方统一的本地化 toast 逻辑
+ } else if (savedSectionId && !document.getElementById(savedSectionId)) {
+ // 单文件：保存的章节不在本文档里就留在顶部
+ savedSectionId = __R[103];
+ }
  if (savedPos > 500 && savedChapter && restoreToast && restoreToastText) {
  // 方案 W5：默认直达上次位置。优先按章节 id 定位：content-visibility 下
  // 直接跳 scrollY 会因未渲染章节的占位高度而漂移；先强制渲染该章再补章内偏移。
  const sectionEl = savedSectionId ? document.getElementById(savedSectionId) : null;
  if (sectionEl) {
- sectionEl.scrollIntoView({ behavior: 'instant', block: 'start' });
+ sectionEl.scrollIntoView({ behavior: __R[104], block: __R[105] });
  requestAnimationFrame(() => {
- window.scrollTo({ top: sectionEl.offsetTop + savedOffset, behavior: 'auto' });
+ window.scrollTo({ top: sectionEl.offsetTop + savedOffset, behavior: __R[106] });
  });
  } else {
- window.scrollTo({ top: savedPos, behavior: 'auto' });
+ window.scrollTo({ top: savedPos, behavior: __R[107] });
  }
- restoreToastText.textContent = `Zuletzt gelesen: ${savedChapter}`;
- setTimeout(() => restoreToast.classList.add('show'), 800);
- // Automatisch nach 10 Sekunden ausblenden
- setTimeout(() => restoreToast.classList.remove('show'), 15000);
+ restoreToastText.textContent = __T(3)([savedChapter]);
+ setTimeout(() => restoreToast.classList.add(__R[108]), 800);
+ // 10秒后自动隐藏
+ setTimeout(() => restoreToast.classList.remove(__R[109]), 15000);
  }
  }
  if (restoreBtn) {
  // 位置已自动恢复：按钮改为「撤销」，把读者送回本次打开时的位置（顶部）
- restoreBtn.addEventListener('click', () => {
- window.scrollTo({ top: 0, behavior: 'smooth' });
- if (restoreToast) restoreToast.classList.remove('show');
+ restoreBtn.addEventListener(__R[110], () => {
+ window.scrollTo({ top: 0, behavior: __R[111] });
+ if (restoreToast) restoreToast.classList.remove(__R[112]);
  });
  }
  if (dismissBtn) {
- dismissBtn.addEventListener('click', () => {
- if (restoreToast) restoreToast.classList.remove('show');
+ dismissBtn.addEventListener(__R[113], () => {
+ if (restoreToast) restoreToast.classList.remove(__R[114]);
  });
  }
 
- // ===== Einblende-Animation beim Scrollen =====
+ // ===== 滚动入场动画 =====
  // 渐进增强：只有观察器可用时才启用隐藏态，否则正文保持默认可见
- const supportsIO = 'IntersectionObserver' in window;
- if (supportsIO) html.classList.add('anim-ready');
+ const supportsIO = __R[115] in window;
+ if (supportsIO) html.classList.add(__R[116]);
  const visibleObserver = supportsIO ? new IntersectionObserver((entries) => {
  entries.forEach(entry => {
  if (entry.isIntersecting || entry.intersectionRatio > 0) {
- entry.target.classList.add('visible');
+ entry.target.classList.add(__R[117]);
  visibleObserver.unobserve(entry.target);
  }
  });
- }, { rootMargin: '0px 0px -40px 0px', threshold: 0 }) : null;
+ }, { rootMargin: __R[118], threshold: 0 }) : null;
  // 阈值必须为 0：超长章节用 0.05 永远达不到，会整章白屏
  // 兜底：观察器若因任何原因未触发，2 秒后强制全部显示
  setTimeout(() => {
- sections.forEach(sec => sec.classList.add('visible'));
+ sections.forEach(sec => sec.classList.add(__R[119]));
  }, 2000);
- // Inhalt des ersten Bildschirms ist direkt sichtbar
+ // 第一屏的内容直接可见
  sections.forEach((sec, i) => {
  const rect = sec.getBoundingClientRect();
  if (!visibleObserver || rect.top < window.innerHeight) {
- sec.classList.add('visible');
+ sec.classList.add(__R[120]);
  } else {
  visibleObserver.observe(sec);
  }
  });
 
- // ===== Seitenleiste öffnen/schließen =====
+ // ===== 侧边栏打开/关闭 =====
  function openSidebar() {
- sidebar.classList.remove('-translate-x-full');
- overlay.classList.remove('hidden');
- body.classList.add('overflow-hidden');
- if (menuToggle) menuToggle.setAttribute('aria-expanded', 'true');
+ sidebar.classList.remove(__R[121]);
+ overlay.classList.remove(__R[122]);
+ body.classList.add(__R[123]);
+ if (menuToggle) menuToggle.setAttribute(__R[124], __R[125]);
  }
  function closeSidebar() {
- sidebar.classList.add('-translate-x-full');
- overlay.classList.add('hidden');
- body.classList.remove('overflow-hidden');
- if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
+ sidebar.classList.add(__R[126]);
+ overlay.classList.add(__R[127]);
+ body.classList.remove(__R[128]);
+ if (menuToggle) menuToggle.setAttribute(__R[129], __R[130]);
  }
- if (menuToggle) menuToggle.addEventListener('click', () => {
- if (sidebar.classList.contains('-translate-x-full')) openSidebar();
+ if (menuToggle) menuToggle.addEventListener(__R[131], () => {
+ if (sidebar.classList.contains(__R[132])) openSidebar();
  else closeSidebar();
  });
- if (overlay) overlay.addEventListener('click', closeSidebar);
+ if (overlay) overlay.addEventListener(__R[133], closeSidebar);
 
- // Schnellwerkzeuge: Inhaltsverzeichnis öffnen
- if (quickToc) quickToc.addEventListener('click', () => {
+ // 快捷工具：打开目录
+ if (quickToc) quickToc.addEventListener(__R[134], () => {
  if (window.innerWidth < 1024) openSidebar();
- else window.scrollTo({ top: 0, behavior: 'smooth' });
+ else window.scrollTo({ top: 0, behavior: __R[135] });
  });
 
- // ===== Globale Anker-Navigation: Versatz der festen Leiste ausgleichen =====
- // Es muss scrollIntoView verwendet werden statt manueller Koordinaten: .content-section hat
- // content-visibility:auto + contain-intrinsic-size(0 800px): Kapitel außerhalb des Bildschirms
- // belegen 800px-Platzhalter, getBoundingClientRect liefert die Platzhalterkoordinaten, und ein direktes scrollTo
- // an der falschen Stelle landen (je weiter hinten das Kapitel, desto größer die Abweichung). scrollIntoView überlässt es dem Browser,
- // rendert das Ziel bei Bedarf und positioniert es, und html{scroll-padding-top:5rem} gleicht die feste Leiste aus
- // Leiste.
+ // ===== 全局锚点导航：补偿固定导航栏偏移 =====
+ // 必须用 scrollIntoView 而非手动算坐标：.content-section 设了
+ // content-visibility:auto + contain-intrinsic-size(auto 500px)，屏幕外章节
+ // 按估算高度占位，getBoundingClientRect 拿到的是占位坐标，直接 scrollTo
+ // 会落到错误位置（越靠后的章节累计偏差越大）。scrollIntoView 由浏览器
+ // 负责按需渲染目标并定位，配合 html{scroll-padding-top:5rem} 抵消固定
+ // 导航栏高度。
  function scrollToAnchor(id) {
  const el = document.getElementById(id);
  if (!el) return;
- // Schritt 1: Der Modus instant erzwingt zuerst das Rendern des Zielkapitels und positioniert es, damit content-visibility
- // Verschiebung beim sanften Scrollen durch verzögertes Rendern.
- el.scrollIntoView({ behavior: 'instant', block: 'start' });
- // Schritt 2: Sobald das Ziel gerendert ist und die Koordinaten stabil, startet ein sanfter Scroll für ein geschmeidiges Gefühl.
+ // content-visibility:auto 下未渲染区块按估算高度占位，滚动落点会随
+ // 就地渲染（占位 → 实高）漂移。对策：instant 归位后跨帧校准——
+ // 渲染扩张发生在帧边界，同帧内量两次只会得到「没动」的假收敛，
+ // 必须等下一帧回读落点，不在导航栏下沿就再滚，几帧内收敛后再平滑。
+ const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+ let tries = 0;
+ const calibrate = () => {
+ tries += 1;
+ el.scrollIntoView({ behavior: __R[136], block: __R[137] });
  requestAnimationFrame(() => {
- el.scrollIntoView({ behavior: 'smooth', block: 'start' });
- el.classList.add('scroll-target-flash');
- setTimeout(() => el.classList.remove('scroll-target-flash'), 1200);
- });
+ const top = el.getBoundingClientRect().top;
+ if (tries < 8 && Math.abs(top - pad) > 2) {
+ calibrate();
+ return;
  }
- document.addEventListener('click', (e) => {
- const link = e.target.closest('a[href^="#"]');
+ requestAnimationFrame(() => {
+ el.scrollIntoView({ behavior: __R[138], block: __R[139] });
+ el.classList.add(__R[140]);
+ setTimeout(() => el.classList.remove(__R[141]), 1200);
+ });
+ });
+ };
+ calibrate();
+ // 渲染扩张（占位 → 实高）可能在校准收敛之后才落地，落点会被再推偏：
+ // 随后几拍复查，漂了就重新校准。每章只渲染一次，几拍内彻底稳定。
+ [300, 800, 1600].forEach(ms => setTimeout(() => {
+ if (Math.abs(el.getBoundingClientRect().top - pad) > 2) calibrate();
+ }, ms));
+ }
+ document.addEventListener(__R[142], (e) => {
+ const link = e.target.closest(__R[143]);
  if (!link) return;
- const href = link.getAttribute('href');
- if (!href || href === '#' || href === '#top') return;
+ const href = link.getAttribute(__R[144]);
+ if (!href || href === __R[145] || href === __R[146]) return;
  e.preventDefault();
  const targetId = href.slice(1);
  if (window.innerWidth < 1024) closeSidebar();
  requestAnimationFrame(() => scrollToAnchor(targetId));
  }, { passive: false });
 
- // ===== Inhaltsverzeichnis einklappen =====
- $$('.toc-toggle-btn').forEach(btn => {
- btn.addEventListener('click', (e) => {
+ // 初始 #hash 载入走同一套校准：现代浏览器对 content-visibility:auto 的目标
+ // 会先渲染再定位，这里补一次 instant 落点，兜住占位未渲染时的定位偏差。
+ window.addEventListener(__R[147], () => {
+ if (location.hash.length > 1) scrollToAnchor(location.hash.slice(1));
+ });
+
+ // ===== 目录折叠 =====
+ $$(__R[148]).forEach(btn => {
+ btn.addEventListener(__R[149], (e) => {
  e.preventDefault();
  e.stopPropagation();
  const targetId = btn.dataset.target;
  if (!targetId) return;
  const childList = document.getElementById(targetId);
  if (!childList) return;
- const icon = btn.querySelector('.toc-toggle-icon');
- const isOpen = childList.classList.contains('open');
- childList.classList.toggle('open', !isOpen);
+ const icon = btn.querySelector(__R[150]);
+ const isOpen = childList.classList.contains(__R[151]);
+ childList.classList.toggle(__R[152], !isOpen);
  if (icon) {
- icon.classList.toggle('fa-chevron-down', !isOpen);
- icon.classList.toggle('fa-chevron-up', isOpen);
+ icon.classList.toggle(__R[153], !isOpen);
+ icon.classList.toggle(__R[154], isOpen);
  }
  });
  });
 
- // ===== Inhaltsverzeichnis filtern =====
+ // ===== 目录筛选 =====
  if (tocFilter && tocList) {
- tocFilter.addEventListener('input', () => {
+ tocFilter.addEventListener(__R[155], () => {
  const q = tocFilter.value.trim().toLowerCase();
- $$('.toc-parent', tocList).forEach(parent => {
+ $$(__R[156], tocList).forEach(parent => {
  let hasMatch = false;
- $$('a', parent).forEach(a => {
+ $$(__R[157], parent).forEach(a => {
  const txt = a.textContent.toLowerCase();
  const show = !q || txt.includes(q);
- a.closest('li').style.display = show ? '' : 'none';
+ a.closest(__R[158]).style.display = show ? __R[159] : __R[160];
  if (show) hasMatch = true;
  });
- parent.style.display = hasMatch ? '' : 'none';
+ parent.style.display = hasMatch ? __R[161] : __R[162];
  });
  });
  }
 
- // ===== Im Inhaltsverzeichnis hervorheben =====
+ // ===== 目录高亮 =====
  const tocLinkMap = new Map();
- $$('#sidebar a').forEach(item => {
- const href = item.getAttribute('href');
- if (href && href.startsWith('#')) {
+ $$(__R[163]).forEach(item => {
+ const href = item.getAttribute(__R[164]);
+ if (href && href.startsWith(__R[165])) {
  tocLinkMap.set(href.slice(1), item);
  }
  });
@@ -443,40 +513,46 @@
  let currentActive = null;
  function ensureParentExpanded(link) {
  if (!link) return;
- const parentLi = link.closest('.toc-parent');
+ const parentLi = link.closest(__R[166]);
  if (!parentLi) return;
- const childList = parentLi.querySelector(':scope > ul.toc-child');
- if (childList && !childList.classList.contains('open')) {
- childList.classList.add('open');
- const btn = parentLi.querySelector('.toc-toggle-btn .toc-toggle-icon');
+ const childList = parentLi.querySelector(__R[167]);
+ if (childList && !childList.classList.contains(__R[168])) {
+ childList.classList.add(__R[169]);
+ const btn = parentLi.querySelector(__R[170]);
  if (btn) {
- btn.classList.remove('fa-chevron-up');
- btn.classList.add('fa-chevron-down');
+ btn.classList.remove(__R[171]);
+ btn.classList.add(__R[172]);
  }
  }
  }
- const observer = new IntersectionObserver((entries) => {
+ let observer = null;
+ if (__R[173] in window) {
+ observer = new IntersectionObserver((entries) => {
  entries.forEach(entry => {
  if (entry.isIntersecting) {
- const id = entry.target.getAttribute('id');
- if (currentActive) currentActive.classList.remove('active');
+ const id = entry.target.getAttribute(__R[174]);
+ if (currentActive) currentActive.classList.remove(__R[175]);
  const link = tocLinkMap.get(id);
  if (link) {
- link.classList.add('active');
+ link.classList.add(__R[176]);
  currentActive = link;
  ensureParentExpanded(link);
- try { link.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { link.scrollIntoView(); }
+ try { link.scrollIntoView({ block: __R[177], behavior: __R[178] }); } catch (e) { link.scrollIntoView(); }
  }
  }
  });
- }, { root: null, rootMargin: '0px 0px -60% 0px', threshold: 0 });
+ }, { root: null, rootMargin: __R[179], threshold: 0 });
 
- sections.forEach(section => observer.observe(section));
+ }
+ sections.forEach(section => { if (observer) observer.observe(section); });
 
- // ===== Lesezeichen-System =====
- const BOOKMARKS_KEY = 'phoneCourse_bookmarks';
+ // ===== 书签系统 =====
+ const BOOKMARKS_KEY = __R[180];
  function getBookmarks() {
- try { return JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || '[]'); } catch { return []; }
+ try {
+ const v = JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || __R[181]);
+ return Array.isArray(v) ? v.filter(x => typeof x === __R[182]) : [];
+ } catch (e) { return []; }
  }
  function saveBookmarks(bm) { localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(bm)); }
  function toggleBookmark(id) {
@@ -489,41 +565,44 @@
  }
  function isBookmarked(id) { return getBookmarks().includes(id); }
 
- // Jedes Kapitel bekommt eine Lesezeichen-Schaltfläche
+ // 给每个章节添加书签按钮
  sections.forEach(sec => {
  const id = sec.id;
  if (!id) return;
- const h3 = sec.querySelector('h3');
+ const h3 = sec.querySelector(__R[183]);
  if (!h3) return;
- const btn = document.createElement('button');
- btn.className = 'bookmark-btn' + (isBookmarked(id) ? ' active' : '');
- btn.innerHTML = '<span>' + (isBookmarked(id) ? 'In den Lesezeichen' : 'Lesezeichen') + '</span>';
- btn.setAttribute('aria-label', isBookmarked(id) ? 'Aus den Lesezeichen entfernen' : 'Kapitel zu den Lesezeichen hinzufügen');
- btn.addEventListener('click', () => {
+ const btn = document.createElement(__R[184]);
+ btn.className = __R[185] + (isBookmarked(id) ? __R[186] : __R[187]);
+ btn.innerHTML = __R[188] + (isBookmarked(id) ? __R[189] : __R[190]) + __R[191];
+ btn.setAttribute(__R[192], isBookmarked(id) ? __R[193] : __R[194]);
+ btn.addEventListener(__R[195], () => {
  const added = toggleBookmark(id);
- btn.classList.toggle('active', added);
- btn.querySelector('span').textContent = added ? 'In den Lesezeichen' : 'Lesezeichen';
- btn.setAttribute('aria-label', added ? 'Aus den Lesezeichen entfernen' : 'Kapitel zu den Lesezeichen hinzufügen');
- // Marken der Seitenleiste aktualisieren
+ btn.classList.toggle(__R[196], added);
+ btn.querySelector(__R[197]).textContent = added ? __R[198] : __R[199];
+ btn.setAttribute(__R[200], added ? __R[201] : __R[202]);
+ // 更新侧边栏标记
  updateTocBookmark(id, added);
  });
- // Nach der h3 einfügen
+ // 插入到h3后面
  h3.parentNode.insertBefore(btn, h3.nextSibling);
  });
 
  function updateTocBookmark(id, isBookmarked) {
  const tocLink = tocLinkMap.get(id);
  if (tocLink) {
- tocLink.classList.toggle('bookmarked', isBookmarked);
+ tocLink.classList.toggle(__R[203], isBookmarked);
  }
  }
- // Lesezeichen-Marken der Seitenleiste initialisieren
+ // 初始化侧边栏书签标记
  getBookmarks().forEach(id => updateTocBookmark(id, true));
 
- // ===== Lese-Häkchen der Kapitel =====
- const COMPLETED_KEY = 'phoneCourse_completed';
+ // ===== 章节完成勾选 =====
+ const COMPLETED_KEY = __R[204];
  function getCompleted() {
- try { return JSON.parse(localStorage.getItem(COMPLETED_KEY) || '[]'); } catch { return []; }
+ try {
+ const v = JSON.parse(localStorage.getItem(COMPLETED_KEY) || __R[205]);
+ return Array.isArray(v) ? v.filter(x => typeof x === __R[206]) : [];
+ } catch (e) { return []; }
  }
  function saveCompleted(arr) { localStorage.setItem(COMPLETED_KEY, JSON.stringify(arr)); }
  function toggleCompleted(id) {
@@ -539,25 +618,25 @@
  sections.forEach(sec => {
  const id = sec.id;
  if (!id) return;
- const h3 = sec.querySelector('h3');
+ const h3 = sec.querySelector(__R[207]);
  if (!h3) return;
- // Meta-Zeile oder das Element vor der h3 finden
+ // 找到meta条或h3前面的元素
  const metaDiv = h3.previousElementSibling;
- const check = document.createElement('button');
- check.className = 'chapter-check' + (isCompleted(id) ? ' checked' : '');
- check.innerHTML = '<span class="check-icon"></span><span>' + (isCompleted(id) ? 'Gelesen' : 'Gelesen') + '</span>';
- check.setAttribute('aria-label', isCompleted(id) ? 'Markierung zurücknehmen' : 'Als gelesen markieren');
- check.addEventListener('click', () => {
+ const check = document.createElement(__R[208]);
+ check.className = __R[209] + (isCompleted(id) ? __R[210] : __R[211]);
+ check.innerHTML = __R[212] + (isCompleted(id) ? __R[213] : __R[214]) + __R[215];
+ check.setAttribute(__R[216], isCompleted(id) ? __R[217] : __R[218]);
+ check.addEventListener(__R[219], () => {
  const done = toggleCompleted(id);
- check.classList.toggle('checked', done);
- check.querySelector('span:last-child').textContent = done ? 'Gelesen' : 'Gelesen';
- check.setAttribute('aria-label', done ? 'Markierung zurücknehmen' : 'Als gelesen markieren');
- // Seitenleiste aktualisieren
+ check.classList.toggle(__R[220], done);
+ check.querySelector(__R[221]).textContent = done ? __R[222] : __R[223];
+ check.setAttribute(__R[224], done ? __R[225] : __R[226]);
+ // 更新侧边栏
  updateTocCompleted(id, done);
- // Lesefortschritt aktualisieren
+ // 更新完成进度
  updateCompletedProgress();
  });
- if (metaDiv && metaDiv.classList.contains('flex')) {
+ if (metaDiv && metaDiv.classList.contains(__R[227])) {
  metaDiv.appendChild(check);
  } else {
  h3.parentNode.insertBefore(check, h3.nextSibling.nextSibling);
@@ -567,7 +646,7 @@
  function updateTocCompleted(id, done) {
  const tocLink = tocLinkMap.get(id);
  if (tocLink) {
- tocLink.classList.toggle('completed-toc', done);
+ tocLink.classList.toggle(__R[228], done);
  }
  }
  getCompleted().forEach(id => updateTocCompleted(id, true));
@@ -575,28 +654,53 @@
  function updateCompletedProgress() {
  const completed = getCompleted().length;
  if (readingProgressText) {
- // Aktualisiert auch die Zählanzeige der gelesenen Kapitel
+ // 也更新完成数显示
  const passed = parseInt(readingProgressText.textContent) || 0;
- readingProgressText.textContent = `${passed} / ${totalChapters} Kapitel`;
+ readingProgressText.textContent = __T(4)([passed, totalChapters]);
  }
  }
 
- // ===== Suche (erweitert: Tastaturnavigation + Ergebniszähler) =====
+ // ===== 搜索（增强：键盘导航 + 结果计数） =====
  let searchSelectedIdx = -1;
  let searchResultItems = [];
 
  // 方案 W5：不再预建全书索引。120 章 × textContent 全量拷进 JS 数组会让
  // 低端安卓首次搜索内存峰值翻倍；改为 runSearch 逐章扫描、只保留命中章。
+ function appendHighlighted(container, text, re) {
+ re.lastIndex = 0;
+ let last = 0, m;
+ while ((m = re.exec(text)) !== null) {
+ if (m.index > last) container.appendChild(document.createTextNode(text.slice(last, m.index)));
+ const mark = document.createElement(__R[229]);
+ mark.textContent = m[0];
+ container.appendChild(mark);
+ last = m.index + m[0].length;
+ if (m.index === re.lastIndex) re.lastIndex++;
+ }
+ if (last < text.length) container.appendChild(document.createTextNode(text.slice(last)));
+ }
+
+ function searchableSection(sec) {
+ if (!sec.__search) {
+ const clone = sec.cloneNode(true);
+ clone.querySelectorAll(__R[230]).forEach(n => n.remove());
+ const raw = clone.textContent || __R[231];
+ const h3 = clone.querySelector(__R[232]);
+ sec.__search = { text: raw, lower: raw.toLowerCase(),
+ title: h3 ? h3.textContent : __R[233] };
+ }
+ return sec.__search;
+ }
 
  function renderSearchPlaceholder(message) {
  if (searchResults) {
- searchResults.innerHTML = `<div class="p-4 text-center text-gray-400 text-sm">${message}</div>`;
+ searchResults.innerHTML = __T(5)([message]);
  }
  }
  function runSearch(query) {
- const normalizedQuery = (query || '').trim().toLowerCase();
+ const normalizedQuery = (query || __R[234]).trim().toLowerCase();
  if (!normalizedQuery) {
- renderSearchPlaceholder('Stichwörter eingeben, um zu suchen');
+ renderSearchPlaceholder(__R[235]);
  searchSelectedIdx = -1;
  searchResultItems = [];
  return;
@@ -604,43 +708,54 @@
  const results = [];
  // 逐章读取 textContent：只保留命中的前 20 章，扫完一章即释放上一章
  for (const section of sections) {
- const id = section.getAttribute('id');
- const h3 = section.querySelector('h3');
- const title = h3 ? h3.textContent : '';
- const text = section.textContent;
- if (!title.toLowerCase().includes(normalizedQuery) &&
- !text.toLowerCase().includes(normalizedQuery)) continue;
- results.push({ id, title, text });
+ const id = section.getAttribute(__R[236]);
+ const info = searchableSection(section);
+ if (!info.title.toLowerCase().includes(normalizedQuery) &&
+ !info.lower.includes(normalizedQuery)) continue;
+ results.push({ id, title: info.title, text: info.text });
  if (results.length >= 20) break;
  }
 
  if (results.length === 0) {
- renderSearchPlaceholder('Keine Treffer');
+ renderSearchPlaceholder(__R[237]);
  searchSelectedIdx = -1;
  searchResultItems = [];
  return;
  }
 
- const countHtml = `<div class="px-4 py-2 text-xs text-gray-400 border-b border-gray-100 dark:border-gray-700">${results.length} Ergebnisse gefunden</div>`;
- searchResults.innerHTML = countHtml + results.map(item => {
+ const countHtml = __T(6)([results.length]);
+ searchResults.textContent = __R[238];
+ const countNode = document.createElement(__R[239]);
+ countNode.className = __R[240];
+ countNode.textContent = countHtml.replace(/<[^>]+>/g, __R[241]).trim();
+ searchResults.appendChild(countNode);
+
+ const re = new RegExp(normalizedQuery.replace(/[.*+?^${}()|[\]\\]/g, __R[242]), __R[243]);
+ results.forEach(item => {
  const idx = item.text.toLowerCase().indexOf(normalizedQuery);
  const start = Math.max(0, idx - 40);
  const end = Math.min(item.text.length, idx + normalizedQuery.length + 80);
- let excerpt = (start > 0 ? '...' : '') + item.text.slice(start, end) + (end < item.text.length ? '...' : '');
- const re = new RegExp(normalizedQuery.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
- const highlightedTitle = item.title.replace(re, '<mark>$&</mark>');
- const highlightedExcerpt = excerpt.replace(re, '<mark>$&</mark>');
- return `<div class="search-result-item" data-target="${item.id}">
- <div class="result-title">${highlightedTitle}</div>
- <div class="result-excerpt">${highlightedExcerpt}</div>
- </div>`;
- }).join('');
+ const excerpt = (start > 0 ? __R[244] : __R[245]) + item.text.slice(start, end) + (end < item.text.length ? __R[246] : __R[247]);
+ const el = document.createElement(__R[248]);
+ el.className = __R[249];
+ el.dataset.target = item.id;
+ const title = document.createElement(__R[250]);
+ title.className = __R[251];
+ appendHighlighted(title, item.title, re);
+ const ex = document.createElement(__R[252]);
+ ex.className = __R[253];
+ appendHighlighted(ex, excerpt, re);
+ el.appendChild(title);
+ el.appendChild(ex);
+ el.addEventListener(__R[254], () => { closeSearch(); scrollToAnchor(item.id); });
+ searchResults.appendChild(el);
+ });
 
- searchResultItems = $$('.search-result-item', searchResults);
+ searchResultItems = $$(__R[255], searchResults);
  searchSelectedIdx = -1;
 
  searchResultItems.forEach(el => {
- el.addEventListener('click', () => {
+ el.addEventListener(__R[256], () => {
  const targetId = el.dataset.target;
  if (targetId) {
  closeSearch();
@@ -651,8 +766,8 @@
  }
  function openSearch() {
  if (!searchOverlay) return;
- searchOverlay.classList.add('active');
- searchOverlay.setAttribute('aria-hidden', 'false');
+ searchOverlay.classList.add(__R[257]);
+ searchOverlay.setAttribute(__R[258], __R[259]);
  if (searchInput) {
  setTimeout(() => {
  searchInput.focus();
@@ -664,51 +779,51 @@
  }
  function closeSearch() {
  if (searchOverlay) {
- searchOverlay.classList.remove('active');
- searchOverlay.setAttribute('aria-hidden', 'true');
+ searchOverlay.classList.remove(__R[260]);
+ searchOverlay.setAttribute(__R[261], __R[262]);
  }
- if (searchInput) searchInput.value = '';
- renderSearchPlaceholder('Stichwörter eingeben, um zu suchen');
+ if (searchInput) searchInput.value = __R[263];
+ renderSearchPlaceholder(__R[264]);
  searchSelectedIdx = -1;
  searchResultItems = [];
  }
 
  function updateSearchSelection() {
  searchResultItems.forEach((el, i) => {
- el.classList.toggle('selected', i === searchSelectedIdx);
+ el.classList.toggle(__R[265], i === searchSelectedIdx);
  });
  if (searchSelectedIdx >= 0 && searchResultItems[searchSelectedIdx]) {
- searchResultItems[searchSelectedIdx].scrollIntoView({ block: 'nearest' });
+ searchResultItems[searchSelectedIdx].scrollIntoView({ block: __R[266] });
  }
  }
 
- const searchToggle = $('#search-toggle');
- if (searchToggle) searchToggle.addEventListener('click', openSearch);
- if (quickSearch) quickSearch.addEventListener('click', openSearch);
- const searchClose = $('#search-close');
- if (searchClose) searchClose.addEventListener('click', closeSearch);
- if (searchOverlay) searchOverlay.addEventListener('click', (e) => {
+ const searchToggle = $(__R[267]);
+ if (searchToggle) searchToggle.addEventListener(__R[268], openSearch);
+ if (quickSearch) quickSearch.addEventListener(__R[269], openSearch);
+ const searchClose = $(__R[270]);
+ if (searchClose) searchClose.addEventListener(__R[271], closeSearch);
+ if (searchOverlay) searchOverlay.addEventListener(__R[272], (e) => {
  if (e.target === searchOverlay) closeSearch();
  });
 
  let searchTimer = null;
- if (searchInput) searchInput.addEventListener('input', () => {
+ if (searchInput) searchInput.addEventListener(__R[273], () => {
  clearTimeout(searchTimer);
  searchTimer = setTimeout(() => runSearch(searchInput.value), 200);
  });
 
- // Tastaturnavigation der Suche
- if (searchInput) searchInput.addEventListener('keydown', (e) => {
+ // 搜索键盘导航
+ if (searchInput) searchInput.addEventListener(__R[274], (e) => {
  if (!searchResultItems.length) return;
- if (e.key === 'ArrowDown') {
+ if (e.key === __R[275]) {
  e.preventDefault();
  searchSelectedIdx = Math.min(searchSelectedIdx + 1, searchResultItems.length - 1);
  updateSearchSelection();
- } else if (e.key === 'ArrowUp') {
+ } else if (e.key === __R[276]) {
  e.preventDefault();
  searchSelectedIdx = Math.max(searchSelectedIdx - 1, 0);
  updateSearchSelection();
- } else if (e.key === 'Enter' && searchSelectedIdx >= 0) {
+ } else if (e.key === __R[277] && searchSelectedIdx >= 0) {
  e.preventDefault();
  const el = searchResultItems[searchSelectedIdx];
  if (el) {
@@ -721,120 +836,120 @@
  }
  });
 
- // ===== Schriftgröße =====
+ // ===== 字号 =====
  const DEFAULT_FONT_SIZE = 16;
  function setFontSize(size) {
- contentEl.style.fontSize = size + 'px';
- localStorage.setItem('fontSize', size + 'px');
+ contentEl.style.fontSize = size + __R[278];
+ localStorage.setItem(__R[279], size + __R[280]);
  }
- const savedFontSize = parseInt(localStorage.getItem('fontSize') || '', 10);
+ const savedFontSize = parseInt(localStorage.getItem(__R[281]) || __R[282], 10);
  setFontSize(Number.isFinite(savedFontSize) ? savedFontSize : DEFAULT_FONT_SIZE);
 
- $$('.font-size-btn').forEach(btn => {
- btn.addEventListener('click', () => {
+ $$(__R[283]).forEach(btn => {
+ btn.addEventListener(__R[284], () => {
  const action = btn.dataset.action;
  const current = parseFloat(getComputedStyle(contentEl).fontSize);
  let newSize;
- if (action === 'reset') newSize = DEFAULT_FONT_SIZE;
- else if (action === 'increase') newSize = Math.min(current + 2, 24);
+ if (action === __R[285]) newSize = DEFAULT_FONT_SIZE;
+ else if (action === __R[286]) newSize = Math.min(current + 2, 24);
  else newSize = Math.max(current - 2, 12);
  setFontSize(newSize);
  });
  });
 
- // ===== Seitenleiste per Wisch schließen =====
+ // ===== 触摸滑动关闭侧边栏 =====
  let touchStartX = 0;
  let touchStartY = 0;
- sidebar.addEventListener('touchstart', (e) => {
+ sidebar.addEventListener(__R[287], (e) => {
  touchStartX = e.touches[0].clientX;
  touchStartY = e.touches[0].clientY;
  }, { passive: true });
- sidebar.addEventListener('touchend', (e) => {
+ sidebar.addEventListener(__R[288], (e) => {
  const dx = e.changedTouches[0].clientX - touchStartX;
  const dy = Math.abs(e.changedTouches[0].clientY - touchStartY);
  if (dx < -60 && dy < 50 && window.innerWidth < 1024) closeSidebar();
  }, { passive: true });
 
- // ===== Kapitel-Navigation =====
+ // ===== 章节导航 =====
  const sectionIds = sections.map(s => s.id);
  sections.forEach((section, i) => {
- const nav = document.createElement('div');
- nav.className = 'chapter-nav';
- let navHtml = '';
+ const nav = document.createElement(__R[289]);
+ nav.className = __R[290];
+ let navHtml = __R[291];
  if (i > 0) {
- navHtml += `<a href="#${sectionIds[i-1]}" class="prev"><span class="truncate">${sections[i-1].querySelector('h3')?.textContent || 'Vorheriges Kapitel'}</span></a>`;
+ navHtml += __T(7)([sectionIds[i-1], (sections[i-1].querySelector('h3') || {}).textContent || '上一章']);
  } else {
- navHtml += '<span></span>';
+ navHtml += __R[292];
  }
  if (i < sections.length - 1) {
- navHtml += `<a href="#${sectionIds[i+1]}" class="next"><span class="truncate">${sections[i+1].querySelector('h3')?.textContent || 'Nächstes Kapitel'}</span></a>`;
+ navHtml += __T(8)([sectionIds[i+1], (sections[i+1].querySelector('h3') || {}).textContent || '下一章']);
  }
  nav.innerHTML = navHtml;
  section.appendChild(nav);
  });
 
- // ===== Drucken =====
+ // ===== 打印 =====
  function doPrint() { window.print(); }
- if (printBtn) printBtn.addEventListener('click', doPrint);
- if (quickPrint) quickPrint.addEventListener('click', doPrint);
+ if (printBtn) printBtn.addEventListener(__R[293], doPrint);
+ if (quickPrint) quickPrint.addEventListener(__R[294], doPrint);
 
- // ===== Globale Tastenkürzel =====
- const shortcutsOverlay = $('#shortcuts-overlay');
- const backupOverlay = $('#backup-overlay');
- function openShortcuts() { if (shortcutsOverlay) shortcutsOverlay.classList.add('active'); }
- function closeShortcuts() { if (shortcutsOverlay) shortcutsOverlay.classList.remove('active'); }
- function openBackup() { if (backupOverlay) backupOverlay.classList.add('active'); }
- function closeBackup() { if (backupOverlay) backupOverlay.classList.remove('active'); }
+ // ===== 全局键盘快捷键 =====
+ const shortcutsOverlay = $(__R[295]);
+ const backupOverlay = $(__R[296]);
+ function openShortcuts() { if (shortcutsOverlay) shortcutsOverlay.classList.add(__R[297]); }
+ function closeShortcuts() { if (shortcutsOverlay) shortcutsOverlay.classList.remove(__R[298]); }
+ function openBackup() { if (backupOverlay) backupOverlay.classList.add(__R[299]); }
+ function closeBackup() { if (backupOverlay) backupOverlay.classList.remove(__R[300]); }
 
- const quickShortcuts = $('#quick-shortcuts');
- const quickBackup = $('#quick-backup');
- if (quickShortcuts) quickShortcuts.addEventListener('click', openShortcuts);
- if (quickBackup) quickBackup.addEventListener('click', openBackup);
- const shortcutsClose = $('#shortcuts-close');
- const backupClose = $('#backup-close');
- if (shortcutsClose) shortcutsClose.addEventListener('click', closeShortcuts);
- if (backupClose) backupClose.addEventListener('click', closeBackup);
+ const quickShortcuts = $(__R[301]);
+ const quickBackup = $(__R[302]);
+ if (quickShortcuts) quickShortcuts.addEventListener(__R[303], openShortcuts);
+ if (quickBackup) quickBackup.addEventListener(__R[304], openBackup);
+ const shortcutsClose = $(__R[305]);
+ const backupClose = $(__R[306]);
+ if (shortcutsClose) shortcutsClose.addEventListener(__R[307], closeShortcuts);
+ if (backupClose) backupClose.addEventListener(__R[308], closeBackup);
 
- // Fenster beim Klick auf den Schleier schließen
- if (shortcutsOverlay) shortcutsOverlay.addEventListener('click', (e) => {
+ // 点击遮罩关闭弹窗
+ if (shortcutsOverlay) shortcutsOverlay.addEventListener(__R[309], (e) => {
  if (e.target === shortcutsOverlay) closeShortcuts();
  });
- if (backupOverlay) backupOverlay.addEventListener('click', (e) => {
+ if (backupOverlay) backupOverlay.addEventListener(__R[310], (e) => {
  if (e.target === backupOverlay) closeBackup();
  });
 
- document.addEventListener('keydown', (e) => {
- if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
- if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+ document.addEventListener(__R[311], (e) => {
+ if ([__R[312], __R[313]].includes(e.target.tagName)) return;
+ if ((e.ctrlKey || e.metaKey) && e.key === __R[314]) {
  e.preventDefault();
- if (searchOverlay && searchOverlay.classList.contains('active')) closeSearch();
+ if (searchOverlay && searchOverlay.classList.contains(__R[315])) closeSearch();
  else openSearch();
- } else if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
- // Das Drucken übernimmt der Browser selbst
- } else if (e.key === 'Escape') {
- if (searchOverlay && searchOverlay.classList.contains('active')) closeSearch();
- if (shortcutsOverlay && shortcutsOverlay.classList.contains('active')) closeShortcuts();
- if (backupOverlay && backupOverlay.classList.contains('active')) closeBackup();
- } else if (e.key === 't' || e.key === 'T') {
+ } else if ((e.ctrlKey || e.metaKey) && e.key === __R[316]) {
+ // 浏览器已经处理打印
+ } else if (e.key === __R[317]) {
+ if (searchOverlay && searchOverlay.classList.contains(__R[318])) closeSearch();
+ if (shortcutsOverlay && shortcutsOverlay.classList.contains(__R[319])) closeShortcuts();
+ if (backupOverlay && backupOverlay.classList.contains(__R[320])) closeBackup();
+ } else if (e.key === __R[321] || e.key === __R[322]) {
  if (!e.ctrlKey && !e.metaKey) toggleTheme();
- } else if (e.key === '?') {
+ } else if (e.key === __R[323]) {
  if (!e.ctrlKey && !e.metaKey && shortcutsOverlay) {
- shortcutsOverlay.classList.contains('active') ? closeShortcuts() : openShortcuts();
+ shortcutsOverlay.classList.contains(__R[324]) ? closeShortcuts() : openShortcuts();
  }
  }
  });
 
- // ===== Verfolgung der Lesetage in Folge =====
- const STREAK_KEY = 'reading-streak';
- const STREAK_DATE_KEY = 'reading-streak-date';
- const streakToast = $('#streak-toast');
- const streakToastText = $('#streak-toast-text');
+ // ===== 阅读连续天数追踪 =====
+ const STREAK_KEY = __R[325];
+ const STREAK_DATE_KEY = __R[326];
+ const streakToast = $(__R[327]);
+ const streakToastText = $(__R[328]);
 
  function updateStreak() {
  try {
  const today = new Date().toDateString();
  const lastDate = localStorage.getItem(STREAK_DATE_KEY);
- let streak = parseInt(localStorage.getItem(STREAK_KEY) || '0', 10);
+ let streak = parseInt(localStorage.getItem(STREAK_KEY) || __R[329], 10);
 
  if (lastDate !== today) {
  const yesterday = new Date(Date.now() - 86400000).toDateString();
@@ -846,25 +961,25 @@
  localStorage.setItem(STREAK_KEY, streak.toString());
  localStorage.setItem(STREAK_DATE_KEY, today);
 
- // Serien-Toast anzeigen
+ // 显示连续天数提示
  if (streak >= 2 && streakToast && streakToastText) {
- streakToastText.textContent = '🔥 Tag ' + streak + ' Lesen in Folge. Bleib dran!';
- streakToast.classList.add('show');
- setTimeout(() => streakToast.classList.remove('show'), 5000);
+ streakToastText.textContent = __R[330] + streak + __R[331];
+ streakToast.classList.add(__R[332]);
+ setTimeout(() => streakToast.classList.remove(__R[333]), 5000);
  }
  }
- } catch(e) { /* localStorage könnte nicht verfügbar sein */ }
+ } catch(e) { /* localStorage 可能不可用 */ }
  }
  updateStreak();
 
- // ===== Backup/Wiederherstellung =====
+ // ===== 备份/恢复功能 =====
  function exportBackup() {
  try {
  const data = {
- version: '3.0',
+ version: __R[334],
  exportDate: new Date().toISOString(),
- theme: localStorage.getItem('theme'),
- fontSize: localStorage.getItem('fontSize'),
+ theme: localStorage.getItem(__R[335]),
+ fontSize: localStorage.getItem(__R[336]),
  readingPosition: localStorage.getItem(POSITION_KEY),
  readingChapter: localStorage.getItem(POSITION_CHAPTER_KEY),
  streak: localStorage.getItem(STREAK_KEY),
@@ -874,34 +989,34 @@
  bookmarks: [],
  ratings: {}
  };
- // Zustände der Selbstprüfung einsammeln
+ // 收集健康自检状态
  for (let i = 0; i < 8; i++) {
- data.healthChecks[i] = localStorage.getItem('health-check-' + i);
+ data.healthChecks[i] = localStorage.getItem(__R[337] + i);
  }
- // Lesezustände der Kapitel einsammeln
- $$('.chapter-check.checked').forEach(c => {
- const sec = c.closest('.content-section');
+ // 收集章节完成状态
+ $$(__R[338]).forEach(c => {
+ const sec = c.closest(__R[339]);
  if (sec) data.chapterChecks[sec.id] = true;
  });
- // Lesezeichen einsammeln
- $$('.toc-item.bookmarked').forEach(b => {
- data.bookmarks.push(b.getAttribute('href').replace('#', ''));
+ // 收藏书签
+ $$(__R[340]).forEach(b => {
+ data.bookmarks.push(b.getAttribute(__R[341]).replace(__R[342], __R[343]));
  });
- // Bewertungen einsammeln
- $$('.chapter-rating').forEach(r => {
- const sec = r.closest('.content-section');
- if (sec) data.ratings[sec.id] = r.dataset.rating || '0';
+ // 收集评分
+ $$(__R[344]).forEach(r => {
+ const sec = r.closest(__R[345]);
+ if (sec) data.ratings[sec.id] = r.dataset.rating || __R[346];
  });
 
- const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+ const blob = new Blob([JSON.stringify(data, null, 2)], { type: __R[347] });
  const url = URL.createObjectURL(blob);
- const a = document.createElement('a');
+ const a = document.createElement(__R[348]);
  a.href = url;
- a.download = 'PhoneClass-Lese-Backup_' + new Date().toISOString().slice(0,10) + '.json';
+ a.download = __R[349] + new Date().toISOString().slice(0,10) + __R[350];
  a.click();
  URL.revokeObjectURL(url);
  } catch(e) {
- alert('Backup-Export fehlgeschlagen: ' + e.message);
+ alert(__R[351] + e.message);
  }
  }
 
@@ -910,101 +1025,130 @@
  reader.onload = (e) => {
  try {
  const data = JSON.parse(e.target.result);
- if (data.theme) localStorage.setItem('theme', data.theme);
- if (data.fontSize) localStorage.setItem('fontSize', data.fontSize);
+ if (data.theme) localStorage.setItem(__R[352], data.theme);
+ if (data.fontSize) {
+ const fs = parseInt(data.fontSize, 10);
+ if (fs >= 12 && fs <= 32) localStorage.setItem(__R[353], fs + __R[354]);
+ }
  if (data.readingPosition) localStorage.setItem(POSITION_KEY, data.readingPosition);
  if (data.readingChapter) localStorage.setItem(POSITION_CHAPTER_KEY, data.readingChapter);
  if (data.streak) localStorage.setItem(STREAK_KEY, data.streak);
  if (data.streakDate) localStorage.setItem(STREAK_DATE_KEY, data.streakDate);
- // Zustände der Selbstprüfung wiederherstellen
+ // 恢复健康自检
  if (data.healthChecks) {
  Object.keys(data.healthChecks).forEach(i => {
- localStorage.setItem('health-check-' + i, data.healthChecks[i]);
+ localStorage.setItem(__R[355] + i, data.healthChecks[i]);
  });
  }
- // Lesezustände der Kapitel wiederherstellen
+ // 恢复章节完成状态
  if (data.chapterChecks) {
  Object.keys(data.chapterChecks).forEach(id => {
  const sec = document.getElementById(id);
  if (sec) {
- const check = sec.querySelector('.chapter-check');
- if (check) check.classList.add('checked');
- const tocItem = document.querySelector('.toc-item[href="#' + id + '"]');
- if (tocItem) tocItem.classList.add('completed-toc');
+ const check = sec.querySelector(__R[356]);
+ if (check) check.classList.add(__R[357]);
+ const tocItem = document.querySelector(__R[358] + id + __R[359]);
+ if (tocItem) tocItem.classList.add(__R[360]);
  }
  });
  }
- // Lesezeichen wiederherstellen
+ // 恢复书签
  if (data.bookmarks) {
  data.bookmarks.forEach(id => {
- const tocItem = document.querySelector('.toc-item[href="#' + id + '"]');
- if (tocItem) tocItem.classList.add('bookmarked');
+ const tocItem = document.querySelector(__R[361] + id + __R[362]);
+ if (tocItem) tocItem.classList.add(__R[363]);
  });
  }
- alert('Wiederherstellung erfolgreich! Die Seite lädt neu, um alle Daten anzuwenden.');
+ alert(__R[364]);
+ // 落盘：书签 / 已读 / 评分写回 localStorage（旧实现只改 DOM，刷新即丢）
+ try {
+ const ids = v => Array.isArray(v) ? v.filter(x => typeof x === __R[365] && /^[A-Za-z][\w-]*$/.test(x)) : [];
+ if (Array.isArray(data.chapterChecks)) saveCompleted(ids(data.chapterChecks));
+ else if (data.chapterChecks && typeof data.chapterChecks === __R[366]) saveCompleted(ids(Object.keys(data.chapterChecks)));
+ if (Array.isArray(data.bookmarks)) saveBookmarks(ids(data.bookmarks));
+ else if (data.bookmarks && typeof data.bookmarks === __R[367]) saveBookmarks(ids(Object.keys(data.bookmarks)));
+ if (data.ratings && typeof data.ratings === __R[368]) {
+ Object.keys(data.ratings).forEach(id => { if (/^[A-Za-z][\w-]*$/.test(id)) localStorage.setItem(__R[369] + id, String(parseInt(data.ratings[id], 10) || 0)); });
+ }
+ } catch (e) {}
  location.reload();
  } catch(err) {
- alert('Wiederherstellung fehlgeschlagen: falsches Dateiformat. ' + err.message);
+ alert(__R[370] + err.message);
  }
  };
  reader.readAsText(file);
  }
 
  function resetAllData() {
- if (!confirm('Alle Lesedaten löschen? Das kann nicht rückgängig gemacht werden! Zuerst ein Backup exportieren.')) return;
- if (!confirm('Nochmals bestätigen: gesamter Lesefortschritt, Lesezeichen und Bewertungen werden gelöscht. Fortfahren?')) return;
- localStorage.clear();
- alert('Alle Daten gelöscht. Die Seite lädt neu.');
+ if (!confirm(__R[371])) return;
+ if (!confirm(__R[372])) return;
+ const OWNED = [__R[373], __R[374], __R[375], __R[376], __R[377], __R[378],
+ __R[379], __R[380], __R[381], __R[382], __R[383]];
+ Object.keys(localStorage).forEach(k => {
+ if (OWNED.some(p => k === p || k.indexOf(p) === 0)) { try { localStorage.removeItem(k); } catch (e) {} }
+ });
+ alert(__R[384]);
  location.reload();
  }
 
- const backupExport = $('#backup-export');
- const backupImportBtn = $('#backup-import-btn');
- const backupImportInput = $('#backup-import-input');
- const backupReset = $('#backup-reset');
- if (backupExport) backupExport.addEventListener('click', exportBackup);
+ const backupExport = $(__R[385]);
+ const backupImportBtn = $(__R[386]);
+ const backupImportInput = $(__R[387]);
+ const backupReset = $(__R[388]);
+ if (backupExport) backupExport.addEventListener(__R[389], exportBackup);
  if (backupImportBtn && backupImportInput) {
- backupImportBtn.addEventListener('click', () => backupImportInput.click());
+ backupImportBtn.addEventListener(__R[390], () => backupImportInput.click());
  }
- if (backupImportInput) backupImportInput.addEventListener('change', (e) => {
+ if (backupImportInput) backupImportInput.addEventListener(__R[391], (e) => {
  if (e.target.files[0]) importBackup(e.target.files[0]);
  });
- if (backupReset) backupReset.addEventListener('click', resetAllData);
+ if (backupReset) backupReset.addEventListener(__R[392], resetAllData);
 
- // ===== Bewertungssystem der Kapitel =====
+ // ===== 章节评分系统 =====
  sections.forEach(sec => {
- const h3 = sec.querySelector('h3');
+ const h3 = sec.querySelector(__R[393]);
  if (!h3) return;
- const ratingDiv = document.createElement('div');
- ratingDiv.className = 'chapter-rating';
- ratingDiv.dataset.rating = localStorage.getItem('rating-' + sec.id) || '0';
+ const ratingDiv = document.createElement(__R[394]);
+ ratingDiv.className = __R[395];
+ ratingDiv.setAttribute(__R[396], __R[397]);
+ ratingDiv.setAttribute(__R[398], __R[399]);
+ ratingDiv.dataset.rating = localStorage.getItem(__R[400] + sec.id) || __R[401];
  for (let i = 1; i <= 5; i++) {
- const star = document.createElement('span');
- star.className = 'star';
- star.textContent = '★';
+ const star = document.createElement(__R[402]);
+ star.className = __R[403];
+ star.textContent = __R[404];
  star.dataset.value = i;
- star.addEventListener('click', () => {
+ star.setAttribute(__R[405], __R[406]);
+ star.setAttribute(__R[407], __R[408]);
+ star.setAttribute(__R[409], __T(9)([i]));
+ const chooseRating = () => {
  const current = parseInt(ratingDiv.dataset.rating, 10);
  const newRating = current === i ? 0 : i;
  ratingDiv.dataset.rating = newRating;
- localStorage.setItem('rating-' + sec.id, newRating);
+ localStorage.setItem(__R[410] + sec.id, newRating);
  updateStars(ratingDiv);
+ };
+ star.addEventListener(__R[411], chooseRating);
+ star.addEventListener(__R[412], (ev) => {
+ if (ev.key === __R[413] || ev.key === __R[414]) { ev.preventDefault(); chooseRating(); }
  });
  ratingDiv.appendChild(star);
  }
- // Nach der h3 einfügen
+ // 插入到h3后面
  h3.parentNode.insertBefore(ratingDiv, h3.nextSibling);
  updateStars(ratingDiv);
  });
 
  function updateStars(container) {
  const rating = parseInt(container.dataset.rating, 10);
- container.querySelectorAll('.star').forEach(s => {
- s.classList.toggle('active', parseInt(s.dataset.value, 10) <= rating);
+ container.querySelectorAll(__R[415]).forEach(s => {
+ const on = parseInt(s.dataset.value, 10) <= rating;
+ s.classList.toggle(__R[416], on);
+ s.setAttribute(__R[417], on ? __R[418] : __R[419]);
  });
  }
 
- // ===== Scroll-Entprell-Optimierung =====
+ // ===== scroll 防抖优化 =====
  let scrollTicking = false;
  const originalOnScroll = onScroll;
  function debouncedScroll() {
@@ -1016,241 +1160,205 @@
  scrollTicking = true;
  }
  }
- window.removeEventListener('scroll', onScroll);
- window.addEventListener('scroll', debouncedScroll, { passive: true });
+ window.removeEventListener(__R[420], onScroll);
+ window.addEventListener(__R[421], debouncedScroll, { passive: true });
 
- // ===== Dem dunklen Systemmodus folgen =====
+ // ===== 系统深色模式跟随 =====
  if (window.matchMedia) {
- const mq = window.matchMedia('(prefers-color-scheme: dark)');
- if (mq.addEventListener) {
- mq.addEventListener('change', (e) => {
- if (!localStorage.getItem('theme')) {
- applyTheme(e.matches ? 'dark' : 'light');
- }
- });
- } else if (mq.addListener) {
- mq.addListener((e) => {
- if (!localStorage.getItem('theme')) {
- applyTheme(e.matches ? 'dark' : 'light');
- }
- });
- }
+ const mq = window.matchMedia(__R[422]);
+ const onSchemeChange = (e) => {
+ let cur = __R[423];
+ try { cur = localStorage.getItem(__R[424]) || __R[425]; } catch (err) {}
+ if (cur === __R[426]) applyTheme(__R[427], false);
+ };
+ if (mq.addEventListener) mq.addEventListener(__R[428], onSchemeChange);
+ else if (mq.addListener) mq.addListener(onSchemeChange);
  }
 
- // ===== Kapiteltiteln automatisch Brotkrumen und Schwierigkeitslabels hinzufügen =====
+ // ===== 自动给每个章节标题添加面包屑与难度标签 =====
  sections.forEach(sec => {
- const id = sec.id || '';
- const h3 = sec.querySelector('h3');
+ const id = sec.id || __R[429];
+ const h3 = sec.querySelector(__R[430]);
  if (!h3) return;
 
- let level = 'intermediate';
- if (id.startsWith('di-ling') || id.startsWith('di-yi') || id.startsWith('di-er') || id.startsWith('di-san') || id.startsWith('di-er-shi-qi') || id.startsWith('di-er-shi-ba') || id.startsWith('di-er-shi-jiu') || id.startsWith('di-san-shi') || id.startsWith('fu-lu')) {
- level = 'beginner';
- } else if (id.startsWith('di-shi-wu') || id.startsWith('di-shi-liu') || id.startsWith('di-shi-qi') || id.startsWith('di-shi-ba') || id.startsWith('di-shi-jiu') || id.startsWith('di-er-shi')) {
- level = 'intermediate';
+ let level = __R[431];
+ if (id.startsWith(__R[432]) || id.startsWith(__R[433]) || id.startsWith(__R[434]) || id.startsWith(__R[435]) || id.startsWith(__R[436]) || id.startsWith(__R[437]) || id.startsWith(__R[438]) || id.startsWith(__R[439]) || id.startsWith(__R[440])) {
+ level = __R[441];
+ } else if (id.startsWith(__R[442]) || id.startsWith(__R[443]) || id.startsWith(__R[444]) || id.startsWith(__R[445]) || id.startsWith(__R[446]) || id.startsWith(__R[447])) {
+ level = __R[448];
  } else {
- level = 'advanced';
+ level = __R[449];
  }
 
- const text = sec.textContent || '';
- const minutes = Math.max(2, Math.round(text.length / 900));
+ const text = sec.textContent || __R[450];
+ const cnChars = (text.match(/[\u4e00-\u9fa5]/g) || []).length;
+ const minutes = Math.max(2, Math.round(cnChars / 400));
 
- const meta = document.createElement('div');
- meta.className = 'flex flex-wrap items-center gap-2 mb-2 text-xs';
- meta.innerHTML = `
- <span class="difficulty-tag difficulty-${level}">
- 
- ${level === 'beginner' ? 'Einsteiger' : level === 'intermediate' ? 'Fortgeschritten' : 'Profi'}
- </span>
- <span class="reading-time">
- ~${minutes} Min. Lesezeit
- </span>
- `;
+ const meta = document.createElement(__R[451]);
+ meta.className = __R[452];
+ meta.innerHTML = __T(10)([level, level === 'beginner' ? '入门' : level === 'intermediate' ? '进阶' : '高阶', minutes]);
  h3.parentNode.insertBefore(meta, h3);
  });
 
- // ===== Kapiteln einen „Merksatz“-Block hinzufügen =====
- function addChapterSummary(sec, points) {
- const div = document.createElement('div');
- div.className = 'chapter-summary';
- div.innerHTML = `<p class="font-semibold mb-1">Merksatz</p><ul class="list-disc pl-5 text-sm space-y-0.5">${points.map(p => `<li>${p}</li>`).join('')}</ul>`;
- const nav = sec.querySelector('.chapter-nav');
- if (nav) sec.insertBefore(div, nav);
- else sec.appendChild(div);
- }
- const summaries = {
- 'fu-lu-f': ['Faltbare sind ausgereift, aber nicht Mainstream: ein „Draufgabe“-Gerät, kein „Rettungsanker“', 'Quer gefaltet = Handy + Tablet; längs gefaltet = Hosentasche + Blick aufs Außendisplay', 'Geeignet für: intensives Lesen/Business/Kreatives im Hover/Frauen, die Mobilität schätzen', 'Sechs Prüfpunkte beim Kauf: Scharniertyp, UTG-Innendisplay, Falz, Größe des Außendisplays, Gewicht und Dicke, Reparaturpreis nach Garantie', 'Exklusive Spielereien: Split-Screen-Multitasking, 90-Grad-Hover, Blick aufs Außendisplay, PC-Modus', 'Pflegekern: bei Kälte nicht öffnen und schließen, vor Fremdkörpern schützen, kein normales Schutzglas aufs Innendisplay, Scharnier staubfrei halten', 'Erwartungen: die Falz bleibt für immer, schwerer und dicker, durchschnittliche Akkulaufzeit, geringer Wiederverkaufswert, teure Reparaturen', 'Kaufphilosophie: Man kauft es wegen seiner einzigartigen Form, nicht weil es „fortschrittlicher“ wäre'],
- 'di-ling-zhang': ['Die Position des Buchs verstehen: eine klare, hands-on Tech-Einführung zum Mitmachen', 'Beherrsche das Symbolsystem: was [Tasten], >, Fett und Kursiv bedeuten', 'Warum der Telefonspeicher „schrumpft“: die Hauptgründe', 'Gewohnheit entwickeln: die Specs des eigenen Handys aufschreiben', 'Handy = Tresor digitaler Werte; Vorsorge zuerst ist die Kernidee', 'Daten sind oft mehr wert als die Hardware selbst'],
- 'di-yi-zhang': ['SoC = CPU + GPU + NPU + ISP + Modem und weitere Module auf einem Chip', 'Große und kleine CPU-Kerne arbeiten zusammen: Leistung und Akku im Gleichgewicht', 'Display: OLED/LCD, Bildwiederholrate, automatische Helligkeit', 'Kern der Bildkette: Sensorgröße zählt mehr als die Megapixelzahl', 'Anschluss-Evolution: Micro USB → Lightning → einheitlich USB-C', '5G-A bringt die neue Fähigkeit der „Vereinigung von Kommunikation und Sensorik“'],
- 'di-yi-zhang-harmony': ['HarmonyOS = ein verteiltes Betriebssystem, von Anfang an auf viele Geräte ausgelegt', 'HarmonyOS 4.3 ist AOSP-kompatibel und kann Android-Apps ausführen', 'HarmonyOS NEXT ist vollkommen eigenständig und unterstützt keine Android-Apps mehr', 'Vor dem Upgrade vergewissern, dass die häufig genutzten Apps native Versionen haben'],
- 'di-er-zhang': ['Dreistufiger Speicher: Gerät / SD-Karte / Cloud', 'Was gängige Android-Ordner bedeuten (DCIM, Download usw.)', 'Daten-Backup = Cloud-Backup + lokales Backup, doppelt abgesichert', 'Löschen ist nicht zerstören; nur „Überschreiben“ löscht wirklich', 'Schnellreferenz gängiger Dateiformate (Bild/Audio/Video/Dokument)', '„Datum + Ereignis“ als Name ist die Grundkonvention', 'Die 72-Stunden-Autoräumung löst den Cache-Stau der Sozial-Apps', 'Doppelschutz für Fotos: Verpixeln + EXIF-Strippen'],
- 'di-san-zhang': ['4G/5G haben je ihren Platz; 5G-A ist die erweiterte Version', 'Zentrale technische Unterschiede von Wi-Fi 6/6E/7', 'Öffentliches WLAN verlangt Wachsamkeit: keine sensiblen Daten eingeben', 'Bluetooth 5.x entwickelt sich weiter, LE Audio beginnt sich zu verbreiten', 'NFC arbeitet bis 10cm: die physische Nähe ist die Sicherheitsgarantie'],
- 'di-si-zhang': ['Apps zuerst aus den offiziellen Stores installieren', 'Ein APK-Paket = Zertifikat + Ressourcen + Konfiguration + Binärcode', 'Vorsicht bei „Putz-Beschleuniger“-Apps; dass Apps im Hintergrund bleiben, kann legitim sein', 'App-Signaturprüfung verhindert Manipulation: Schutz auf Systemebene', 'Reiner Modus = Installationen nur aus dem offiziellen Store: die erste Mauer gegen Schadsoftware', '„Digitale Parasiten“ meint geknackte Software mit Trojanern im Bauch', 'Prüfmechanismus der App-Stores: Virenscan + Berechtigungsprüfung + Entwicklerverifikation'],
- 'di-wu-zhang': ['Display: Auflösung, Wiederholrate, automatische Helligkeit', 'Ton: Klingel-/Media-/Benachrichtigungslautstärke getrennt regeln', 'Speicher: Cache und unnötige Dateien regelmäßig leeren', 'Biometrie: Fingerabdruck gegen Gesicht; 3D schlägt 2D bei der Sicherheit', 'Screenreader: VoiceOver auf iOS / TalkBack auf Android sind die Augen sehbehinderter Nutzer', 'Vergrößerung: hoher Kontrast, fetter Text, Farbfilter - das Trio', 'KI-Bildbeschreibung: die KI liest Bilder, Speisekarten und Captchas für dich', 'Live-Untertitel: eine Rettung für Hörgeschädigte und laute Umgebungen', 'RTT/TTY: Menschen ohne Stimme oder Gehör können trotzdem telefonieren'],
- 'di-liu-zhang': ['Sperrbildschirm-Passwort + Zwei-Faktor sind die Grundlinie der Verteidigung', 'App-Berechtigungen: nach Bedarf einschalten, Minimalprinzip', 'Keine Zahlungen oder Logins im öffentlichen WLAN', 'Im KI-Zeitalter ist Sehen nicht Glauben: geklonte Gesichter und Stimmen, falsche Autorität, falsche Anlagen sind die häufigsten Maschen', 'Ausweg-Plan: Handlungsprüfung + Geheimwort + zweite Bestätigung', 'Vor dem Teilen anonymisieren: Standort und Geräteinfos in den EXIF deaktivieren', 'IoT-Geräte: Standardpasswort ändern', 'Im Betrugsfall merken: nicht leichtgläubig, nichts verraten, nichts überweisen'],
- 'di-qi-zhang-jichu': ['Satellit: der „Rettungsanker“ im Notfall', 'Funk ohne Netz: Weitsprechfunk auch ohne Netzabdeckung', 'Unfallerkennung: Sensorfusion erkennt schwere Kollisionen', 'StarFlash: drahtlose Verbindung mit geringer Latenz und großem Potenzial'],
- 'di-ba-zhang': ['Anrufaufzeichnung: die Rechtslage beachten', 'iMessage/RCS heben die klassische SMS zu Rich Media', 'Der WeChat-Chatverlauf braucht WeChats eigene Backup-Funktion', 'Mail-Apps verwalten mehrere Konten einheitlich', 'Spam-Blockierung: Systemerkennung + Schwarz-/Weißlisten + SMS-Schlüsselwortfilter', '„Unbekannte stummschalten“ auf iOS blockt den Ärger, aber Achtung vor verpassten Anrufen', 'Falsche Spam-Markierungen lassen sich über Dianhua Bang/360/Tencent und die Anbieterkanäle anfechten'],
- 'di-jiu-zhang': ['WPS Office läuft in China am besten, Microsoft 365 hat die beste Kompatibilität', 'Notizen in drei Phasen: hingekritzelt → später lesen → Wissenssystem', 'Mit dem Handy scannen: Notizen/Mic Lens/Baimiao/CamScanner', 'Cloud nach Bedarf: iCloud/OneDrive/Baidu/Aliyun Drive, jedes mit eigenen Stärken'],
- 'di-shi-zhang': ['Wer den Bezahlcode sieht, kassiert: niemals jemandem einen Screenshot davon schicken', '5-Minuten-Sicherheitscheck: biometrisches Bezahlen + Sicherheitsschloss + passwortlose Zahlungen prüfen + Geräteverwaltung', 'In Metro und Bus besser die virtuelle Verkehrskarte aus der Handy-Brieftasche: funktioniert auch offline', 'Elektronische Versicherungskarte, Rentenabfragen, Steuererklärung: alles vom Handy aus machbar', 'Vier Neins gegen Betrug: nie auf ein „sicheres Konto“ überweisen, nie den Bezahlcode schicken, nie unbekannte Links antippen, nie die Kartennummer preisgeben'],
- 'di-shi-yi-zhang': ['Vier häufige Fehler: schmutzige Linse, unregulierte Belichtung, Flash-Übergebrauch, falsch eingesetzter Digitalzoom', 'Der Nachtmodus fusioniert mehrere Aufnahmen; 2-4 Sekunden ruhig halten', 'Pro-Modus: niedriges ISO heißt sauberes Bild; der Verschluss steuert das Licht', 'Nachbearbeitungs-Kette: begradigen → Grundkorrekturen → lokale Feinschliffe → stilisieren', 'Intelligente Suche + regelmäßiges Aufräumen + manuelle Alben = das Foto-Management-Trio'],
- 'di-shi-yi-zhang-advanced': ['Die drei Säulen des Videos: Auflösung, Framerate, Bitrate', 'H.265 komprimiert 50 % besser als H.264', 'ProRes ist Apples professioneller Codec: riesige Dateien', 'HDR10/10+/Dolby Vision: jedes hat seine Nische'],
- 'di-shi-er-zhang': ['NetEase Cloud Music ist stark bei Playlists und Community, QQ Music hat den größten Katalog, Apple Music ist schlicht und verlustfrei, Spotify empfiehlt stark', 'Xiaoyuzhou ist die erste Wahl für chinesischsprachige Podcasts; nutze Tempo und automatische Aufräumung', 'Lokale Videos: VLC (alle Formate) oder nPlayer (Gestensteuerung)', 'Markierungen in WeChat Read sind sozial + Kindle-Synchronisierung; Augenschutzmodus immer einschalten', 'Der Spielmodus sichert zuerst flüssige Frameraten; gegen Überhitzung hilft der Kühlclip'],
- 'di-shi-san-zhang': ['Produktivitätswerkzeuge: To-dos + Pomodoro + Kalender', 'Gesundheit und Sport: Apple Health/Google Fit als Datenzentrale', 'Browser: zuerst Edge, zusammen mit Copilot für mehr Effizienz', 'Suche nach Wahrheit: offiziellen Domains vertrauen, billige Endungen wie .xyz meiden', 'Bevorzugt die Reinigung des Systems; Drittanbieter wie Qingzhuo sind nur Ergänzung, nie alles mit einem Wisch löschen', 'Anti-Belästigungs-Apps: Nationales Anti-Betrugs-Zentrum + Marken-Wächter + Netzbetreibersperre', 'Eingebauter Schutz: auf iOS „Unbekannte stummschalten“; auf Android in der Telefon-App jeder Marke aktivieren', 'Drei Schichten gemeinsam: Systemblockierung + Netzbetreiber + Anti-Betrugs-Zentrum; an die Whitelist denken, um Fehlalarme zu vermeiden', 'Wetterwarnungen: System-Wetter-App + offizielle Wetterkanäle; nach Blau/Gelb/Orange/Rot handeln', 'Warnungen vor Naturkatastrophen: Wetter + Katastrophenschutz; bei Starkregen und Taifun meide Senken und Werbetafeln', 'Erdbeben-Frühwarnung ist keine Vorhersage: Sekunden bis Zehnersekunden Vorlauf; auf Android meist in den Sicherheitseinstellungen', 'TickTick: Listen + Kalender + Pomodoro, Aufgaben in natürlicher Sprache', 'Papier scannen: Systemkamera/Mic Lens/Baimiao/CamScanner; scharf ablichten, dann OCR', 'PC-Fernsteuerung: Sunflower/ToDesk; lässt ein Fremder dich eine Fernsteuerung installieren = Betrug', 'KI im Büro: Trae und mehr; Schwerarbeit am Rechner, vom Handy aus aus der Ferne mitverfolgen', 'Schnellübertragung im lokalen Netz: LocalSend/AirDrop/Feige; Zwischenablage: KDE Connect/Hersteller-Tools', '2FA-Einmalcodes: Aegis/Microsoft Authenticator, Backup-Codes doppelt auf Papier'],
- 'di-shi-si-zhang': ['Mit einem Passwort-Manager genügt ein Masterpasswort im Kopf', 'Bitwarden ist quelloffen und gratis, 1Password bietet das beste Erlebnis', 'Das Masterpasswort muss lang und komplex sein, mit aktivierter 2FA', 'Passwortsicherheit regelmäßig prüfen', 'Zero-Knowledge-Architektur: selbst der Anbieter sieht deine Passwörter nicht; die Verschlüsselung passiert lokal', 'AES-256 + Schlüsselableitung PBKDF2/Argon2 sind das Fundament der Sicherheit eines Passwort-Tresors', 'Die Lehre aus dem LastPass-Vorfall 2022: Nutzer mit schwachem Masterpasswort sind am stärksten gefährdet', 'Passwortstärke ist „Entropie“: Länge + Zufall schlagen komplizierte Symbole', 'HaveIBeenPwned prüft Leaks, 1Password Watchtower überwacht Vorfälle', 'Passkeys bauen auf FIDO2/WebAuthn: phishing-resistent, kein Passwort wird übertragen', 'Passkey-Geräteübergreifende Synchronisierung: iCloud-Schlüsselbund/Google Password Manager unterstützen sie schon', 'Hardware-Schlüssel (YubiKey/Titan) trotzen Phishing und SIM-Hijacking - ideal für besonders Betroffene', 'Gemeinsame 1Password-Tresore + Bitwarden-Notzugang machen Familie und Team sicherer'],
- 'di-shi-wu-zhang': ['Lithium-Akkus: nach Bedarf laden, Hitze hassen, altern', 'Unter 80 % Akkugesundheit fällt die Laufzeit deutlich ab', 'Schnellladeprotokolle: PD/QC/VOOC/SuperCharge sind nicht austauschbar', 'Qi2-Drahtlosladen bringt magnetische Ausrichtung', 'Kern des Energiesparens: Helligkeit senken + Hintergrund schließen + auf 4G wechseln'],
- 'di-shi-liu-zhang': ['Das Konto ist das Einwohnermeldeamt deines Digitallebens: verknüpft Kontakte, Fotos, Käufe und Handy suchen', 'Drei Pflichten: 2FA aktivieren, Wiederherstellungsschlüssel setzen, prüfen, dass Handy suchen an ist', 'Die 5GB iCloud reichen nicht: aufräumen oder auf 50GB für etwa ¥1/Monat wechseln', 'Synchronisierung ist zweiseitig (gelöscht hier, überall weg), Backup ein einseitiger Schnappschuss (gelöscht hier, dort bleibt es)', 'Android-Nutzer, getrennt prüfen: Cloud-Backup der Marke, Google-Backup, WeChat-Backup'],
- 'di-shi-qi-zhang': ['Geräteübergreifendes Arbeiten: Apple AirDrop/Huawei Multi-Screen Collaboration/Xiaomi Mi Share/Link zu Windows', 'Auf den TV übertragen: iPhone nutzt Bildschirmsynchronisierung, Android drahtlose Übertragung; klappt es nicht, prüfe das gemeinsame WLAN', 'Smartwatch = Benachrichtigungsfilter + Gesundheitsstation + Zahlung am Handgelenk; für die Eltern kann sie den Tag retten', 'Smart Home nach Ökosystem wählen: Apple HomeKit/Xiaomi Mijia/Huawei HarmonyOS Connect', 'Koppel-Sicherheit: in der Öffentlichkeit beim Streamen auf Privatsphäre achten, alte Geräte rechtzeitig entkoppeln'],
- 'di-shi-ba-zhang': ['Voll-Backup: lokal am PC (am verlässlichsten) + Cloud (am sorgenfreisten), doppelt abgesichert', 'Der WeChat-Chatverlauf ist der Sonderfall: nur WeChats eigenes Backup trägt ihn, Umzugstools scheitern', '3-2-1-Backup-Regel: 3 Kopien, 2 Medien, 1 außer Haus', 'Handywechsel: gleiche Marke nutzt die offizielle Umzugs-App; markenübergreifend vorher einen Daten-Umstieg vorbereiten'],
- 'di-shi-jiu-zhang': ['Ruckeln und Hitze in vier Schritten: Änderungen Revue passieren lassen → Speicher prüfen → Verbrauch prüfen → Signal prüfen', 'Routine bei App-Abstürzen: schließen und neu öffnen → aktualisieren → Berechtigungen prüfen → Cache leeren → neu installieren', 'Lädt nicht: erst die Buchse reinigen, dann Kabel und Netzteil kreuzweise tauschen, um den Schuldigen zu finden', 'Kein Netz: Flugmodus aus/ein → WLAN vergessen und neu verbinden → Router neu starten', 'Der Allround-Neustart löst die meisten seltsamen Probleme; zur Reparatur nur autorisierte Werkstätten, vorher Backup + Abmelden'],
- 'di-er-shi-zhang-jinjie': ['Entwicklermodus: siebenmal auf die Build-Nummer tippen zum Einschalten', 'BL-Sperre: Herstellerschutz; nur vorsichtig entsperren', 'Root: das Risiko überwiegt den Nutzen; für normale Nutzer nicht empfohlen', 'Magisk braucht weiterhin den entsperrten BL, kann den Root-Status aber verbergen'],
- 'di-er-shi-yi-zhang': ['VPN = verschlüsselter Tunnel; ein Gratis-VPN kann selbst deine Daten stehlen', 'Schutz vor Man-in-the-Middle im öffentlichen WLAN: HTTPS vertrauen, Auto-Connect aus, heikles nur über mobile Daten', 'Der HTTPS-Handshake verschlüsselt in vier Durchläufen, doch auch Phishing-Seiten nutzen HTTPS', 'DoH/DoT verschlüsseln DNS-Anfragen: der Anbieter späht deine Surfrouten nicht mehr aus', 'Inkognito = lokaler Radiergummi, kein Tarnumhang: Anbieter und Websites sehen dich weiterhin', 'Sicherheitscheckliste: automatisches WLAN abschalten, auf verschlüsseltes DNS wechseln, 2FA aktivieren, App-Berechtigungen prüfen, Juice Jacking blockieren'],
- 'di-er-shi-er-zhang': ['KI-Kamera: Szene erkennen → mehrere Aufnahmen fusionieren → intelligent optimieren', 'Sprachassistenten: hören → verstehen → ausführen, drei Schritte', 'KI auf dem Gerät: schnell, privat, funktioniert offline', 'Große KI-Modelle decken Chat/Schreiben/Übersetzen/Bilder/Lernen ab', 'Typische Anwendungen: Live-Übersetzung, KI-Radierer, KI-Bildbearbeitung, Dokumentenarbeit, KI-Bildersuche', 'CRISPE-Prompt-Framework: Rolle + Anfrage + Kontext + Ausgabe + Ton + Beispiele', 'Mit KI auf Halluzinationen und Datenschutzlecks achten', '„Rolle-Kontext-Aufgabe-Grenzen“ ist der leichtere Einstieg ins Prompt-Schreiben', 'Merkmale eines guten Prompts: konkret, mit Kontext, mit Format, mit Grenzen, überprüfbar'],
- 'di-er-shi-san-zhang': ['Bausteine der Automatisierung: Auslöser + Aktion + optionale Entscheidungslogik', 'iOS-Kurzbefehle: Morgens eins Gute-Morgen-Ritual, automatischer Stromsparmodus, Ausgaben per Scan erfassen', 'Android: Auto-Klicker (Bildschirm-Makros), Tasker (die mächtigste Automatisierung), MacroDroid (einsteigerfreundlich)', 'Stolperfallen: ungenaue Standort-Trigger, iOS läuft nicht automatisch ohne manuelle Bestätigung, Tasker braucht die Bedienungshilfen-Berechtigung', 'Automatisierungs-Denke: wiederkehrende Arbeit in Bedingung → Aktion verwandeln, und das Handy wird dein persönlicher Assistent'],
- 'di-er-shi-si-zhang': ['Der Bootloader ist der Türsteher beim Start; die Signaturprüfung verhindert Manipulation', 'BL-Entsperr-Politiken unterscheiden sich je Marke (Xiaomi erlaubt/Huawei sperrt)', 'Root-Varianten: Magisk/KernelSU/SuperSU', 'Drei Flash-Arten: offizielle ROM/Recovery von Drittanbietern/ROM von Drittanbietern'],
- 'di-er-shi-wu-zhang': ['Altes Handy verkaufen: erst Backup → abmelden → verschlüsselt löschen → füllen und erneut löschen', 'Digitales Erbe: iCloud-Legacy-Kontakt/Google-Konto für Inaktivität', 'Recycling: zuerst offizielle Rückkaufprogramme; das alte Handy kann Kamera oder Navi spielen'],
- 'di-er-shi-liu-zhang': ['Drei Standards für KI-Handys: großes Modell auf dem Gerät, NPU-Leistung in TOPS, AI Agent über Apps hinweg', 'KI-Strategien der Hersteller: Apple/Google/Huawei/Xiaomi/OPPO/vivo, jeder mit eigenen Stärken', 'Satellit: BeiDou-Kurznachrichten sind in der Mittelklasse angekommen, Tiantong-Anrufe bleiben den Flaggschiffen vorbehalten', 'Faltbare: Hardware ausgereift, Apps zu rund 70 % angepasst, Hover/Split-Screen ist das Alleinstellungsmerkmal', '6G ist noch unterwegs, WLAN 7 ist da, Bluetooth LE Audio beginnt sich zu verbreiten', 'Silizium-Kohlenstoff-Anoden machen 5000-6000mAh zum Standard bei Flaggschiffen'],
- 'di-er-shi-qi-zhang': ['Zuerst den einfachen Modus einschalten oder Schrift/Symbole vergrößern: passt die Umgebung, halbiert das die Probleme', 'Drei eiserne Regeln mit Älteren: nicht drängen, mit Analogien erklären, aufschreiben', 'Sechs häufige Betrugsmaschen, die man immer wieder warnen muss; drei Verteidigungslinien stoppen 90 % des Betrugs', 'Fernhilfe erlaubt es, das Handy der Eltern auch aus einer anderen Stadt zu reparieren', 'WeChat-Fürsorgemodus + Spracheingabe: die zwei nützlichsten Funktionen für Ältere', 'SOS-Notruf und Sturzerkennung: Einstellungen, die im entscheidenden Moment Leben retten'],
- 'di-er-shi-ba-zhang': ['Handywahl in drei Schritten: erst die Bedürfnisse → dann das Budget → zuletzt das Modell', 'Nur fünf Kernparameter: Prozessor, Display, Kamera, Akku und Laden, Update-Versprechen', '¥1500-3500 ist die günstigste und empfehlenswerteste „Sweet Spot“-Zone', 'Letztjahres-Flaggschiff schlägt diesjähriges Mittelklasse beim Preis-Leistungs-Verhältnis', 'Fünf Fallen: Multikamera-Schein, Megapixel-Kult, Netzbetreiber-Versionen, Curved-Display-Glaube, KI-Gimmicks', '618 und Double 11 sind die zwei besten Kauf-Zeitfenster des Jahres für ein Handy'],
- 'di-er-shi-jiu-zhang': ['Zuerst die Bildschirmzeit-Daten ansehen: die Lage klar sehen ist der erste Schritt zur Änderung', 'Unterhaltungs-Apps begrenzen, Zeiten für Nicht stören setzen - und die Aufmerksamkeit zurückholen', 'Die 20-20-20-Regel ist die einfachste wirksame Gewohnheit für müde Augen', 'Beim Blick aufs Handy trägt der Nacken das 5-6-fache Kopfgewicht; Handy höher halten und Nacken bewegen', 'Die Stunde vor dem Schlafen ohne Handy; das Ladegerät außer Reichweite legen', 'Das Gegenmittel gegen Informationsangst ist „aktiv blockieren“, nicht „mehr bekommen“'],
- 'di-san-shi-zhang': ['Drei Lager des drahtlosen Streamens: AirPlay (Apple), Miracast (Android), DLNA (plattformübergreifender Medienversand)', 'Kabelgebundenes Streamen ist stabiler und ohne Latenz; im Konferenzraum gehört der HDMI-Adapter zur Grundausstattung', 'Samsung DeX/Huawei-Desktopmodus machen aus dem Handy einen leichten Büro-PC', 'Auto-Anbindung: vier Lösungen - CarPlay/Android Auto/HiCar/CarLife', 'Regeln fürs Besprechen im Konferenzraum: vorher testen, Plan B bereithalten, Benachrichtigungsvorschau ausblenden'],
- 'di-san-shi-yi-zhang': ['Vor dem Dreh klären: Wer ist das Publikum, welchen Wert liefert ihr, auf welcher Plattform postet ihr', 'Fünf Dinge vor dem Dreh: 1080P/30fps, Linse reinigen, Fokus und Belichtung fixieren, Ausrichtung wählen, Raster einschalten', 'Fünf Kamerafahrten: heranzoomen, herauszoomen, schwenken, verschieben, folgen - Stabilität zuerst', 'Schnitt mit CapCut: Zuschnitt → Übergänge → Untertitel → BGM → Export, in sechs Schritten', 'Die ersten 3 Sekunden entscheiden alles; ein Video, eine Botschaft; Beharrlichkeit schlägt Talent'],
- 'di-san-shi-er-zhang': ['Handy verloren, goldene 30 Minuten: Leihhandy nehmen und sich selbst anrufen → Fernsperre → SIM sperren → Zahlungen einfrieren → Angehörige informieren → Anzeige erstatten', '72 Stunden nach dem Betrug: Überweisungen stoppen → Beweise sichern → 96110 anrufen → Anzeige erstatten → Bank kontaktieren → Passwörter ändern', 'Handy infiziert: abgesicherter Modus → verdächtige Apps deinstallieren → Sicherheitsscan → Werkseinstellung (letzter Ausweg)', 'Konto gestohlen: Passwort ändern → Geräte abmelden → Login-Verlauf prüfen → 2FA aktivieren → Verknüpfungen prüfen → Zahlungen prüfen', '99,9 % der Lösegeldforderungen sind Betrug: nicht antworten, nicht zahlen, Screenshot und Block', 'Betrug mit geklontem Gesicht/gespeicherter Stimme: Achte auf Schwächen bei Blinzeln, Mund, Kanten und Licht; bitte um Kopfdrehen, verdecktes Gesicht, stelle persönliche Fragen, ruf über eine bekannte Nummer zurück', 'SIM-Hijacking: Zeigt das Handy plötzlich „Kein Dienst“, ist Alarm angesagt; SIM-PIN setzen, Zweitprüfung des Anbieters aktivieren, zentrale Konten auf Authenticator-Apps umstellen', 'Fünf tägliche Gewohnheiten: Displaysperre + 2FA, Handy suchen, SIM-PIN, keine unbekannten Apps, regelmäßige Backups', 'Erdbeben/Extremwetter: erst in der Nähe in Sicherheit, dann evakuieren; eine SMS spart mehr Akku als ein langes Telefonat', 'Ohne Signal zuerst SOS per Satellit (sofern das Modell es unterstützt); Warnungen und Einstellungen in Kapitel 13'],
- 'di-san-shi-san-zhang': ['Vision Pro und AR-Brillen sind neue Rechnereingänge jenseits des Handys, aber sie ersetzen es nicht so bald', 'Gehirn-Computer-Schnittstellen sind noch 10-20 Jahre vom Verbraucher entfernt; die Ethik reift vor der Technik', 'Das Handy entwickelt sich zur „Unsichtbarkeit“: vom Geräte-Zentrum zum Identitäts-Zentrum', 'KI-Ethik, Datensouveränität und digitale Kluft sind die Kernthemen des nächsten Jahrzehnts', 'Verbunden bleiben und unabhängig bleiben: die unveränderliche Philosophie des Digitallebens'],
- };
- Object.keys(summaries).forEach(id => {
- const sec = document.getElementById(id);
- // Kapitel mit eingebautem Merkzettel überspringen, um Duplikate zu vermeiden
- if (sec && !sec.querySelector('.chapter-summary')) {
- addChapterSummary(sec, summaries[id]);
- }
- });
 
- // ===== Kopier-Schaltfläche (an kbd-Elemente angehängt) =====
- $$('.kbd').forEach(kbd => {
- const btn = document.createElement('button');
- btn.className = 'copy-btn';
- btn.innerHTML = '';
- btn.setAttribute('aria-label', 'Kopieren');
- btn.addEventListener('click', () => {
+ // ===== 复制按钮（给 kbd 元素添加） =====
+ $$(__R[453]).forEach(kbd => {
+ const btn = document.createElement(__R[454]);
+ btn.className = __R[455];
+ btn.innerHTML = __R[456];
+ btn.setAttribute(__R[457], __R[458]);
+ btn.addEventListener(__R[459], () => {
  const text = kbd.textContent.trim();
- navigator.clipboard.writeText(text).then(() => {
- btn.classList.add('copied');
- btn.innerHTML = '';
+ const onCopied = () => {
+ btn.classList.add(__R[460]);
+ btn.innerHTML = __R[461];
  setTimeout(() => {
- btn.classList.remove('copied');
- btn.innerHTML = '';
+ btn.classList.remove(__R[462]);
+ btn.innerHTML = __R[463];
  }, 1500);
- }).catch(() => {});
+ };
+ const onCopyFailed = () => { btn.title = __R[464]; };
+ const legacyCopy = () => {
+ const ta = document.createElement(__R[465]);
+ ta.value = text;
+ ta.setAttribute(__R[466], __R[467]);
+ ta.style.position = __R[468];
+ ta.style.opacity = __R[469];
+ document.body.appendChild(ta);
+ ta.select();
+ let ok = false;
+ try { ok = document.execCommand(__R[470]); } catch (e) {}
+ document.body.removeChild(ta);
+ return ok;
+ };
+ // 非安全上下文 / 旧浏览器可能没有 navigator.clipboard，需判空并降级
+ if (navigator.clipboard && navigator.clipboard.writeText) {
+ navigator.clipboard.writeText(text).then(onCopied).catch(() => {
+ if (legacyCopy()) onCopied(); else onCopyFailed();
+ });
+ } else {
+ if (legacyCopy()) onCopied(); else onCopyFailed();
+ }
  });
  kbd.parentNode.insertBefore(btn, kbd.nextSibling);
  });
 
- // ===== Einklappbarer langer Inhalt (h4-Ebene) =====
+ // ===== 可折叠长内容（h4 级别） =====
  sections.forEach(sec => {
- const h4s = $$('h4', sec);
- h4s.forEach(h4 => {
- // Nur lange h4-Abschnitte einklappen
+ const h4s = $$(__R[471], sec);
+ h4s.forEach((h4, hi) => {
+ // 只对内容较长的h4段落添加折叠
  let sibling = h4.nextElementSibling;
  let contentLength = 0;
  let elements = [];
- while (sibling && !sibling.matches('h4, h3, .chapter-nav, .chapter-summary')) {
- contentLength += (sibling.textContent || '').length;
+ while (sibling && !sibling.matches(__R[472])) {
+ contentLength += (sibling.textContent || __R[473]).length;
  elements.push(sibling);
  sibling = sibling.nextElementSibling;
  }
  if (contentLength > 800) {
- // Einklapp-Kopfzeile hinzufügen
- const header = document.createElement('div');
- header.className = 'collapsible-header';
- header.innerHTML = '' + h4.innerHTML;
+ // 添加折叠头
+ const header = document.createElement(__R[474]);
+ header.className = __R[475];
+ header.innerHTML = __R[476] + h4.innerHTML;
+ header.setAttribute(__R[477], __R[478]);
+ header.setAttribute(__R[479], __R[480]);
+ header.setAttribute(__R[481], __R[482]);
  if (h4.id) header.id = h4.id;
  h4.replaceWith(header);
 
- const body = document.createElement('div');
- body.className = 'collapsible-body';
+ const body = document.createElement(__R[483]);
+ body.className = __R[484];
+ body.id = sec.id + __R[485] + hi + __R[486];
+ header.setAttribute(__R[487], body.id);
  elements.forEach(el => body.appendChild(el));
 
  header.after(body);
 
- header.addEventListener('click', () => {
- const isCollapsed = body.classList.contains('collapsed');
- body.classList.toggle('collapsed', !isCollapsed);
- header.classList.toggle('collapsed', !isCollapsed);
+ const toggleCollapse = () => {
+ const isCollapsed = body.classList.contains(__R[488]);
+ body.classList.toggle(__R[489], !isCollapsed);
+ header.classList.toggle(__R[490], !isCollapsed);
+ header.setAttribute(__R[491], isCollapsed ? __R[492] : __R[493]);
+ };
+ header.addEventListener(__R[494], toggleCollapse);
+ header.addEventListener(__R[495], (ev) => {
+ if (ev.key === __R[496] || ev.key === __R[497]) { ev.preventDefault(); toggleCollapse(); }
  });
  }
  });
  });
 
- // ===== Lern-Dashboard: Lesefortschritt + Handy-Gesundheitscheck =====
- const dashProgressRing = $('#progress-ring-fg');
- const progressPercent = $('#progress-percent');
- const readCountEl = $('#read-count');
- const bookmarkCountEl = $('#bookmark-count');
- const lastChapterEl = $('#last-chapter');
- const healthScoreEl = $('#health-score');
- const healthBarEl = $('#health-bar');
- const healthMsgEl = $('#health-msg');
- const checkInputs = $$('.check-input');
+ // ===== 学习仪表盘：阅读进度 + 手机健康自检 =====
+ const dashProgressRing = $(__R[498]);
+ const progressPercent = $(__R[499]);
+ const readCountEl = $(__R[500]);
+ const bookmarkCountEl = $(__R[501]);
+ const lastChapterEl = $(__R[502]);
+ const healthScoreEl = $(__R[503]);
+ const healthBarEl = $(__R[504]);
+ const healthMsgEl = $(__R[505]);
+ const checkInputs = $$(__R[506]);
  const DASH_RING_CIRCUMFERENCE = 213.6;
 
  function updateDashboard() {
- // Lesefortschritt
- const completed = $$('.chapter-check.checked').length;
+ // 阅读进度
+ const completed = $$(__R[507]).length;
  const total = sections.length;
  const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
  if (dashProgressRing) {
  dashProgressRing.style.strokeDashoffset = DASH_RING_CIRCUMFERENCE * (1 - pct / 100);
  }
- if (progressPercent) progressPercent.textContent = pct + '%';
- if (readCountEl) readCountEl.textContent = completed + ' / ' + total;
+ if (progressPercent) progressPercent.textContent = pct + __R[508];
+ if (readCountEl) readCountEl.textContent = completed + __R[509] + total;
 
- // Lesezeichen-Zähler
- const bookmarks = $$('.toc-item.bookmarked').length;
+ // 书签数
+ const bookmarks = $$(__R[510]).length;
  if (bookmarkCountEl) bookmarkCountEl.textContent = bookmarks;
 
- // Letztes Kapitel
- const lastCh = localStorage.getItem(POSITION_CHAPTER_KEY) || '';
- if (lastChapterEl) lastChapterEl.textContent = lastCh || '—';
+ // 上次章节
+ const lastCh = localStorage.getItem(POSITION_CHAPTER_KEY) || __R[511];
+ if (lastChapterEl) lastChapterEl.textContent = lastCh || __R[512];
 
- // Gesundheitscheck
+ // 健康自检
  const checked = checkInputs.filter(c => c.checked).length;
  const totalChecks = checkInputs.length;
  const healthPct = totalChecks > 0 ? Math.round((checked / totalChecks) * 100) : 0;
- if (healthScoreEl) healthScoreEl.textContent = checked + ' / ' + totalChecks;
- if (healthBarEl) healthBarEl.style.width = healthPct + '%';
+ if (healthScoreEl) healthScoreEl.textContent = checked + __R[513] + totalChecks;
+ if (healthBarEl) healthBarEl.style.width = healthPct + __R[514];
  if (healthMsgEl) {
- if (checked === totalChecks) healthMsgEl.innerHTML = 'Volle Punktzahl! Die Sicherheit deines Handys ist top';
- else if (checked >= totalChecks * 0.7) healthMsgEl.textContent = 'Gut! ' + (totalChecks - checked) + ' Punkte noch zu verbessern';
- else if (checked >= totalChecks * 0.4) healthMsgEl.textContent = 'Ausreichend: zuerst die ungehakten Sicherheitspunkte angehen';
- else healthMsgEl.innerHTML = 'Dein Handy hat Sicherheitslücken - bitte bald schließen';
+ if (checked === totalChecks) healthMsgEl.innerHTML = __R[515];
+ else if (checked >= totalChecks * 0.7) healthMsgEl.textContent = __R[516] + (totalChecks - checked) + __R[517];
+ else if (checked >= totalChecks * 0.4) healthMsgEl.textContent = __R[518];
+ else healthMsgEl.innerHTML = __R[519];
  }
  }
 
- // Häkchen-Zustände wiederherstellen
+ // 恢复自检状态
  checkInputs.forEach((input, i) => {
- const saved = localStorage.getItem('health-check-' + i);
- if (saved === 'true') input.checked = true;
- input.addEventListener('change', () => {
- localStorage.setItem('health-check-' + i, input.checked);
+ const saved = localStorage.getItem(__R[520] + i);
+ if (saved === __R[521]) input.checked = true;
+ input.addEventListener(__R[522], () => {
+ localStorage.setItem(__R[523] + i, input.checked);
  updateDashboard();
  });
  });
 
  updateDashboard();
- // Aktualisiert alle 3 Sekunden (erfasst Kapitel-Häkchen)
+ // 每隔3秒刷新一次（捕获章节完成勾选的变化）
  setInterval(updateDashboard, 3000);
 
- // ===== Sprachausgabe (TTS) =====
- const ttsControls = $('#tts-controls');
- const ttsPlayBtn = $('#tts-play');
- const ttsPrevBtn = $('#tts-prev');
- const ttsNextBtn = $('#tts-next');
- const ttsStopBtn = $('#tts-stop');
- const ttsSpeedUp = $('#tts-speed-up');
- const ttsSpeedDown = $('#tts-speed-down');
- const ttsSpeedDisplay = $('#tts-speed-display');
- const ttsLabel = $('#tts-label');
- const quickTtsBtn = $('#quick-tts');
+ // ===== 语音朗读（TTS）=====
+ const ttsControls = $(__R[524]);
+ const ttsPlayBtn = $(__R[525]);
+ const ttsPrevBtn = $(__R[526]);
+ const ttsNextBtn = $(__R[527]);
+ const ttsStopBtn = $(__R[528]);
+ const ttsSpeedUp = $(__R[529]);
+ const ttsSpeedDown = $(__R[530]);
+ const ttsSpeedDisplay = $(__R[531]);
+ const ttsLabel = $(__R[532]);
+ const quickTtsBtn = $(__R[533]);
  let ttsUtterance = null;
  let ttsSpeed = 1.0;
  let ttsActive = false;
@@ -1259,23 +1367,23 @@
  const ttsSectionIds = sections.map(s => s.id);
 
  function updateTtsSpeedDisplay() {
- ttsSpeedDisplay.textContent = ttsSpeed.toFixed(1) + 'x';
+ ttsSpeedDisplay.textContent = ttsSpeed.toFixed(1) + __R[534];
  }
 
  function getSectionText(sec) {
- if (!sec) return '';
- // Klonen und Elemente entfernen, die nicht vorgelesen werden sollen
+ if (!sec) return __R[535];
+ // 克隆并移除不需要朗读的元素
  const clone = sec.cloneNode(true);
- const removes = clone.querySelectorAll('.chapter-nav, .chapter-summary, .practice-box, .bookmark-btn, .chapter-check, .copy-btn, .collapsible-header, .collapsible-body');
+ const removes = clone.querySelectorAll(__R[536]);
  removes.forEach(el => el.remove());
- // Eingeklappte Körper entfernen, ihren Text behalten
- const text = clone.textContent.replace(/\s+/g, ' ').trim();
+ // 移除折叠体但保留其文字内容
+ const text = clone.textContent.replace(/\s+/g, __R[537]).trim();
  return text;
  }
 
  function speakSection(index) {
- if (!('speechSynthesis' in window)) {
- alert('Entschuldigung, dein Browser unterstützt keine Sprachausgabe. Nimm Chrome oder Edge.');
+ if (!(__R[538] in window)) {
+ alert(__R[539]);
  return;
  }
  if (index < 0 || index >= sections.length) return;
@@ -1286,30 +1394,30 @@
  const text = getSectionText(sec);
  if (!text) return;
 
- const h3 = sec.querySelector('h3');
- ttsLabel.textContent = h3 ? h3.textContent : 'Kapitel ohne Titel';
+ const h3 = sec.querySelector(__R[540]);
+ ttsLabel.textContent = h3 ? h3.textContent : __R[541];
 
  ttsUtterance = new SpeechSynthesisUtterance(text);
- ttsUtterance.lang = 'de-DE';
+ ttsUtterance.lang = __R[542];
  ttsUtterance.rate = ttsSpeed;
  ttsUtterance.pitch = 1.0;
  ttsUtterance.volume = 1.0;
 
- // Versucht, eine natürlichere deutsche Stimme zu nutzen
+ // 尝试使用更自然的中文语音
  const voices = window.speechSynthesis.getVoices();
- const zhVoice = voices.find(v => v.lang.startsWith('de'));
+ const zhVoice = voices.find(v => v.lang.startsWith(__R[543]) || v.lang.startsWith(__R[544]) || v.lang.startsWith(__R[545]));
  if (zhVoice) ttsUtterance.voice = zhVoice;
 
  ttsUtterance.onstart = () => {
  ttsActive = true;
- ttsPlayBtn.classList.add('playing');
- ttsPlayBtn.querySelector('.tts-ico').textContent = '⏸';
- ttsControls.classList.add('active');
- if (quickTtsBtn) quickTtsBtn.classList.add('tts-active');
+ ttsPlayBtn.classList.add(__R[546]);
+ ttsPlayBtn.querySelector(__R[547]).textContent = __R[548];
+ ttsControls.classList.add(__R[549]);
+ if (quickTtsBtn) quickTtsBtn.classList.add(__R[550]);
  };
 
  ttsUtterance.onend = () => {
- // Nächstes Kapitel automatisch vorlesen
+ // 自动播放下一章节
  if (ttsSectionIndex < sections.length - 1 && ttsActive) {
  ttsSectionIndex++;
  speakSection(ttsSectionIndex);
@@ -1319,8 +1427,8 @@
  };
 
  ttsUtterance.onerror = (e) => {
- if (e.error !== 'interrupted' && e.error !== 'canceled') {
- console.warn('TTS error:', e.error);
+ if (e.error !== __R[551] && e.error !== __R[552]) {
+ console.warn(__R[553], e.error);
  }
  stopTts();
  };
@@ -1331,9 +1439,9 @@
 
  function toggleTtsPlay() {
  if (!ttsActive) {
- // Das gerade sichtbare Kapitel finden
+ // 找到当前可见章节
  if (ttsSectionIndex < 0) {
- // Startet am Anfang oder beim Kapitel, das der Scrollposition am nächsten ist
+ // 从头开始或从当前滚动位置最近的章节开始
  const scrollCenter = window.scrollY + window.innerHeight / 2;
  let closestIdx = 0;
  let closestDist = Infinity;
@@ -1352,12 +1460,12 @@
  } else if (window.speechSynthesis.speaking) {
  if (window.speechSynthesis.paused) {
  window.speechSynthesis.resume();
- ttsPlayBtn.classList.add('playing');
- ttsPlayBtn.querySelector('.tts-ico').textContent = '⏸';
+ ttsPlayBtn.classList.add(__R[554]);
+ ttsPlayBtn.querySelector(__R[555]).textContent = __R[556];
  } else {
  window.speechSynthesis.pause();
- ttsPlayBtn.classList.remove('playing');
- ttsPlayBtn.querySelector('.tts-ico').textContent = '▶';
+ ttsPlayBtn.classList.remove(__R[557]);
+ ttsPlayBtn.querySelector(__R[558]).textContent = __R[559];
  }
  }
  }
@@ -1367,40 +1475,40 @@
  ttsActive = false;
  ttsSectionIndex = -1;
  ttsUtterance = null;
- ttsPlayBtn.classList.remove('playing');
- ttsPlayBtn.querySelector('.tts-ico').textContent = '▶';
- ttsControls.classList.remove('active');
- ttsLabel.textContent = 'Nicht begonnen';
- if (quickTtsBtn) quickTtsBtn.classList.remove('tts-active');
+ ttsPlayBtn.classList.remove(__R[560]);
+ ttsPlayBtn.querySelector(__R[561]).textContent = __R[562];
+ ttsControls.classList.remove(__R[563]);
+ ttsLabel.textContent = __R[564];
+ if (quickTtsBtn) quickTtsBtn.classList.remove(__R[565]);
  }
 
- // Ereignisse verknüpfen
- if (ttsPlayBtn) ttsPlayBtn.addEventListener('click', toggleTtsPlay);
- if (ttsStopBtn) ttsStopBtn.addEventListener('click', stopTts);
- if (ttsPrevBtn) ttsPrevBtn.addEventListener('click', () => {
+ // 事件绑定
+ if (ttsPlayBtn) ttsPlayBtn.addEventListener(__R[566], toggleTtsPlay);
+ if (ttsStopBtn) ttsStopBtn.addEventListener(__R[567], stopTts);
+ if (ttsPrevBtn) ttsPrevBtn.addEventListener(__R[568], () => {
  if (ttsSectionIndex > 0) {
  ttsSectionIndex -= 2;
  if (ttsSectionIndex < 0) ttsSectionIndex = 0;
  speakSection(ttsSectionIndex);
  }
  });
- if (ttsNextBtn) ttsNextBtn.addEventListener('click', () => {
+ if (ttsNextBtn) ttsNextBtn.addEventListener(__R[569], () => {
  if (ttsSectionIndex < sections.length - 1) {
  speakSection(ttsSectionIndex + 1);
  }
  });
- if (ttsSpeedUp) ttsSpeedUp.addEventListener('click', () => {
+ if (ttsSpeedUp) ttsSpeedUp.addEventListener(__R[570], () => {
  ttsSpeed = Math.min(2.5, ttsSpeed + 0.25);
  updateTtsSpeedDisplay();
  if (ttsActive && ttsUtterance) {
  ttsUtterance.rate = ttsSpeed;
- // Aktuelle Sektion neu erzeugen und abspielen
+ // 重新创建并播放当前段落
  const idx = ttsSectionIndex;
  window.speechSynthesis.cancel();
  setTimeout(() => { if (ttsActive) speakSection(idx); }, 100);
  }
  });
- if (ttsSpeedDown) ttsSpeedDown.addEventListener('click', () => {
+ if (ttsSpeedDown) ttsSpeedDown.addEventListener(__R[571], () => {
  ttsSpeed = Math.max(0.5, ttsSpeed - 0.25);
  updateTtsSpeedDisplay();
  if (ttsActive && ttsUtterance) {
@@ -1410,21 +1518,21 @@
  setTimeout(() => { if (ttsActive) speakSection(idx); }, 100);
  }
  });
- if (quickTtsBtn) quickTtsBtn.addEventListener('click', toggleTtsPlay);
+ if (quickTtsBtn) quickTtsBtn.addEventListener(__R[572], toggleTtsPlay);
 
- // Tastenkürzel: R schaltet die Sprachausgabe um
- document.addEventListener('keydown', (e) => {
- if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
- if (e.key === 'r' || e.key === 'R') {
+ // 键盘快捷键：按 R 键切换朗读
+ document.addEventListener(__R[573], (e) => {
+ if ([__R[574], __R[575]].includes(e.target.tagName)) return;
+ if (e.key === __R[576] || e.key === __R[577]) {
  if (!e.ctrlKey && !e.metaKey && !e.altKey) {
  toggleTtsPlay();
  }
- } else if (e.key === 'Escape' && ttsActive) {
+ } else if (e.key === __R[578] && ttsActive) {
  stopTts();
  }
  });
 
- // ===== Initialisierung =====
+ // ===== 初始化 =====
  onScroll();
  tryRestorePosition();
  })();
